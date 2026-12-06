@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e5432a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dorsal">
+<meta name="description" content="Corre en equipo: ranking semanal, retos, quedadas y kudos con tus amigos.">
+<meta property="og:title" content="Dorsal · Running en equipo">
+<meta property="og:description" content="Únete a mi equipo de running: ranking semanal, retos y quedadas.">
+<title>Dorsal · Running en equipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: energética, de club de atletismo, directa.
+   IDEA: el dorsal de una carrera: tu semana se lleva en el pecho.
+   PICTURE: dorsal blanco con imperdibles y tu número de km semanal en grande.
+   COLOUR+TYPE: rojo pista de tartán dominante, tinta casi negra, amarillo meta; Barlow Condensed en cifras.
+   LAYOUT: app móvil: cabecera roja, contenido a 720px, barra inferior de pestañas. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111215);--ink:light-dark(#121417,#f2f2ef);--mut:light-dark(#5b626d,#9ca2ab);--line:light-dark(#e6e7e9,#2a2c31);--card:light-dark(#f3f4f5,#1b1d21);--red:#e5432a;--red2:light-dark(#c7341e,#ff6a4f);--yel:#ffd23f;--paper:#fbfbf8;--pink:#121417}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",Barlow,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;font-size:28px;letter-spacing:.01em}
+.logo svg{width:30px;height:30px}
+.teamchip{margin-left:auto;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.teamchip:empty{display:none}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#fff"/><circle cx="7.5" cy="10.5" r="1.6" fill="#e5432a"/><circle cx="24.5" cy="10.5" r="1.6" fill="#e5432a"/><text x="16" y="23" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="12" fill="#121417">42</text></svg>Dorsal</div>
+  <div class="teamchip" id="teamchip"></div>
+</div></header>
+
+<style>
+main{padding:18px 0 32px}
+.view-title{font-size:clamp(32px,7vw,44px);margin:6px 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.yel{background:var(--yel);color:#121417}
+.btn.full{width:100%}
+.btn.sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.card{background:var(--card);border-radius:16px;padding:16px}
+.stack-y>*+*{margin-top:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.av{--h:10;display:inline-grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;background:hsl(var(--h) 70% 52%);color:#fff;font-weight:700;font-size:14px;font-family:Barlow}
+.av.s{width:30px;height:30px;font-size:12px}
+.empty{text-align:center;padding:28px 16px;color:var(--mut)}
+.empty h3{color:var(--ink);font-size:24px;margin-bottom:6px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 10px}
+.sec-h h2{font-size:26px}
+</style>
+<main><div class="wrap" id="main" aria-live="polite">
+  <div class="empty"><h3>Calentando…</h3><p>Cargando tu equipo.</p></div>
+</div></main>
+
+<style>
+/* Dorsal (picture) */
+.bib{position:relative;background:var(--paper);color:#121417;border-radius:18px;padding:18px 22px 20px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 30px -18px rgba(0,0,0,.45);overflow:hidden;animation:pin .5s ease-out}
+@keyframes pin{from{transform:translateY(10px) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}
+.bib::before{content:"";position:absolute;inset:0 0 auto;height:46px;background:var(--red)}
+.bib .hole{position:absolute;top:58px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.bib .hole.l{left:14px}.bib .hole.r{right:14px}
+.bib .hole.bl{top:auto;bottom:14px;left:14px}.bib .hole.br{top:auto;bottom:14px;right:14px}
+.bib-head{position:relative;display:flex;justify-content:space-between;gap:10px;color:#fff;font-weight:700;font-size:14px;height:28px;align-items:center}
+.bib-head span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bib-num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;font-size:clamp(88px,26vw,150px);line-height:.9;text-align:center;margin:26px 0 2px;letter-spacing:-.02em}
+.bib-lab{text-align:center;font-weight:600;font-size:15px;color:#4a505a}
+.bib-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px;border-top:2px dashed #d8d9d4;padding-top:14px;text-align:center}
+.bib-stats b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;line-height:1}
+.bib-stats small{font-size:13px;color:#5b626d}
+.cta{margin-top:14px}
+.teamweek{display:flex;align-items:center;gap:14px;margin-top:14px}
+.teamweek .num{font-size:36px;color:var(--red2)}
+/* feed */
+.run{background:var(--card);border-radius:16px;padding:14px 16px}
+.run-h{display:flex;gap:10px;align-items:center}
+.run-h .who{font-weight:700;line-height:1.2}
+.run-h .when{font-size:14px;color:var(--mut)}
+.run-h .tag{margin-left:auto;font-size:13px;font-weight:600;background:var(--bg);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.run-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.run-s b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:30px;line-height:1;white-space:nowrap}
+.run-s small{font-size:13px;color:var(--mut)}
+.run-note{margin:8px 0 0;overflow-wrap:anywhere}
+.run-a{display:flex;gap:8px;margin-top:10px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
+.pill svg{width:18px;height:18px}
+.pill.on{background:var(--yel);border-color:var(--yel);color:#121417}
+.x{margin-left:auto;border:0;background:none;color:var(--mut);min-height:40px;padding:0 8px;font-size:14px}
+</style>
+
+<style>
+/* ranking */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:14px}
+.pod{text-align:center;background:var(--card);border-radius:14px 14px 4px 4px;padding:12px 6px}
+.pod .av{margin:0 auto 6px}
+.pod .nm{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .num{font-size:28px}
+.pod .p{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--red2)}
+.pod.g1{background:var(--yel);color:#121417;padding-top:26px}.pod.g1 .p{color:#121417}
+.pod.g2{padding-top:18px}
+.rk{display:grid;grid-template-columns:28px 30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk .pos{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:22px;color:var(--mut);text-align:center}
+.rk .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.rk .v{text-align:right;white-space:nowrap}.rk .v b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px}
+.rk.me .nm{color:var(--red2)}
+/* retos */
+.ch{background:var(--card);border-radius:16px;padding:16px}
+.ch h3{font-size:26px}
+.ch .meta{font-size:14px;color:var(--mut);margin:2px 0 12px}
+.big-bar{height:18px;background:var(--bg);border-radius:99px;overflow:hidden;border:1.5px solid var(--line)}
+.big-bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,#ef5a40 10px 20px);border-radius:99px;transition:width .6s}
+.ch.done .big-bar i{background:var(--yel)}
+.ch .prog{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-weight:600}
+.ch .prog .num{font-size:24px}
+.contrib{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.contrib>span{background:var(--bg);border-radius:99px;padding:3px 10px 3px 3px;display:inline-flex;align-items:center;gap:6px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+/* quedadas */
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;background:var(--card);border-radius:16px;padding:14px}
+.ev .d{background:var(--red);color:#fff;border-radius:12px;text-align:center;padding:8px 0;align-self:start}
+.ev .d b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:32px;line-height:1}
+.ev .d small{font-size:13px;font-weight:600;text-transform:lowercase}
+.ev h3{font-size:24px}
+.ev .info{font-size:14px;color:var(--mut);margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.ev .info span{white-space:nowrap}
+.going{display:flex;align-items:center;margin:6px 0 10px}
+.going .av{margin-left:-8px;border:2px solid var(--card)}.going .av:first-child{margin-left:0}
+.going small{margin-left:8px;color:var(--mut);font-size:14px}
+</style>
+
+<style>
+/* equipo */
+.code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:16px;padding:16px}
+.code .num{font-size:44px;letter-spacing:.12em;font-style:italic}
+.code .btn{margin-left:auto;background:#fff;color:#121417}
+.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mem .nm{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem .v{white-space:nowrap;color:var(--mut)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.badge{border-radius:14px;padding:12px;background:var(--card);border:1.5px solid transparent}
+.badge b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:20px;line-height:1.1}
+.badge small{font-size:13px;color:var(--mut)}
+.badge.on{background:var(--yel);color:#121417}.badge.on small{color:#4a4a3a}
+.badge:not(.on){opacity:.65;border-color:var(--line);background:none}
+/* onboarding */
+.hero h1{font-size:clamp(44px,12vw,72px);font-style:italic}
+.hero h1 em{color:var(--red2);font-style:italic}
+.hero p{font-size:17px;max-width:52ch}
+.ob{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.ob form h3{font-size:26px;margin-bottom:8px}
+/* forms */
+.f{display:block;margin-bottom:12px}
+.f>span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.in{width:100%;min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+textarea.in{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
+.err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
+.note{font-size:13px;color:var(--mut);margin-top:22px}
+</style>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 4px}
+.nav button{border:0;background:none;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut)}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--red2)}
+.nav[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(10,10,12,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:20px}}
+.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.panel-h h2{font-size:30px}
+.close{border:0;background:var(--card);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1}
+.cm{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.cm p{margin:0;overflow-wrap:anywhere}.cm b{font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#121417;color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;z-index:60;max-width:90vw;text-align:center}
+.toast[hidden]{display:none}
+</style>
+<nav class="nav" id="nav" hidden><div class="wrap">
+  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-tab="ranking"><svg viewBox="0 0 24 24"><path d="M8 21V11M16 21V7M12 21V3M4 21v-5M20 21v-8"/></svg>Ranking</button>
+  <button data-tab="retos"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Retos</button>
+  <button data-tab="quedadas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Quedadas</button>
+  <button data-tab="equipo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.3 3.5 5.2"/></svg>Equipo</button>
+</div></nav>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+{
+const S={db:null,user:null,uid:null,meName:'',members:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=()=>ymd(new Date());
+const monday=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const weekStart=()=>ymd(monday(new Date()));
+const monthStart=()=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth(),1))};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const num=v=>parseFloat(String(v??'').replace(',','.'));
+const fmtKm=k=>(Math.round((k||0)*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
+const fmtT=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`};
+const pace=(sec,km)=>km>0&&sec>0?fmtT(sec/km):'–';
+const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtDate=s=>{const d=parseD(s);return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
+const rel=s=>s===today()?'Hoy':s===addDays(today(),-1)?'Ayer':fmtDate(s);
+const name=uid=>S.members[uid]?.nick||'Corredor';
+const initials=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const hue=uid=>{let h=0;for(const c of String(uid))h=(h*31+c.charCodeAt(0))%360;return (h*137)%360};
+const av=(uid,cls='')=>`<span class="av ${cls}" style="--h:${hue(uid)}" aria-hidden="true">${esc(initials(name(uid)))}</span>`;
+const teamMembers=()=>Object.entries(S.members).filter(([,m])=>m.teamId===S.teamId).map(([id])=>id);
+const runsOf=uid=>S.runs.filter(r=>r.uid===uid);
+const inRange=(r,from,to)=>r.date>=from&&(!to||r.date<=to);
+const sumKm=rs=>rs.reduce((a,r)=>a+(+r.km||0),0);
+const streak=uid=>{const set=new Set(runsOf(uid).map(r=>ymd(monday(parseD(r.date)))));const w=monday(new Date());if(!set.has(ymd(w)))w.setDate(w.getDate()-7);let n=0;while(set.has(ymd(w))){n++;w.setDate(w.getDate()-7)}return n};
+const isOwner=async()=>{try{return !!(await S.user?.isOwner())}catch(e){return false}};
+let OWNER=false;
+const TYPES=['Rodaje','Series','Tirada larga','Carrera','Trail','Recuperación'];
+const LEVELS=['Todos los niveles','Suave','Medio','Exigente'];
+
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+const sortRuns=a=>a.slice().sort((x,y)=>(y.date||'').localeCompare(x.date||'')||(y.createdAt||0)-(x.createdAt||0));
+
+/* ---------- vistas ---------- */
+function vInicio(){
+  const ws=weekStart(),mine=runsOf(S.uid).filter(r=>inRange(r,ws));
+  const km=sumKm(mine),sec=mine.reduce((a,r)=>a+(+r.sec||0),0);
+  const teamKm=sumKm(S.runs.filter(r=>inRange(r,ws)));
+  const next=S.events.filter(e=>e.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+  const feed=sortRuns(S.runs).slice(0,40);
+  return `<div class="bib" role="img" aria-label="${esc(fmtKm(km))} km esta semana">
+    <span class="hole l"></span><span class="hole r"></span><span class="hole bl"></span><span class="hole br"></span>
+    <div class="bib-head"><span>${esc(S.team?.name||'Tu equipo')}</span><span>${esc(name(S.uid))}</span></div>
+    <div class="bib-num">${esc(fmtKm(km))}</div><div class="bib-lab">km esta semana</div>
+    <div class="bib-stats"><div><b>${mine.length}</b><small>carreras</small></div><div><b>${pace(sec,km)}</b><small>ritmo /km</small></div><div><b>${streak(S.uid)}</b><small>semanas seguidas</small></div></div>
+  </div>
+  <button class="btn full cta" data-act="new-run">+ Registrar carrera</button>
+  <div class="card teamweek"><div class="num">${esc(fmtKm(teamKm))} km</div><div class="mut">entre todo el equipo esta semana</div></div>
+  ${next?`<div class="sec-h"><h2>Próxima quedada</h2><button class="btn sm ghost" data-tab-go="quedadas">Ver todas</button></div>${evCard(next)}`:''}
+  <div class="sec-h"><h2>Actividad del equipo</h2></div>
+  <div class="stack-y">${feed.length?feed.map(runCard).join(''):`<div class="empty"><h3>Aún no hay carreras</h3><p>Registra la primera y estrena el ranking.</p></div>`}</div>`;
+}
+function runCard(r){
+  const k=S.kudos.filter(x=>x.runId===r.id),mine=k.some(x=>x.uid===S.uid),c=S.comments.filter(x=>x.runId===r.id).length;
+  const canDel=r.uid===S.uid||OWNER;
+  return `<article class="run"><div class="run-h">${av(r.uid)}<div><div class="who">${esc(name(r.uid))}</div><div class="when">${esc(rel(r.date))}</div></div><span class="tag">${esc(r.type||'Rodaje')}</span></div>
+  <div class="run-s"><div><b>${esc(fmtKm(r.km))}</b><small>km</small></div><div><b>${esc(fmtT(r.sec||0))}</b><small>tiempo</small></div><div><b>${pace(r.sec,r.km)}</b><small>ritmo /km</small></div></div>
+  ${r.note?`<p class="run-note">${esc(r.note)}</p>`:''}
+  <div class="run-a"><button class="pill ${mine?'on':''}" data-act="kudo" data-id="${esc(r.id)}" aria-pressed="${mine}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>Kudos${k.length?' ('+k.length+')':''}</button>
+  <button class="pill" data-act="comments" data-id="${esc(r.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Comentar${c?' ('+c+')':''}</button>
+  ${canDel?`<button class="x" data-act="del" data-kind="runs" data-id="${esc(r.id)}">Borrar</button>`:''}</div></article>`;
+}
+function vRanking(){
+  const from=S.rk==='week'?weekStart():S.rk==='month'?monthStart():'';
+  const rows=teamMembers().map(uid=>{const rs=runsOf(uid).filter(r=>!from||r.date>=from);return{uid,km:sumKm(rs),n:rs.length}}).sort((a,b)=>b.km-a.km||b.n-a.n);
+  const max=Math.max(1,...rows.map(r=>r.km));
+  const seg=`<div class="seg" role="tablist">${[['week','Semana'],['month','Mes'],['all','Siempre']].map(([k,l])=>`<button data-rk="${k}" class="${S.rk===k?'on':''}" aria-selected="${S.rk===k}">${l}</button>`).join('')}</div>`;
+  const top=rows.filter(r=>r.km>0).slice(0,3);
+  const pod=top.length?`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod g${i+1}"><div class="p">${i+1}º</div>${av(top[i].uid)}<div class="nm">${esc(name(top[i].uid))}</div><div class="num">${esc(fmtKm(top[i].km))} km</div></div>`:'<div></div>').join('')}</div>`:`<div class="empty"><h3>Nadie ha corrido todavía</h3><p>El primer kilómetro te pone en cabeza.</p></div>`;
+  return `<h1 class="view-title">Ranking</h1>${seg}${pod}<div>${rows.map((r,i)=>`<div class="rk ${r.uid===S.uid?'me':''}"><span class="pos">${i+1}</span>${av(r.uid,'s')}<div><div class="nm">${esc(name(r.uid))}</div><div class="bar"><i style="width:${(r.km/max*100).toFixed(1)}%"></i></div></div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="mut" style="font-size:13px">${r.n} carrera${r.n===1?'':'s'}</div></div></div>`).join('')}</div>`;
+}
+function chProgress(c){const rs=S.runs.filter(r=>inRange(r,c.start,c.end));const val=c.kind==='runs'?rs.length:sumKm(rs);const by={};rs.forEach(r=>by[r.uid]=(by[r.uid]||0)+(c.kind==='runs'?1:+r.km||0));return{val,by}}
+function chCard(c){
+  const {val,by}=chProgress(c),t=+c.target||1,pct=Math.min(100,val/t*100),done=val>=t;
+  const left=Math.round((parseD(c.end)-parseD(today()))/864e5);
+  const unit=c.kind==='runs'?'carreras':'km';
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const when=c.end<today()?'Terminado':left===0?'Último día':left>0&&c.start<=today()?`Quedan ${left} días`:`Empieza el ${fmtDate(c.start)}`;
+  return `<div class="ch ${done?'done':''}"><h3>${esc(c.title)}</h3><div class="meta">${esc(fmtDate(c.start))} – ${esc(fmtDate(c.end))} · ${esc(when)}${done?' · ¡Conseguido!':''}</div>
+  <div class="big-bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct.toFixed(1)}%"></i></div>
+  <div class="prog"><span><span class="num">${esc(c.kind==='runs'?val:fmtKm(val))}</span> / ${esc(c.kind==='runs'?t:fmtKm(t))} ${unit}</span><span>${Math.round(pct)}%</span></div>
+  ${top.length?`<div class="contrib">${top.map(([u,v])=>`<span>${av(u,'s')}${esc(name(u))} · ${esc(c.kind==='runs'?v:fmtKm(v))}</span>`).join('')}</div>`:''}
+  ${c.uid===S.uid||OWNER?`<div class="row" style="margin-top:8px"><button class="x" style="margin-left:0" data-act="del" data-kind="challenges" data-id="${esc(c.id)}">Borrar reto</button></div>`:''}</div>`;
+}
+function vRetos(){
+  const act=S.chal.filter(c=>c.end>=today()).sort((a,b)=>a.end.localeCompare(b.end)),past=S.chal.filter(c=>c.end<today()).sort((a,b)=>b.end.localeCompare(a.end));
+  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">Retos</h1><button class="btn sm" data-act="new-chal">+ Nuevo reto</button></div>
+  <div class="stack-y">${act.length?act.map(chCard).join(''):`<div class="empty"><h3>Sin retos activos</h3><p>Propón un objetivo de equipo: 100 km esta semana, 20 carreras este mes…</p></div>`}</div>
+  ${past.length?`<div class="sec-h"><h2>Terminados</h2></div><div class="stack-y">${past.map(chCard).join('')}</div>`:''}`;
+}
+function evCard(e){
+  const g=S.rsvps.filter(x=>x.eventId===e.id),mine=g.some(x=>x.uid===S.uid),d=parseD(e.date);
+  return `<div class="ev"><div class="d"><small>${DOW[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div><div>
+  <h3>${esc(e.title)}</h3><div class="info">${e.time?`<span>${esc(e.time)} h</span>`:''}${e.place?`<span>${esc(e.place)}</span>`:''}${e.km?`<span>${esc(fmtKm(e.km))} km</span>`:''}${e.pace?`<span>${esc(e.pace)} /km</span>`:''}<span>${esc(e.level||LEVELS[0])}</span></div>
+  <div class="going">${g.slice(0,6).map(x=>av(x.uid,'s')).join('')}<small>${g.length?g.length+' van':'Nadie apuntado aún'}</small></div>
+  ${e.date>=today()?`<div class="row"><button class="btn sm ${mine?'ghost':'yel'}" data-act="rsvp" data-id="${esc(e.id)}">${mine?'Ya no voy':'Me apunto'}</button>${e.uid===S.uid||OWNER?`<button class="x" data-act="del" data-kind="events" data-id="${esc(e.id)}">Cancelar</button>`:''}</div>`:''}</div></div>`;
+}
+function vQuedadas(){
+  const up=S.events.filter(e=>e.date>=today()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||''))),past=S.events.filter(e=>e.date<today()).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10);
+  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">Quedadas</h1><button class="btn sm" data-act="new-ev">+ Proponer</button></div>
+  <div class="stack-y">${up.length?up.map(evCard).join(''):`<div class="empty"><h3>No hay quedadas</h3><p>Propón una salida: hora, punto de encuentro y ritmo.</p></div>`}</div>
+  ${past.length?`<details style="margin-top:20px"><summary class="mut" style="cursor:pointer;min-height:44px">Quedadas pasadas (${past.length})</summary><div class="stack-y" style="margin-top:10px">${past.map(evCard).join('')}</div></details>`:''}`;
+}
+function vEquipo(){
+  const mem=teamMembers().map(u=>({u,km:sumKm(runsOf(u))})).sort((a,b)=>b.km-a.km);
+  const my=runsOf(S.uid),tk=sumKm(my),n=my.length,st=streak(S.uid),lng=Math.max(0,...my.map(r=>+r.km||0));
+  const B=[['Primer paso','1 carrera registrada',n>=1],['Constante','10 carreras',n>=10],['Medio centenar','50 km en total',tk>=50],['Fondista','100 km en total',tk>=100],['Racha de 4','4 semanas seguidas',st>=4],['Media maratón','Una salida de 21 km o más',lng>=21.0975],['Ultra','250 km en total',tk>=250],['Anfitrión','Proponer una quedada',S.events.some(e=>e.uid===S.uid)]];
+  return `<h1 class="view-title">${esc(S.team?.name||'Equipo')}</h1>
+  <div class="code"><div><div style="font-size:14px;font-weight:600">Código de invitación</div><div class="num">${esc(S.team?.code||'——')}</div></div><button class="btn sm" data-act="copy">Copiar enlace</button></div>
+  <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi equipo de running '+(S.team?.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
+  <p class="hint" style="margin-top:8px">Quien abra el enlace entra directo al equipo, sin registrarse.</p>
+  <div class="sec-h"><h2>Corredores (${mem.length})</h2></div>
+  <div>${mem.map(({u,km})=>`<div class="mem">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}</span><span class="v">${esc(fmtKm(km))} km</span></div>`).join('')}</div>
+  <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b[2]).length}/${B.length}</span></div>
+  <div class="badges">${B.map(([t,d,on])=>`<div class="badge ${on?'on':''}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+  <div class="sec-h"><h2>Tu perfil</h2></div>
+  <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir del equipo</button></div></form>
+  <p class="note">Dorsal · fase 1. Tu cuenta va ligada a este navegador: si cambias de móvil o borras los datos del navegador, vuelve a entrar con el enlace del equipo.</p>`;
+}
+function vOnboard(){
+  return `<section class="hero">${S.invName?`<p class="card" style="font-weight:600">Te han invitado a <b>${esc(S.invName)}</b>. Pon tu nombre y pulsa Unirme.</p>`:''}<h1>Corre <em>en equipo.</em></h1><p>Apunta tus carreras, compite en el ranking semanal, cumplid retos juntos y organizad quedadas.</p></section>
+  <label class="f" style="margin-top:16px"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" value="${esc(S.meName)}" placeholder="Cómo te verá tu equipo"></label>
+  <div class="ob" style="${INV?'display:flex;flex-direction:column-reverse':''}">
+   <form class="card" data-form="create"><h3>Crear un equipo</h3><label class="f"><span>Nombre del equipo</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear equipo</button></form>
+   <form class="card" data-form="join"><h3>Unirme con código</h3><label class="f"><span>Código de 6 letras</span><input class="in" name="code" maxlength="6" required value="${esc(INV)}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></label><p class="err" data-err></p><button class="btn full yel">Unirme</button></form>
+  </div>`;
+}
+function render(){
+  const m=$('#main');let h='';
+  if(S.status==='loading')h=`<div class="empty"><h3>Calentando…</h3><p>Cargando tu equipo.</p></div>`;
+  else if(S.status==='slow')h=`<div class="empty"><h3>Esto tarda más de lo normal</h3><p>No se puede conectar con los datos todavía. Revisa tu conexión.</p></div>`;
+  else if(S.status==='nodb')h=`<div class="empty"><h3>No se pudo conectar</h3><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn" data-act="retry">Reintentar</button></div>`;
+  else if(S.status==='onboard')h=vOnboard();
+  else h=({inicio:vInicio,ranking:vRanking,retos:vRetos,quedadas:vQuedadas,equipo:vEquipo}[S.tab]||vInicio)();
+  m.innerHTML=h;
+  $('#nav').hidden=S.status!=='ready';
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+  $('#teamchip').textContent=S.status==='ready'?(S.team?.name||''):'';
+  if(S.sheet==='comments')renderComments();
+}
+/* ---------- hoja inferior ---------- */
+const sheet=$('#sheet'),panel=$('#panel');
+function openSheet(kind,title,body){S.sheet=kind;panel.innerHTML=`<div class="panel-h"><h2>${title}</h2><button class="close" data-act="close" aria-label="Cerrar">×</button></div>${body}`;sheet.hidden=false;const f=panel.querySelector('input,textarea');if(f&&matchMedia('(min-width:700px)').matches)setTimeout(()=>f.focus(),60)}
+function closeSheet(){sheet.hidden=true;panel.innerHTML='';S.sheet=null;S.openRun=null}
+const runForm=()=>`<form data-form="run"><div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" value="${today()}" max="${today()}" required></label><label class="f"><span>Tipo</span><select class="in" name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
+<label class="f"><span>Distancia (km)</span><input class="in" name="km" inputmode="decimal" required placeholder="8,5" autocomplete="off"></label>
+<div class="f"><span>Tiempo</span><div class="grid3"><input class="in" name="h" inputmode="numeric" placeholder="h" aria-label="Horas"><input class="in" name="m" inputmode="numeric" placeholder="min" aria-label="Minutos"><input class="in" name="s" inputmode="numeric" placeholder="seg" aria-label="Segundos"></div></div>
+<p class="hint" data-pace>Ritmo: –</p>
+<label class="f"><span>Nota (opcional)</span><textarea class="in" name="note" maxlength="280" placeholder="Cómo te has sentido, por dónde has ido…"></textarea></label><p class="err" data-err></p><button class="btn full">Guardar carrera</button></form>`;
+const evForm=()=>`<form data-form="ev"><label class="f"><span>Título</span><input class="in" name="title" maxlength="60" required placeholder="Rodaje suave del domingo"></label>
+<div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" min="${today()}" value="${addDays(today(),1)}" required></label><label class="f"><span>Hora</span><input class="in" type="time" name="time" value="08:30"></label></div>
+<label class="f"><span>Punto de encuentro</span><input class="in" name="place" maxlength="80" placeholder="Entrada del parque"></label>
+<div class="grid2"><label class="f"><span>Distancia (km)</span><input class="in" name="km" inputmode="decimal" placeholder="10"></label><label class="f"><span>Ritmo previsto (/km)</span><input class="in" name="pace" maxlength="12" placeholder="5:30"></label></div>
+<label class="f"><span>Nivel</span><select class="in" name="level">${LEVELS.map(l=>`<option>${l}</option>`).join('')}</select></label><p class="err" data-err></p><button class="btn full">Proponer quedada</button></form>`;
+const chForm=()=>{const ws=weekStart(),ms=monthStart(),d=new Date(),me=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));return `<form data-form="chal"><div class="presets">
+<button type="button" class="btn sm ghost" data-preset='{"title":"100 km esta semana","kind":"km","target":100,"start":"${ws}","end":"${addDays(ws,6)}"}'>100 km esta semana</button>
+<button type="button" class="btn sm ghost" data-preset='{"title":"400 km este mes","kind":"km","target":400,"start":"${ms}","end":"${me}"}'>400 km este mes</button>
+<button type="button" class="btn sm ghost" data-preset='{"title":"30 salidas este mes","kind":"runs","target":30,"start":"${ms}","end":"${me}"}'>30 salidas este mes</button></div>
+<label class="f"><span>Título</span><input class="in" name="title" maxlength="60" required placeholder="Reto de equipo"></label>
+<div class="grid2"><label class="f"><span>Se cuenta en</span><select class="in" name="kind"><option value="km">Km del equipo</option><option value="runs">Carreras del equipo</option></select></label><label class="f"><span>Objetivo</span><input class="in" name="target" inputmode="decimal" required placeholder="100"></label></div>
+<div class="grid2"><label class="f"><span>Empieza</span><input class="in" type="date" name="start" value="${ws}" required></label><label class="f"><span>Termina</span><input class="in" type="date" name="end" value="${addDays(ws,6)}" required></label></div><p class="err" data-err></p><button class="btn full">Crear reto</button></form>`};
+function renderComments(){const box=panel.querySelector('#cmlist');if(!box)return;const cs=S.comments.filter(c=>c.runId===S.openRun).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));box.innerHTML=cs.length?cs.map(c=>`<div class="cm">${av(c.uid,'s')}<div><b>${esc(name(c.uid))}</b><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="mut">Sé el primero en comentar.</p>'}
+function confirmDel(kind,id){const what={runs:'esta carrera',events:'esta quedada',challenges:'este reto'}[kind]||'esto';openSheet('confirm','¿Seguro?',`<p>Vas a borrar ${what}. No se puede deshacer.</p><div class="row"><button class="btn" data-act="do-del" data-kind="${esc(kind)}" data-id="${esc(id)}">Sí, borrar</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}
+
+/* ---------- Supabase ---------- */
+const SB_URL='https://rcsvamsnxapxanqjmlvk.supabase.co',SB_KEY='sb_publishable_DOK3JHKJlYpMxRGjj_gbwA_MS6LsLn8';
+const sb=window.supabase?window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null;
+const INV=((new URLSearchParams(location.search)).get('t')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+const inviteUrl=()=>location.origin+location.pathname+'?t='+encodeURIComponent(S.team?.code||'');
+const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
+const dbw=async fn=>{try{await fn();reload();return true}catch(e){fail(e);return false}};
+const nickVal=()=>($('#nick')?.value||'').trim();
+const forms={
+ async create(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor arriba.';return}const nm=f.tname.value.trim().slice(0,40);if(!nm)return;
+  try{await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));await loadAll();toast('¡Equipo creado! Invita a tus amigos desde Equipo.')}catch(e){fail(e)}},
+ async join(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor arriba.';return}const code=f.code.value.trim().toUpperCase();
+  try{const id=await q(sb.rpc('join_team',{p_code:code,p_nick:nick.slice(0,30)}));if(!id){err.textContent='No existe ningún equipo con ese código.';return}if(INV)history.replaceState(null,'',location.pathname);await loadAll();toast('¡Bienvenido al equipo!')}catch(e){fail(e)}},
+ async run(f,err){const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);
+  if(!(km>0&&km<=300)){err.textContent='Pon una distancia válida en km.';return}if(!(sec>0)){err.textContent='Pon el tiempo que has tardado.';return}
+  if(sec/km<120){err.textContent='Ese ritmo es de récord mundial: revisa el tiempo.';return}
+  if(await dbw(()=>q(sb.from('runs').insert({team_id:S.teamId,km:Math.round(km*100)/100,sec:Math.round(sec),date:f.date.value||today(),type:f.type.value,note:f.note.value.trim().slice(0,280)})))){closeSheet();S.tab='inicio';render();toast('¡Carrera guardada! '+fmtKm(km)+' km más.')}},
+ async ev(f,err){if(!f.date.value){err.textContent='Elige una fecha.';return}const km=num(f.km.value);
+  if(await dbw(()=>q(sb.from('events').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),date:f.date.value,time:f.time.value.slice(0,5),place:f.place.value.trim().slice(0,80),km:km>0&&km<=300?km:null,pace:f.pace.value.trim().slice(0,12),level:f.level.value})))){closeSheet();toast('Quedada propuesta.')}},
+ async chal(f,err){const t=num(f.target.value);if(!(t>0)){err.textContent='Pon un objetivo mayor que 0.';return}if(f.end.value<f.start.value){err.textContent='La fecha de fin va después del inicio.';return}
+  if(await dbw(()=>q(sb.from('challenges').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),kind:f.kind.value,target:t,start_date:f.start.value,end_date:f.end.value})))){closeSheet();toast('¡Reto creado!')}},
+ async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({team_id:S.teamId,run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
+ async nick(f){const n=f.nick.value.trim().slice(0,30);if(!n||n===name(S.uid))return;if(await dbw(()=>q(sb.from('members').update({nick:n}).eq('user_id',S.uid))))toast('Nombre actualizado.')}
+};
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const err=f.querySelector('[data-err]');if(err)err.textContent='';const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;try{await forms[f.dataset.form]?.(f,err||{})}finally{if(b)b.disabled=false}});
+document.addEventListener('input',e=>{const f=e.target.closest('form[data-form=run]');if(!f)return;const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);f.querySelector('[data-pace]').textContent='Ritmo: '+(km>0&&sec>0?pace(sec,km)+' /km':'–')});
+
+document.addEventListener('click',async e=>{
+ if(e.target===sheet){closeSheet();return}
+ const t=e.target.closest('[data-tab],[data-tab-go]');if(t){S.tab=t.dataset.tab||t.dataset.tabGo;render();scrollTo(0,0);return}
+ const rk=e.target.closest('[data-rk]');if(rk){S.rk=rk.dataset.rk;render();return}
+ const pr=e.target.closest('[data-preset]');if(pr){const p=JSON.parse(pr.dataset.preset),f=pr.closest('form');for(const k in p)if(f[k])f[k].value=p[k];return}
+ const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
+ switch(a.dataset.act){
+  case 'close':closeSheet();break;
+  case 'retry':location.reload();break;
+  case 'new-run':openSheet('run','Nueva carrera',runForm());break;
+  case 'new-ev':openSheet('ev','Proponer quedada',evForm());break;
+  case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
+  case 'comments':S.openRun=id;openSheet('comments','Comentarios','<div id="cmlist"></div><form data-form="cm" style="margin-top:12px" class="row"><input class="in" name="text" maxlength="280" placeholder="¡Vaya ritmo!" style="flex:1" autocomplete="off"><button class="btn">Enviar</button></form>');renderComments();break;
+  case 'kudo':{const has=S.kudos.some(k=>k.runId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('kudos').delete().eq('run_id',id).eq('user_id',S.uid):sb.from('kudos').insert({run_id:id,team_id:S.teamId})));a.disabled=false;break}
+  case 'rsvp':{const has=S.rsvps.some(k=>k.eventId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('rsvps').delete().eq('event_id',id).eq('user_id',S.uid):sb.from('rsvps').insert({event_id:id,team_id:S.teamId})));a.disabled=false;break}
+  case 'del':confirmDel(a.dataset.kind,id);break;
+  case 'do-del':{const k=a.dataset.kind;if(['runs','events','challenges'].includes(k)&&await dbw(()=>q(sb.from(k).delete().eq('id',id)))){closeSheet();toast('Borrado.')}break}
+  case 'copy':try{await navigator.clipboard.writeText(inviteUrl());toast('Enlace de invitación copiado.')}catch(_){toast('Código: '+(S.team?.code||''))}break;
+  case 'leave':openSheet('confirm','¿Salir del equipo?','<p>Tus carreras se quedan guardadas en el equipo, pero dejarás de verlo hasta que vuelvas a entrar con el código.</p><div class="row"><button class="btn" data-act="do-leave">Salir</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
+  case 'do-leave':if(await dbw(()=>q(sb.from('members').delete().eq('user_id',S.uid)))){closeSheet();S.tab='inicio'}break;
+ }
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
+
+/* no repintar mientras alguien escribe en la página */
+let pending=false;const _render=render;
+render=function(){const ae=document.activeElement;if(ae&&$('#main').contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)){pending=true;return}pending=false;_render()};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0));
+
+/* ---------- datos ---------- */
+async function loadAll(){
+ const me=await q(sb.from('members').select('team_id').eq('user_id',S.uid).maybeSingle());
+ S.teamId=me?.team_id||null;
+ if(!S.teamId){S.members={};S.team=null;['runs','events','chal','comments','kudos','rsvps'].forEach(k=>S[k]=[]);
+  if(INV&&!S.invName){try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}}
+  S.status='onboard';render();return}
+ const t=S.teamId,f=x=>sb.from(x).select('*').eq('team_id',t);
+ const [team,mem,runs,evs,ch,cm,kd,rs]=await Promise.all([q(sb.from('teams').select('*').eq('id',t).maybeSingle()),q(f('members')),q(f('runs').order('date',{ascending:false}).limit(1000)),q(f('events').order('date',{ascending:false}).limit(300)),q(f('challenges').limit(300)),q(f('comments').order('created_at').limit(1000)),q(f('kudos').limit(1000)),q(f('rsvps').limit(1000))]);
+ S.team=team;S.members={};mem.forEach(m=>S.members[m.user_id]={teamId:m.team_id,nick:m.nick});
+ S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,createdAt:Date.parse(r.created_at)}));
+ S.events=evs.map(e=>({id:e.id,uid:e.user_id,title:e.title,date:e.date,time:e.time,place:e.place,km:e.km==null?null:+e.km,pace:e.pace,level:e.level}));
+ S.chal=ch.map(c=>({id:c.id,uid:c.user_id,title:c.title,kind:c.kind,target:+c.target,start:c.start_date,end:c.end_date}));
+ S.comments=cm.map(c=>({id:c.id,runId:c.run_id,uid:c.user_id,text:c.text,createdAt:Date.parse(c.created_at)}));
+ S.kudos=kd.map(k=>({runId:k.run_id,uid:k.user_id}));S.rsvps=rs.map(r=>({eventId:r.event_id,uid:r.user_id}));
+ OWNER=!!team&&team.created_by===S.uid;S.status='ready';render();
+}
+let lt;function reload(){clearTimeout(lt);lt=setTimeout(()=>loadAll().catch(e=>console.warn(e)),300)}
+function fail(e){console.error(e);const m=String(e?.message||'');if(/row-level security|permission/i.test(m))toast('No tienes permiso para hacer eso.');else if(/fetch|network/i.test(m))toast('Sin conexión. Inténtalo de nuevo.');else toast('No se pudo guardar. Inténtalo de nuevo.')}
+async function boot(){
+ render();
+ if(!sb){S.status='nodb';render();return}
+ const timer=setTimeout(()=>{if(S.status==='loading'){S.status='slow';render()}},10000);
+ try{
+  let {data:{session}}=await sb.auth.getSession();
+  if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+  S.uid=session.user.id;await loadAll();clearTimeout(timer);
+  sb.channel('dorsal').on('postgres_changes',{event:'*',schema:'public'},reload).subscribe();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload()});
+  setInterval(()=>{if(document.visibilityState==='visible')reload()},60000);
+ }catch(e){clearTimeout(timer);console.error(e);S.status='nodb';render()}
+}
+boot();
+
+}
+</script>
+</body>
+</html>
