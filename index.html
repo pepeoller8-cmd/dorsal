@@ -104,6 +104,8 @@ main{padding:18px 0 32px}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
 .pill svg{width:18px;height:18px}
 .pill.on{background:var(--yel);border-color:var(--yel);color:#121417}
+.route{display:block;width:100%;background:var(--bg);border-radius:12px;margin-top:12px;padding:8px}
+.imp{display:block;position:relative;margin-bottom:6px}.imp input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.imp:focus-within .btn{outline:3px solid var(--yel)}
 .x{margin-left:auto;border:0;background:none;color:var(--mut);min-height:40px;padding:0 8px;font-size:14px}
 </style>
 
@@ -277,6 +279,7 @@ function runCard(r){
   const canDel=r.uid===S.uid||OWNER;
   return `<article class="run"><div class="run-h">${av(r.uid)}<div><div class="who">${esc(name(r.uid))}</div><div class="when">${esc(rel(r.date))}</div></div><span class="tag">${esc(r.type||'Rodaje')}</span></div>
   <div class="run-s"><div><b>${esc(fmtKm(r.km))}</b><small>km</small></div><div><b>${esc(fmtT(r.sec||0))}</b><small>tiempo</small></div><div><b>${pace(r.sec,r.km)}</b><small>ritmo /km</small></div></div>
+  ${r.route?routeSvg(r.route):''}
   ${r.note?`<p class="run-note">${esc(r.note)}</p>`:''}
   <div class="run-a"><button class="pill ${mine?'on':''}" data-act="kudo" data-id="${esc(r.id)}" aria-pressed="${mine}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>Kudos${k.length?' ('+k.length+')':''}</button>
   <button class="pill" data-act="comments" data-id="${esc(r.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Comentar${c?' ('+c+')':''}</button>
@@ -366,7 +369,7 @@ function render(){
 const sheet=$('#sheet'),panel=$('#panel');
 function openSheet(kind,title,body){S.sheet=kind;panel.innerHTML=`<div class="panel-h"><h2>${title}</h2><button class="close" data-act="close" aria-label="Cerrar">×</button></div>${body}`;sheet.hidden=false;const f=panel.querySelector('input,textarea');if(f&&matchMedia('(min-width:700px)').matches)setTimeout(()=>f.focus(),60)}
 function closeSheet(){sheet.hidden=true;panel.innerHTML='';S.sheet=null;S.openRun=null}
-const runForm=()=>`<form data-form="run"><div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" value="${today()}" max="${today()}" required></label><label class="f"><span>Tipo</span><select class="in" name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
+const runForm=()=>`<form data-form="run"><label class="imp"><span class="btn ghost full">Importar archivo (.gpx · .tcx · .fit)</span><input type="file" accept=".gpx,.tcx,.fit" data-imp aria-label="Importar archivo de actividad"></label><p class="hint" data-imp-msg style="margin-top:6px">Exporta la actividad en Strava (web: ⋯ → Exportar GPX) o Garmin Connect (⚙ → Exportar original) y súbela aquí.</p><div data-imp-route></div><div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" value="${today()}" max="${today()}" required></label><label class="f"><span>Tipo</span><select class="in" name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
 <label class="f"><span>Distancia (km)</span><input class="in" name="km" inputmode="decimal" required placeholder="8,5" autocomplete="off"></label>
 <div class="f"><span>Tiempo</span><div class="grid3"><input class="in" name="h" inputmode="numeric" placeholder="h" aria-label="Horas"><input class="in" name="m" inputmode="numeric" placeholder="min" aria-label="Minutos"><input class="in" name="s" inputmode="numeric" placeholder="seg" aria-label="Segundos"></div></div>
 <p class="hint" data-pace>Ritmo: –</p>
@@ -385,6 +388,61 @@ const chForm=()=>{const ws=weekStart(),ms=monthStart(),d=new Date(),me=ymd(new D
 <div class="grid2"><label class="f"><span>Empieza</span><input class="in" type="date" name="start" value="${ws}" required></label><label class="f"><span>Termina</span><input class="in" type="date" name="end" value="${addDays(ws,6)}" required></label></div><p class="err" data-err></p><button class="btn full">Crear reto</button></form>`};
 function renderComments(){const box=panel.querySelector('#cmlist');if(!box)return;const cs=S.comments.filter(c=>c.runId===S.openRun).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));box.innerHTML=cs.length?cs.map(c=>`<div class="cm">${av(c.uid,'s')}<div><b>${esc(name(c.uid))}</b><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="mut">Sé el primero en comentar.</p>'}
 function confirmDel(kind,id){const what={runs:'esta carrera',events:'esta quedada',challenges:'este reto'}[kind]||'esto';openSheet('confirm','¿Seguro?',`<p>Vas a borrar ${what}. No se puede deshacer.</p><div class="row"><button class="btn" data-act="do-del" data-kind="${esc(kind)}" data-id="${esc(id)}">Sí, borrar</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}
+
+/* ---------- importar archivos GPX / TCX / FIT ---------- */
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const pathKm=pts=>{let d=0;for(let i=1;i<pts.length;i++)d+=hav(pts[i-1],pts[i]);return d};
+const thin=pts=>{pts=pts.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=90&&Math.abs(p[1])<=180);if(pts.length<2)return null;const n=Math.ceil(pts.length/150),o=[];for(let i=0;i<pts.length;i+=n)o.push(pts[i]);if(o[o.length-1]!==pts[pts.length-1])o.push(pts[pts.length-1]);return o.slice(0,200).map(p=>[Math.round(p[0]*1e5)/1e5,Math.round(p[1]*1e5)/1e5])};
+function parseXML(text){
+ const x=new DOMParser().parseFromString(text,'application/xml');if(x.getElementsByTagName('parsererror').length)throw new Error('xml');
+ const T=(el,n)=>el.getElementsByTagName(n);
+ if(T(x,'trkpt').length||T(x,'gpx').length){
+  const pts=[...T(x,'trkpt')].map(e=>({p:[+e.getAttribute('lat'),+e.getAttribute('lon')],t:T(e,'time')[0]?.textContent}));
+  const ll=pts.map(o=>o.p),ts=pts.map(o=>Date.parse(o.t)).filter(Number.isFinite);
+  const start=ts.length?ts[0]:Date.parse(T(x,'time')[0]?.textContent||'');
+  return{km:pathKm(ll),sec:ts.length>1?(ts[ts.length-1]-ts[0])/1000:null,start:Number.isFinite(start)?start:null,pts:ll}}
+ if(T(x,'Lap').length||T(x,'TrainingCenterDatabase').length){
+  let m=0,s=0;for(const l of T(x,'Lap')){m+=+(T(l,'DistanceMeters')[0]?.textContent||0);s+=+(T(l,'TotalTimeSeconds')[0]?.textContent||0)}
+  const ll=[...T(x,'Trackpoint')].map(tp=>[+(T(tp,'LatitudeDegrees')[0]?.textContent),+(T(tp,'LongitudeDegrees')[0]?.textContent)]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])&&(p[0]||p[1]));
+  const id=Date.parse(T(x,'Id')[0]?.textContent||T(x,'Lap')[0]?.getAttribute('StartTime')||'');
+  return{km:m?m/1000:pathKm(ll),sec:s||null,start:Number.isFinite(id)?id:null,pts:ll}}
+ throw new Error('formato');
+}
+function parseFIT(buf){
+ const dv=new DataView(buf),hs=dv.getUint8(0),size=dv.getUint32(4,true);
+ if(String.fromCharCode(dv.getUint8(8),dv.getUint8(9),dv.getUint8(10),dv.getUint8(11))!=='.FIT')throw new Error('fit');
+ const SZ={0:1,1:1,2:1,3:2,4:2,5:4,6:4,10:1,11:2,12:4,13:1},defs={},out={dist:null,time:null,start:null,pts:[]};
+ const rd=(f,le,o)=>{const t=f.base&31;if(SZ[t]!==f.size)return null;switch(t){case 1:return dv.getInt8(o);case 3:return dv.getInt16(o,le);case 4:case 11:return dv.getUint16(o,le);case 5:return dv.getInt32(o,le);case 6:case 12:return dv.getUint32(o,le);default:return dv.getUint8(o)}};
+ const data=(d,p)=>{const v={};for(const f of d.fields){v[f.num]=rd(f,d.le,p);p+=f.size}p+=d.dev;
+  if(d.g===18){if(v[9]!=null&&v[9]!==0xFFFFFFFF)out.dist=(out.dist||0)+v[9]/100;{const tt=v[8]!=null&&v[8]!==0xFFFFFFFF?v[8]:v[7];if(tt!=null&&tt!==0xFFFFFFFF)out.time=(out.time||0)+tt/1000}if(v[2]!=null&&v[2]!==0xFFFFFFFF&&out.start==null)out.start=(v[2]+631065600)*1000}
+  if(d.g===20){const a=v[0],b=v[1];if(a!=null&&b!=null&&a!==0x7FFFFFFF&&b!==0x7FFFFFFF)out.pts.push([a*180/2**31,b*180/2**31])}
+  return p};
+ let p=hs;const end=Math.min(hs+size,dv.byteLength);
+ while(p<end){const h=dv.getUint8(p++);
+  if(h&0x80){const d=defs[(h>>5)&3];if(!d)break;p=data(d,p)}
+  else if(h&0x40){p++;const le=dv.getUint8(p++)===0,g=dv.getUint16(p,le);p+=2;const n=dv.getUint8(p++),fields=[];for(let i=0;i<n;i++){fields.push({num:dv.getUint8(p),size:dv.getUint8(p+1),base:dv.getUint8(p+2)});p+=3}
+   let dev=0;if(h&0x20){const k=dv.getUint8(p++);for(let i=0;i<k;i++){dev+=dv.getUint8(p+1);p+=3}}defs[h&15]={le,g,fields,dev}}
+  else{const d=defs[h&15];if(!d)break;p=data(d,p)}}
+ return{km:out.dist!=null?out.dist/1000:pathKm(out.pts),sec:out.time,start:out.start,pts:out.pts}}
+function routeSvg(route,h=140){
+ const pts=(Array.isArray(route)?route:[]).map(p=>[+p?.[0],+p?.[1]]).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));if(pts.length<2)return '';
+ const mid=pts.reduce((a,p)=>a+p[0],0)/pts.length,k=Math.cos(mid*Math.PI/180);
+ const xy=pts.map(p=>[p[1]*k,-p[0]]),xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1]);
+ const x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(Math.max(...xs)-x0,1e-5),hh=Math.max(Math.max(...ys)-y0,1e-5),pad=Math.max(w,hh)*.08;
+ const s=xy.map(p=>(p[0]).toFixed(6)+','+(p[1]).toFixed(6)).join(' '),a=xy[0],z=xy[xy.length-1];
+ return `<svg class="route" style="height:${h}px" viewBox="${(x0-pad).toFixed(6)} ${(y0-pad).toFixed(6)} ${(w+2*pad).toFixed(6)} ${(hh+2*pad).toFixed(6)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Recorrido"><polyline points="${s}" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${a[0]}" cy="${a[1]}" r="${(Math.max(w,hh)*.025).toFixed(6)}" fill="#1f9d55"/><circle cx="${z[0]}" cy="${z[1]}" r="${(Math.max(w,hh)*.025).toFixed(6)}" fill="#121417"/></svg>`}
+document.addEventListener('change',async e=>{const inp=e.target.closest('[data-imp]');if(!inp||!inp.files?.[0])return;const f=inp.closest('form'),file=inp.files[0],msg=f.querySelector('[data-imp-msg]');
+ try{const ext=(file.name.split('.').pop()||'').toLowerCase();if(file.size>25e6)throw new Error('grande');
+  const r=ext==='fit'?parseFIT(await file.arrayBuffer()):parseXML(await file.text());
+  if(!(r.km>0))throw new Error('sin distancia');
+  f.km.value=String(Math.round(r.km*100)/100).replace('.',',');
+  if(r.sec>0){const s=Math.round(r.sec);f.h.value=Math.floor(s/3600)||'';f.m.value=Math.floor(s%3600/60);f.s.value=s%60}
+  if(r.start){const d=ymd(new Date(r.start));if(d<=today())f.date.value=d}
+  S.impRoute=thin(r.pts);f.querySelector('[data-imp-route]').innerHTML=S.impRoute?routeSvg(S.impRoute,120):'';
+  msg.textContent='Importado: '+fmtKm(r.km)+' km'+(r.sec>0?' en '+fmtT(r.sec):'')+'. Revisa los datos y guarda.';msg.style.color='var(--red2)';
+  f.dispatchEvent(new Event('input',{bubbles:true}));
+ }catch(err){console.warn(err);S.impRoute=null;msg.textContent='No he podido leer ese archivo. Usa un .gpx, .tcx o .fit exportado de Strava o Garmin.';msg.style.color='var(--red2)'}
+ inp.value=''});
 
 /* ---------- Supabase ---------- */
 const SB_URL='https://rcsvamsnxapxanqjmlvk.supabase.co',SB_KEY='sb_publishable_DOK3JHKJlYpMxRGjj_gbwA_MS6LsLn8';
@@ -407,7 +465,7 @@ const forms={
  async run(f,err){const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);
   if(!(km>0&&km<=300)){err.textContent='Pon una distancia válida en km.';return}if(!(sec>0)){err.textContent='Pon el tiempo que has tardado.';return}
   if(sec/km<120){err.textContent='Ese ritmo es de récord mundial: revisa el tiempo.';return}
-  if(await dbw(()=>q(sb.from('runs').insert({team_id:S.teamId,km:Math.round(km*100)/100,sec:Math.round(sec),date:f.date.value||today(),type:f.type.value,note:f.note.value.trim().slice(0,280)})))){closeSheet();S.tab='inicio';render();toast('¡Carrera guardada! '+fmtKm(km)+' km más.')}},
+  if(await dbw(()=>q(sb.from('runs').insert({team_id:S.teamId,km:Math.round(km*100)/100,sec:Math.round(sec),date:f.date.value||today(),type:f.type.value,note:f.note.value.trim().slice(0,280),route:S.impRoute||null})))){S.impRoute=null;closeSheet();S.tab='inicio';render();toast('¡Carrera guardada! '+fmtKm(km)+' km más.')}},
  async ev(f,err){if(!f.date.value){err.textContent='Elige una fecha.';return}const km=num(f.km.value);
   if(await dbw(()=>q(sb.from('events').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),date:f.date.value,time:f.time.value.slice(0,5),place:f.place.value.trim().slice(0,80),km:km>0&&km<=300?km:null,pace:f.pace.value.trim().slice(0,12),level:f.level.value})))){closeSheet();toast('Quedada propuesta.')}},
  async chal(f,err){const t=num(f.target.value);if(!(t>0)){err.textContent='Pon un objetivo mayor que 0.';return}if(f.end.value<f.start.value){err.textContent='La fecha de fin va después del inicio.';return}
@@ -438,7 +496,7 @@ document.addEventListener('click',async e=>{
   case 'go-acct':S.tab='equipo';render();setTimeout(()=>document.getElementById('acct')?.scrollIntoView({behavior:'smooth'}),50);break;
   case 'logout':openSheet('confirm','¿Cerrar sesión?','<p>Podrás volver a entrar con tu email y contraseña en cualquier momento.</p><div class="row"><button class="btn" data-act="do-logout">Cerrar sesión</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
   case 'do-logout':await sb.auth.signOut();location.reload();break;
-  case 'new-run':openSheet('run','Nueva carrera',runForm());break;
+  case 'new-run':S.impRoute=null;openSheet('run','Nueva carrera',runForm());break;
   case 'new-ev':openSheet('ev','Proponer quedada',evForm());break;
   case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
   case 'comments':S.openRun=id;openSheet('comments','Comentarios','<div id="cmlist"></div><form data-form="cm" style="margin-top:12px" class="row"><input class="in" name="text" maxlength="280" placeholder="¡Vaya ritmo!" style="flex:1" autocomplete="off"><button class="btn">Enviar</button></form>');renderComments();break;
@@ -468,7 +526,7 @@ async function loadAll(){
  const t=S.teamId,f=x=>sb.from(x).select('*').eq('team_id',t);
  const [team,mem,runs,evs,ch,cm,kd,rs]=await Promise.all([q(sb.from('teams').select('*').eq('id',t).maybeSingle()),q(f('members')),q(f('runs').order('date',{ascending:false}).limit(1000)),q(f('events').order('date',{ascending:false}).limit(300)),q(f('challenges').limit(300)),q(f('comments').order('created_at').limit(1000)),q(f('kudos').limit(1000)),q(f('rsvps').limit(1000))]);
  S.team=team;S.members={};mem.forEach(m=>S.members[m.user_id]={teamId:m.team_id,nick:m.nick});
- S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,createdAt:Date.parse(r.created_at)}));
+ S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,createdAt:Date.parse(r.created_at)}));
  S.events=evs.map(e=>({id:e.id,uid:e.user_id,title:e.title,date:e.date,time:e.time,place:e.place,km:e.km==null?null:+e.km,pace:e.pace,level:e.level}));
  S.chal=ch.map(c=>({id:c.id,uid:c.user_id,title:c.title,kind:c.kind,target:+c.target,start:c.start_date,end:c.end_date}));
  S.comments=cm.map(c=>({id:c.id,runId:c.run_id,uid:c.user_id,text:c.text,createdAt:Date.parse(c.created_at)}));
