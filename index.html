@@ -179,6 +179,9 @@ textarea.in{min-height:80px;resize:vertical}
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
 .err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
 .note{font-size:13px;color:var(--mut);margin-top:22px}
+.linkbtn{border:0;background:none;color:var(--red2);font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
+.nudge{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;border:1.5px dashed var(--red2);text-align:left;font-weight:600;color:var(--ink)}
+.nudge span{margin-left:auto;color:var(--red2);font-size:22px}
 </style>
 
 <style>
@@ -263,6 +266,7 @@ function vInicio(){
     <div class="bib-stats"><div><b>${mine.length}</b><small>carreras</small></div><div><b>${pace(sec,km)}</b><small>ritmo /km</small></div><div><b>${streak(S.uid)}</b><small>semanas seguidas</small></div></div>
   </div>
   <button class="btn full cta" data-act="new-run">+ Registrar carrera</button>
+  ${S.authUser?.is_anonymous?`<button class="card nudge" data-act="go-acct">Guarda tu cuenta con email para usar Dorsal en otros dispositivos<span aria-hidden="true">›</span></button>`:''}
   <div class="card teamweek"><div class="num">${esc(fmtKm(teamKm))} km</div><div class="mut">entre todo el equipo esta semana</div></div>
   ${next?`<div class="sec-h"><h2>Próxima quedada</h2><button class="btn sm ghost" data-tab-go="quedadas">Ver todas</button></div>${evCard(next)}`:''}
   <div class="sec-h"><h2>Actividad del equipo</h2></div>
@@ -331,9 +335,10 @@ function vEquipo(){
   <div>${mem.map(({u,km})=>`<div class="mem">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}</span><span class="v">${esc(fmtKm(km))} km</span></div>`).join('')}</div>
   <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b[2]).length}/${B.length}</span></div>
   <div class="badges">${B.map(([t,d,on])=>`<div class="badge ${on?'on':''}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+  ${acctCard()}
   <div class="sec-h"><h2>Tu perfil</h2></div>
   <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir del equipo</button></div></form>
-  <p class="note">Dorsal · fase 1. Tu cuenta va ligada a este navegador: si cambias de móvil o borras los datos del navegador, vuelve a entrar con el enlace del equipo.</p>`;
+  <p class="note">Dorsal · fase 1.</p>`;
 }
 function vOnboard(){
   return `<section class="hero">${S.invName?`<p class="card" style="font-weight:600">Te han invitado a <b>${esc(S.invName)}</b>. Pon tu nombre y pulsa Unirme.</p>`:''}<h1>Corre <em>en equipo.</em></h1><p>Apunta tus carreras, compite en el ranking semanal, cumplid retos juntos y organizad quedadas.</p></section>
@@ -341,7 +346,8 @@ function vOnboard(){
   <div class="ob" style="${INV?'display:flex;flex-direction:column-reverse':''}">
    <form class="card" data-form="create"><h3>Crear un equipo</h3><label class="f"><span>Nombre del equipo</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear equipo</button></form>
    <form class="card" data-form="join"><h3>Unirme con código</h3><label class="f"><span>Código de 6 letras</span><input class="in" name="code" maxlength="6" required value="${esc(INV)}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></label><p class="err" data-err></p><button class="btn full yel">Unirme</button></form>
-  </div>`;
+  </div>
+  <p class="mut" style="text-align:center;margin-top:16px">¿Ya tienes cuenta? <button class="linkbtn" data-act="login">Entrar con email</button></p>`;
 }
 function render(){
   const m=$('#main');let h='';
@@ -388,6 +394,11 @@ const inviteUrl=()=>location.origin+location.pathname+'?t='+encodeURIComponent(S
 const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
 const dbw=async fn=>{try{await fn();reload();return true}catch(e){fail(e);return false}};
 const nickVal=()=>($('#nick')?.value||'').trim();
+const authMsg=e=>{const m=String(e?.message||e?.code||'');if(/invalid login|invalid_credentials/i.test(m))return 'Email o contraseña incorrectos.';if(/already|exists|registered/i.test(m))return 'Ese email ya tiene una cuenta. Usa "Entrar con email".';if(/password/i.test(m)&&/(6|weak|short)/i.test(m))return 'La contraseña es demasiado corta (mínimo 6 caracteres).';if(/valid email|invalid.*email|email.*invalid/i.test(m))return 'Ese email no es válido.';if(/rate|too many/i.test(m))return 'Demasiados intentos. Espera un poco.';return 'No se pudo completar: '+m};
+function acctCard(){const u=S.authUser;
+ if(u&&!u.is_anonymous)return `<div class="sec-h" id="acct"><h2>Tu cuenta</h2></div><div class="card"><p style="margin:0 0 10px">Has entrado como <b>${esc(u.email||'')}</b>. Puedes usar esta cuenta en cualquier móvil u ordenador.</p><button class="btn sm ghost" data-act="logout">Cerrar sesión</button></div>`;
+ return `<div class="sec-h" id="acct"><h2>Guarda tu cuenta</h2></div><form class="card" data-form="link"><p class="hint" style="margin:0 0 12px">Ahora tu cuenta solo existe en este navegador. Ponle email y contraseña para entrar desde otros dispositivos sin perder tus carreras.</p><label class="f"><span>Email</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email"></label><label class="f"><span>Contraseña (mínimo 6 caracteres)</span><input class="in" type="password" name="pw" minlength="6" required autocomplete="new-password"></label><p class="err" data-err></p><button class="btn full">Guardar cuenta</button></form><p class="mut" style="text-align:center">¿Ya la guardaste en otro dispositivo? <button class="linkbtn" data-act="login">Entrar con email</button></p>`}
+const loginForm=()=>`<form data-form="login"><p class="hint" style="margin:0 0 12px">Entra con el email y la contraseña que guardaste. ${S.authUser?.is_anonymous&&S.teamId?'Lo que hayas hecho en este navegador sin cuenta se quedará fuera.':''}</p><label class="f"><span>Email</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email"></label><label class="f"><span>Contraseña</span><input class="in" type="password" name="pw" required autocomplete="current-password"></label><p class="err" data-err></p><button class="btn full">Entrar</button></form>`;
 const forms={
  async create(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor arriba.';return}const nm=f.tname.value.trim().slice(0,40);if(!nm)return;
   try{await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));await loadAll();toast('¡Equipo creado! Invita a tus amigos desde Equipo.')}catch(e){fail(e)}},
@@ -402,6 +413,13 @@ const forms={
  async chal(f,err){const t=num(f.target.value);if(!(t>0)){err.textContent='Pon un objetivo mayor que 0.';return}if(f.end.value<f.start.value){err.textContent='La fecha de fin va después del inicio.';return}
   if(await dbw(()=>q(sb.from('challenges').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),kind:f.kind.value,target:t,start_date:f.start.value,end_date:f.end.value})))){closeSheet();toast('¡Reto creado!')}},
  async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({team_id:S.teamId,run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
+ async link(f,err){const email=f.email.value.trim(),pw=f.pw.value;if(pw.length<6){err.textContent='La contraseña necesita al menos 6 caracteres.';return}
+  let r=await sb.auth.updateUser({email});if(r.error){err.textContent=authMsg(r.error);return}
+  if((r.data.user?.email||'').toLowerCase()!==email.toLowerCase()){err.textContent='Te hemos enviado un correo para confirmar el email. Ábrelo y vuelve a intentarlo.';return}
+  r=await sb.auth.updateUser({password:pw});if(r.error){err.textContent=authMsg(r.error);return}
+  S.authUser=r.data.user;render();toast('¡Cuenta guardada! Ya puedes entrar desde otros dispositivos.')},
+ async login(f,err){const r=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.pw.value});if(r.error){err.textContent=authMsg(r.error);return}
+  S.authUser=r.data.user;S.uid=r.data.user.id;closeSheet();S.tab='inicio';try{await loadAll()}catch(e){fail(e)}toast('¡Hola de nuevo!')},
  async nick(f){const n=f.nick.value.trim().slice(0,30);if(!n||n===name(S.uid))return;if(await dbw(()=>q(sb.from('members').update({nick:n}).eq('user_id',S.uid))))toast('Nombre actualizado.')}
 };
 document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const err=f.querySelector('[data-err]');if(err)err.textContent='';const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;try{await forms[f.dataset.form]?.(f,err||{})}finally{if(b)b.disabled=false}});
@@ -416,6 +434,10 @@ document.addEventListener('click',async e=>{
  switch(a.dataset.act){
   case 'close':closeSheet();break;
   case 'retry':location.reload();break;
+  case 'login':openSheet('login','Entrar con email',loginForm());break;
+  case 'go-acct':S.tab='equipo';render();setTimeout(()=>document.getElementById('acct')?.scrollIntoView({behavior:'smooth'}),50);break;
+  case 'logout':openSheet('confirm','¿Cerrar sesión?','<p>Podrás volver a entrar con tu email y contraseña en cualquier momento.</p><div class="row"><button class="btn" data-act="do-logout">Cerrar sesión</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
+  case 'do-logout':await sb.auth.signOut();location.reload();break;
   case 'new-run':openSheet('run','Nueva carrera',runForm());break;
   case 'new-ev':openSheet('ev','Proponer quedada',evForm());break;
   case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
@@ -462,7 +484,7 @@ async function boot(){
  try{
   let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  S.uid=session.user.id;await loadAll();clearTimeout(timer);
+  S.uid=session.user.id;S.authUser=session.user;await loadAll();clearTimeout(timer);
   sb.channel('dorsal').on('postgres_changes',{event:'*',schema:'public'},reload).subscribe();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload()});
   setInterval(()=>{if(document.visibilityState==='visible')reload()},60000);
