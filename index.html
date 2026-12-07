@@ -163,7 +163,7 @@ main{padding:18px 0 32px}
 .code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:16px;padding:16px}
 .code .num{font-size:44px;letter-spacing:.12em;font-style:italic}
 .code .btn{margin-left:auto;background:#fff;color:#121417}
-.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.memb{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:inherit;font:inherit;cursor:pointer}.mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .mem .nm{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mem .v{white-space:nowrap;color:var(--mut)}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
@@ -185,6 +185,29 @@ main{padding:18px 0 32px}
 textarea.in{min-height:80px;resize:vertical}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.av.l{width:64px;height:64px;font-size:22px}
+button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;color:inherit;font:inherit;cursor:pointer}
+.pod[data-act],.fe[data-act]{cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}.chips button{border:1.5px solid var(--line);background:none;border-radius:99px;min-height:36px;padding:0 14px;font-weight:600;color:var(--mut)}.chips button.on{border-color:var(--ink);color:var(--ink)}
+.duel{background:var(--card);border-radius:16px;padding:14px}.duel.pend{border:2px dashed var(--red2)}.duel .dh{display:flex;gap:8px;align-items:flex-start}.duel h3{margin:0;font-size:18px;line-height:1.2}.duel .dh .tag{margin-left:auto;font-size:13px;font-weight:600;background:var(--bg);border-radius:99px;padding:3px 10px;white-space:nowrap}.duel .meta{color:var(--mut);font-size:14px;margin-top:2px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin-top:12px}.vs>.x{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;color:var(--red2);margin:0;padding:0;min-height:0}
+.dside .av{margin:0 auto}.dside .nm{font-weight:600;font-size:14px;margin-top:4px}.dside .num{font-size:22px;margin-top:2px}.dside.win .av{box-shadow:0 0 0 3px var(--yel)}.dside.win .num{color:var(--red2)}
+.tug{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--ink);margin-top:12px}.tug i{background:var(--red)}
+.dbars{margin-top:10px;gap:16px}.stake{margin:10px 0 0;font-size:14px}
+.nav button{position:relative}.nav .dot{position:absolute;top:10px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--bg)}
+.dchip{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;color:#121417}.dchip.d0{background:#e3b17f}.dchip.d1{background:#cfd5db}.dchip.d2{background:#f4cf3c}.dchip.d3{background:#8fd8f5}
+.league{border-radius:18px;padding:18px;color:#121417;background:linear-gradient(135deg,#e3b17f,#b97a44)}.league.d1{background:linear-gradient(135deg,#eef1f4,#a9b3bd)}.league.d2{background:linear-gradient(135deg,#ffe27a,#e0a800)}.league.d3{background:linear-gradient(135deg,#c9f0ff,#47b7e6)}
+.league small{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.league .lname{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:44px;line-height:1;font-weight:800}.league p{margin:10px 0 0;font-size:14px;font-weight:600}
+.ladder{display:flex;gap:6px;margin-top:10px}.ladder i{flex:1;height:6px;border-radius:3px;background:rgba(0,0,0,.15)}.ladder i.on{background:#121417}
+.rk.lg.up{box-shadow:inset 3px 0 0 #2fa36b}.rk.lg.down{box-shadow:inset 3px 0 0 var(--red)}.rk .zl{font-size:12px;font-weight:700}.rk.up .zl{color:#2fa36b}.rk.down .zl{color:var(--red2)}.rk.lg .pos{padding-left:6px}
+.mv{font-size:11px}.mv.up{color:#2fa36b}.mv.dn{color:var(--red2)}
+.mem.rec .nm small,.mem.rec .v small{display:block;font-size:12px;font-weight:400}.mem.rec .v{text-align:right}.mem.rec .v b{font-size:16px}
+.pique{display:flex;flex-direction:column;gap:2px;margin-top:12px;border-left:4px solid var(--red)}.pique span{color:var(--mut);font-size:14px}
+.fe{display:flex;align-items:center;gap:10px}.fe>span:nth-child(2){flex:1;font-size:15px}.fe small{display:block;font-size:13px}.fe .medal{font-size:22px;color:var(--red2)}
+.rtag{display:inline-block;margin:0 0 8px;font-size:12px;font-weight:700;background:var(--yel);color:#121417;border-radius:99px;padding:2px 10px}
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:12px}.pstats{background:var(--card);border-radius:14px;padding:12px}
+.h2h{background:var(--card);border-radius:14px;padding:4px 12px}.h2h-r{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;text-align:center;padding:9px 0;border-bottom:1px solid var(--line)}.h2h-r:last-child{border:0}.h2h-r span{font-size:13px;color:var(--mut)}.h2h-r b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:22px}.h2h-r.hd b{font-family:inherit;font-size:14px}.h2h-r b.lead{color:var(--red2)}
+.cr{display:grid;grid-template-columns:30px minmax(0,1fr) 70px auto;gap:8px;align-items:center;padding:5px 0;font-size:14px}.cr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr .v{text-align:right;font-weight:600;white-space:nowrap}.cr.zero .v{color:var(--red2);font-weight:600;font-size:13px}.cr.zero .av{opacity:.5}.cr .bar{margin:0}
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
 .err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
 .steps{margin:10px 0 0;padding-left:20px}.steps li{margin:8px 0}.steps b{font-weight:700}
@@ -228,7 +251,7 @@ textarea.in{min-height:80px;resize:vertical}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
-const S={db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
+const S={duels:[],joined:{},recs:{},recRun:{},teamRec:{},badges:{},league:{div:{},move:{},diamondAt:{}},rkv:'tabla',rkm:'km',db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -269,7 +292,7 @@ function vInicio(){
   const km=sumKm(mine),sec=mine.reduce((a,r)=>a+(+r.sec||0),0);
   const teamKm=sumKm(S.runs.filter(r=>inRange(r,ws)));
   const next=S.events.filter(e=>e.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
-  const feed=sortRuns(S.runs).slice(0,40);
+  const feed=feedItems(),pend=S.duels.filter(d=>d.status==='pending'&&d.b===S.uid);
   return `<div class="bib" role="img" aria-label="${esc(fmtKm(km))} km esta semana">
     <span class="hole l"></span><span class="hole r"></span><span class="hole bl"></span><span class="hole br"></span>
     <div class="bib-head"><span>${esc(S.team?.name||'Tu equipo')}</span><span>${esc(name(S.uid))}</span></div>
@@ -277,18 +300,21 @@ function vInicio(){
     <div class="bib-stats"><div><b>${mine.length}</b><small>carreras</small></div><div><b>${pace(sec,km)}</b><small>ritmo /km</small></div><div><b>${streak(S.uid)}</b><small>semanas seguidas</small></div></div>
   </div>
   <div class="grid2 cta"><button class="btn full" data-act="new-run">+ Registrar carrera</button><button class="btn full ghost" data-act="share">Compartir mi semana</button></div>
+  ${pend.length?`<div class="sec-h"><h2>Te han retado</h2></div><div class="stack-y">${pend.map(duelCard).join('')}</div>`:''}
+  ${nudgeCard()}
   ${installBanner()}
   ${S.authUser?.is_anonymous?`<button class="card nudge" data-act="go-acct">Guarda tu cuenta con email para usar Dorsal en otros dispositivos<span aria-hidden="true">›</span></button>`:''}
   <div class="card teamweek"><div class="num">${esc(fmtKm(teamKm))} km</div><div class="mut">entre todo el equipo esta semana</div></div>
   ${next?`<div class="sec-h"><h2>Próxima quedada</h2><button class="btn sm ghost" data-tab-go="quedadas">Ver todas</button></div>${evCard(next)}`:''}
   <div class="sec-h"><h2>Actividad del equipo</h2></div>
-  <div class="stack-y">${feed.length?feed.map(runCard).join(''):`<div class="empty"><h3>Aún no hay carreras</h3><p>Registra la primera y estrena el ranking.</p></div>`}</div>`;
+  <div class="stack-y">${feed.length?feed.map(x=>x.html).join(''):`<div class="empty"><h3>Aún no hay carreras</h3><p>Registra la primera y estrena el ranking.</p></div>`}</div>`;
 }
 function runCard(r){
   const k=S.kudos.filter(x=>x.runId===r.id),mine=k.some(x=>x.uid===S.uid),c=S.comments.filter(x=>x.runId===r.id).length;
   const canDel=r.uid===S.uid,pu=r.photo&&S.photoUrls[r.photo];
   return `<article class="run"><div class="run-h">${av(r.uid)}<div><div class="who">${esc(name(r.uid))}</div><div class="when">${esc(rel(r.date))}${r.source==='apple'?' · Apple Watch':r.source==='file'?' · Importada':''}${r.edited?' · editada':''}</div></div><span class="tag">${esc(r.type||'Rodaje')}</span></div>
   <div class="run-s"><div><b>${esc(fmtKm(r.km))}</b><small>km</small></div><div><b>${esc(fmtT(r.sec||0))}</b><small>tiempo</small></div><div><b>${pace(r.sec,r.km)}</b><small>ritmo /km</small></div></div>
+  ${S.recRun?.[r.id]?`<span class="rtag" title="${esc(S.recRun[r.id].join(' · '))}">Récord: ${esc(S.recRun[r.id][0].toLowerCase())}${S.recRun[r.id].length>1?' +'+(S.recRun[r.id].length-1):''}</span>`:''}
   ${pu?`<img class="photo" loading="lazy" alt="Foto de ${esc(name(r.uid))}" src="${esc(pu)}">`:''}
   ${r.route?routeSvg(r.route):''}
   ${r.note?`<p class="run-note">${esc(r.note)}</p>`:''}
@@ -296,31 +322,22 @@ function runCard(r){
   <button class="pill" data-act="comments" data-id="${esc(r.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Comentar${c?' ('+c+')':''}</button>
   ${canDel?`<button class="x" data-act="edit-run" data-id="${esc(r.id)}">Editar</button><button class="x" style="margin-left:0" data-act="del" data-kind="runs" data-id="${esc(r.id)}">Borrar</button>`:''}</div></article>`;
 }
-function vRanking(){
-  const from=S.rk==='week'?weekStart():S.rk==='month'?monthStart():'';
-  const rows=teamMembers().map(uid=>{const rs=runsOf(uid).filter(r=>!from||r.date>=from);return{uid,km:sumKm(rs),n:rs.length}}).sort((a,b)=>b.km-a.km||b.n-a.n);
-  const max=Math.max(1,...rows.map(r=>r.km));
-  const seg=`<div class="seg" role="tablist">${[['week','Semana'],['month','Mes'],['all','Siempre']].map(([k,l])=>`<button data-rk="${k}" class="${S.rk===k?'on':''}" aria-selected="${S.rk===k}">${l}</button>`).join('')}</div>`;
-  const top=rows.filter(r=>r.km>0).slice(0,3);
-  const pod=top.length?`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod g${i+1}"><div class="p">${i+1}º</div>${av(top[i].uid)}<div class="nm">${esc(name(top[i].uid))}</div><div class="num">${esc(fmtKm(top[i].km))} km</div></div>`:'<div></div>').join('')}</div>`:`<div class="empty"><h3>Nadie ha corrido todavía</h3><p>El primer kilómetro te pone en cabeza.</p></div>`;
-  return `<h1 class="view-title">Ranking</h1>${seg}${pod}<div>${rows.map((r,i)=>`<div class="rk ${r.uid===S.uid?'me':''}"><span class="pos">${i+1}</span>${av(r.uid,'s')}<div><div class="nm">${esc(name(r.uid))}</div><div class="bar"><i style="width:${(r.km/max*100).toFixed(1)}%"></i></div></div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="mut" style="font-size:13px">${r.n} carrera${r.n===1?'':'s'}</div></div></div>`).join('')}</div>`;
-}
 function chProgress(c){const rs=S.runs.filter(r=>inRange(r,c.start,c.end));const val=c.kind==='runs'?rs.length:sumKm(rs);const by={};rs.forEach(r=>by[r.uid]=(by[r.uid]||0)+(c.kind==='runs'?1:+r.km||0));return{val,by}}
 function chCard(c){
   const {val,by}=chProgress(c),t=+c.target||1,pct=Math.min(100,val/t*100),done=val>=t;
   const left=Math.round((parseD(c.end)-parseD(today()))/864e5);
   const unit=c.kind==='runs'?'carreras':'km';
-  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const all=teamMembers().map(u=>[u,by[u]||0]).sort((a,b)=>b[1]-a[1]),mx=Math.max(1e-9,...all.map(x=>x[1])),nz=all.filter(x=>x[1]>0).length,ended=c.end<today();
   const when=c.end<today()?'Terminado':left===0?'Último día':left>0&&c.start<=today()?`Quedan ${left} días`:`Empieza el ${fmtDate(c.start)}`;
   return `<div class="ch ${done?'done':''}"><h3>${esc(c.title)}</h3><div class="meta">${esc(fmtDate(c.start))} – ${esc(fmtDate(c.end))} · ${esc(when)}${done?' · ¡Conseguido!':''}</div>
   <div class="big-bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct.toFixed(1)}%"></i></div>
   <div class="prog"><span><span class="num">${esc(c.kind==='runs'?val:fmtKm(val))}</span> / ${esc(c.kind==='runs'?t:fmtKm(t))} ${unit}</span><span>${Math.round(pct)}%</span></div>
-  ${top.length?`<div class="contrib">${top.map(([u,v])=>`<span>${av(u,'s')}${esc(name(u))} · ${esc(c.kind==='runs'?v:fmtKm(v))}</span>`).join('')}</div>`:''}
+  ${c.start<=today()?`<details class="crs"${all.length<=6?' open':''}><summary class="mut" style="cursor:pointer;min-height:40px;font-size:14px;margin-top:6px">${nz} de ${all.length} han aportado</summary>${all.map(([u,v])=>`<div class="cr ${v?'':'zero'}">${av(u,'s')}<span class="nm">${esc(name(u))}</span><span class="bar"><i style="width:${(v/mx*100).toFixed(1)}%"></i></span><span class="v">${v?esc(c.kind==='runs'?v:fmtKm(v)+' km'):ended?'No aportó':'Sin aportar'}</span></div>`).join('')}</details>`:''}
   ${c.uid===S.uid||OWNER?`<div class="row" style="margin-top:8px"><button class="x" style="margin-left:0" data-act="del" data-kind="challenges" data-id="${esc(c.id)}">Borrar reto</button></div>`:''}</div>`;
 }
 function vRetos(){
   const act=S.chal.filter(c=>c.end>=today()).sort((a,b)=>a.end.localeCompare(b.end)),past=S.chal.filter(c=>c.end<today()).sort((a,b)=>b.end.localeCompare(a.end));
-  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">Retos</h1><button class="btn sm" data-act="new-chal">+ Nuevo reto</button></div>
+  return `<h1 class="view-title">Retos</h1>${vDuelos()}<div class="row" style="justify-content:space-between;margin-top:26px"><h2 class="view-title" style="font-size:26px;margin:0">Retos de equipo</h2><button class="btn sm" data-act="new-chal">+ Nuevo reto</button></div><div style="height:12px"></div>
   <div class="stack-y">${act.length?act.map(chCard).join(''):`<div class="empty"><h3>Sin retos activos</h3><p>Propón un objetivo de equipo: 100 km esta semana, 20 carreras este mes…</p></div>`}</div>
   ${past.length?`<div class="sec-h"><h2>Terminados</h2></div><div class="stack-y">${past.map(chCard).join('')}</div>`:''}`;
 }
@@ -339,16 +356,15 @@ function vQuedadas(){
 }
 function vEquipo(){
   const mem=teamMembers().map(u=>({u,km:sumKm(runsOf(u))})).sort((a,b)=>b.km-a.km);
-  const my=runsOf(S.uid),tk=sumKm(my),n=my.length,st=streak(S.uid),lng=Math.max(0,...my.map(r=>+r.km||0));
-  const B=[['Primer paso','1 carrera registrada',n>=1],['Constante','10 carreras',n>=10],['Medio centenar','50 km en total',tk>=50],['Fondista','100 km en total',tk>=100],['Racha de 4','4 semanas seguidas',st>=4],['Media maratón','Una salida de 21 km o más',lng>=21.0975],['Ultra','250 km en total',tk>=250],['Anfitrión','Proponer una quedada',S.events.some(e=>e.uid===S.uid)]];
+  const B=(S.badges[S.uid]||[]).slice().sort((a,b)=>(!!b.at-!!a.at)||(b.at||'').localeCompare(a.at||''));
   return `<div class="row" style="justify-content:space-between"><h1 class="view-title">${esc(S.team?.name||'Equipo')}</h1><button class="btn sm ghost" data-act="teams">${S.teams.length>1?'Cambiar de equipo':'Otro equipo'}</button></div>
   <div class="code"><div><div style="font-size:14px;font-weight:600">Código de invitación</div><div class="num">${esc(S.team?.code||'——')}</div></div><button class="btn sm" data-act="copy">Copiar enlace</button></div>
   <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi equipo de running '+(S.team?.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
   <p class="hint" style="margin-top:8px">Quien abra el enlace entra directo al equipo, sin registrarse.</p>
   <div class="sec-h"><h2>Corredores (${mem.length})</h2></div>
-  <div>${mem.map(({u,km})=>`<div class="mem">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}</span><span class="v">${esc(fmtKm(km))} km</span></div>`).join('')}</div>
-  <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b[2]).length}/${B.length}</span></div>
-  <div class="badges">${B.map(([t,d,on])=>`<div class="badge ${on?'on':''}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+  <div>${mem.map(({u,km})=>`<button class="mem memb" data-act="profile" data-id="${esc(u)}">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}<br>${divChip(S.league?.div[u]||0)}</span><span class="v">${esc(fmtKm(km))} km ›</span></button>`).join('')}</div>
+  <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b.at).length}/${B.length}</span></div>
+  ${badgeGrid(B)}
   ${notifCard()}
   ${acctCard()}
   ${watchCard()}
@@ -372,9 +388,166 @@ function render(){
   m.innerHTML=h;
   $('#nav').hidden=S.status!=='ready';
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+  {const rb=document.querySelector('.nav [data-tab=retos]'),n=S.status==='ready'?(S.duels||[]).filter(d=>d.status==='pending'&&d.b===S.uid).length:0;let dt=rb.querySelector('.dot');if(n&&!dt){dt=document.createElement('span');dt.className='dot';rb.appendChild(dt)}else if(!n&&dt)dt.remove();rb.setAttribute('aria-label',n?'Retos, '+n+' pendiente'+(n>1?'s':''):'Retos')}
   $('#teamchip').textContent=S.status==='ready'?(S.team?.name||'')+(S.teams.length>1?' ▾':''):'';
   if(S.sheet==='comments')renderComments();
 }
+/* ---------- competición ---------- */
+const DIVS=['Bronce','Plata','Oro','Diamante'];
+const HALF=21.0975,MAR=42.195;
+const runsIn=(uid,from,to)=>runsOf(uid).filter(r=>inRange(r,from,to));
+const asc=rs=>rs.slice().sort((x,y)=>x.date.localeCompare(y.date)||(x.createdAt||0)-(y.createdAt||0));
+const later=(x,y)=>x.date!==y.date?x.date>y.date:(x.createdAt||0)>(y.createdAt||0);
+const divChip=i=>`<span class="dchip d${i}">${DIVS[i]}</span>`;
+const DK={km:'Más km en el plazo',first_to:'Primero en llegar a X km',best_pace:'Mejor ritmo en una carrera',dare:'Desafío: que corra X km de una tirada'};
+const DK_T={first_to:['Objetivo (km)',20,'Gana quien llegue antes a esos km sumando carreras.'],best_pace:['Distancia mínima (km)',5,'Gana el mejor ritmo en una carrera de al menos esa distancia.'],dare:['Distancia de la tirada (km)',15,'Tu rival gana si corre esa distancia de una vez antes de que acabe el plazo. Si no, ganas tú.'],km:['',null,'Gana quien sume más km hasta que acabe el plazo.']};
+function duelDesc(d){const t=fmtKm(d.target);return d.kind==='km'?'Quién hace más km':d.kind==='first_to'?`Primero en llegar a ${t} km`:d.kind==='best_pace'?`Mejor ritmo en ${t} km o más`:`${name(d.b)} tiene que correr ${t} km de una tirada`}
+function duelScore(d){
+ const ra=runsIn(d.a,d.start,d.end),rb=runsIn(d.b,d.start,d.end),over=d.end<today();
+ let va,vb,w=null,done=over,at=d.end,fmt=v=>fmtKm(v)+' km',low=false;
+ if(d.kind==='km'){va=sumKm(ra);vb=sumKm(rb)}
+ else if(d.kind==='first_to'){
+  const hit=rs=>{let c=0;for(const r of asc(rs)){c+=+r.km||0;if(c>=d.target)return r}return null};
+  va=sumKm(ra);vb=sumKm(rb);const ha=hit(ra),hb=hit(rb);
+  if(ha||hb){done=true;const first=!hb?ha:!ha?hb:later(ha,hb)?hb:ha;w=first===ha?d.a:d.b;at=first.date}}
+ else if(d.kind==='best_pace'){const bp=rs=>{const ok=rs.filter(r=>r.km>=d.target&&r.sec>0);return ok.length?Math.min(...ok.map(r=>r.sec/r.km)):null};va=bp(ra);vb=bp(rb);fmt=v=>v==null?'–':fmtT(v)+' /km';low=true}
+ else{va=null;const ok=rb.filter(r=>r.km>=d.target);vb=Math.max(0,...rb.map(r=>+r.km||0));fmt=v=>v==null?'Retador':'mejor: '+fmtKm(v)+' km';
+  if(ok.length){done=true;w=d.b;at=asc(ok)[0].date}else if(over)w=d.a}
+ if(done&&!w){if(low){w=va==null&&vb==null?'tie':va==null?d.b:vb==null?d.a:va<vb?d.a:vb<va?d.b:'tie'}else w=va>vb?d.a:vb>va?d.b:'tie'}
+ return{va,vb,w,done,at,fmt}}
+const duelsWith=uid=>S.duels.filter(d=>d.a===uid||d.b===uid);
+function duelCard(d){
+ const s=duelScore(d),me=S.uid,isA=d.a===me,isB=d.b===me,left=Math.round((parseD(d.end)-parseD(today()))/864e5);
+ const st=d.status==='pending'?(isB?'Te ha retado':isA?'Esperando respuesta':'Pendiente'):s.done?(s.w==='tie'?'Empate':'Gana '+name(s.w)):d.start>today()?'Empieza el '+fmtDate(d.start):left===0?'Último día':`Quedan ${left+1} días`;
+ const side=(u,v)=>`<div class="dside ${s.done&&s.w===u?'win':''}">${av(u)}<div class="nm">${esc(name(u))}${u===me?' <span class="mut">(tú)</span>':''}</div><div class="num">${esc(s.fmt(v))}</div></div>`;
+ let bars='';
+ if(d.kind==='km'&&(s.va||s.vb)){const p=s.va/(s.va+s.vb)*100;bars=`<div class="tug" aria-hidden="true"><i style="width:${p.toFixed(1)}%"></i></div>`}
+ else if(d.kind==='first_to')bars=`<div class="grid2 dbars"><div class="bar"><i style="width:${Math.min(100,s.va/d.target*100).toFixed(1)}%"></i></div><div class="bar"><i style="width:${Math.min(100,s.vb/d.target*100).toFixed(1)}%"></i></div></div>`;
+ else if(d.kind==='dare')bars=`<div class="bar" style="margin-top:10px"><i style="width:${Math.min(100,s.vb/d.target*100).toFixed(1)}%"></i></div>`;
+ let acts='';
+ if(d.status==='pending'&&isB)acts=`<button class="btn sm" data-act="duel-yes" data-id="${esc(d.id)}">Aceptar</button><button class="btn sm ghost" data-act="duel-no" data-id="${esc(d.id)}">Rechazar</button>`;
+ else if(d.status==='pending'&&isA)acts=`<button class="x" style="margin-left:0" data-act="duel-cancel" data-id="${esc(d.id)}">Retirar reto</button>`;
+ else if(d.status==='accepted'&&s.done&&(isA||isB))acts=`<button class="btn sm ${s.w===me?'ghost':'yel'}" data-act="rematch" data-id="${esc(d.id)}">${s.w===me?'Dar revancha':'Pedir revancha'}</button>`;
+ else if(d.status==='accepted'&&isA)acts=`<button class="x" style="margin-left:0" data-act="duel-cancel" data-id="${esc(d.id)}">Anular duelo</button>`;
+ return `<div class="duel ${d.status==='pending'?'pend':''} ${s.done&&d.status==='accepted'?'over':''}"><div class="dh"><h3>${esc(duelDesc(d))}</h3><span class="tag">${esc(st)}</span></div>
+ <div class="meta">${esc(fmtDate(d.start))} – ${esc(fmtDate(d.end))}${d.rematchOf?' · Revancha':''}</div>
+ <div class="vs">${side(d.a,s.va)}<b class="x" aria-hidden="true">VS</b>${side(d.b,s.vb)}</div>${bars}
+ ${d.stake?`<p class="stake">Se juegan: <b>${esc(d.stake)}</b></p>`:''}${acts?`<div class="row" style="margin-top:10px">${acts}</div>`:''}</div>`}
+const duelForm=(p={})=>{const others=teamMembers().filter(u=>u!==S.uid);if(!others.length)return `<div class="empty"><h3>Necesitas un rival</h3><p>Invita a alguien al equipo para poder retarle.</p></div>`;
+ const k=p.kind||'km',T=DK_T[k],days=p.days||7;
+ return `<form data-form="duel"${p.rematch?` data-rematch="${esc(p.rematch)}"`:''}><label class="f"><span>Rival</span><select class="in" name="opp">${others.map(u=>`<option value="${esc(u)}"${u===p.opp?' selected':''}>${esc(name(u))}</option>`).join('')}</select></label>
+ <label class="f"><span>Tipo de duelo</span><select class="in" name="kind" data-dkind>${Object.entries(DK).map(([v,l])=>`<option value="${v}"${v===k?' selected':''}>${l}</option>`).join('')}</select></label><p class="hint" data-dk-hint style="margin-top:-4px">${T[2]}</p>
+ <div class="grid2"><label class="f" data-tgt${k==='km'?' hidden':''}><span data-tgt-l>${T[0]}</span><input class="in" name="target" inputmode="decimal" value="${esc(String(p.target??T[1]??'').replace('.',','))}"></label><label class="f"><span>Duración</span><select class="in" name="days">${[[3,'3 días'],[7,'1 semana'],[14,'2 semanas'],[30,'1 mes']].map(([v,l])=>`<option value="${v}"${v===days?' selected':''}>${l}</option>`).join('')}</select></label></div>
+ <label class="f"><span>Qué os jugáis (opcional)</span><input class="in" name="stake" maxlength="80" placeholder="El que pierda paga el café" value="${esc(p.stake||'')}"></label>
+ <p class="hint">Cuentan las carreras desde hoy. Tu rival tiene que aceptar el reto.</p><p class="err" data-err></p><button class="btn full">Enviar reto</button></form>`};
+document.addEventListener('change',e=>{const s=e.target.closest('[data-dkind]');if(!s)return;const f=s.form,T=DK_T[s.value];f.querySelector('[data-dk-hint]').textContent=T[2];const l=f.querySelector('[data-tgt]');l.hidden=s.value==='km';f.querySelector('[data-tgt-l]').textContent=T[0];if(T[1])f.target.value=String(T[1])});
+
+/* récords */
+const REC=[['long','Salida más larga',v=>fmtKm(v)+' km'],['p5','Mejor ritmo (5 km o más)',v=>fmtT(v)+' /km',1],['p10','Mejor ritmo (10 km o más)',v=>fmtT(v)+' /km',1],['p21','Mejor ritmo (media maratón)',v=>fmtT(v)+' /km',1],['wk','Más km en una semana',v=>fmtKm(v)+' km'],['mo','Más km en un mes',v=>fmtKm(v)+' km']];
+function recordsOf(uid){const rs=asc(runsOf(uid)),o={},wk={},mo={};
+ for(const r of rs){if(!(r.km>0))continue;if(!o.long||r.km>o.long.v)o.long={v:r.km,run:r.id,date:r.date};
+  if(r.sec>0)for(const [k,min] of [['p5',5],['p10',10],['p21',HALF]])if(r.km>=min){const p=r.sec/r.km;if(!o[k]||p<o[k].v)o[k]={v:p,run:r.id,date:r.date}}
+  const w=ymd(monday(parseD(r.date)));wk[w]=(wk[w]||0)+r.km;const m=r.date.slice(0,7)+'-01';mo[m]=(mo[m]||0)+r.km}
+ for(const [k,obj] of [['wk',wk],['mo',mo]])for(const [p,v] of Object.entries(obj).sort()) if(!o[k]||v>o[k].v+1e-9)o[k]={v,date:p};
+ return o}
+const better=(k,a,b)=>REC.find(x=>x[0]===k)[3]?a<b-1e-9:a>b+1e-9;
+function recDiff(before,after){if(!before||!Object.keys(before).length)return[];return REC.filter(([k])=>after[k]&&(!before[k]||better(k,after[k].v,before[k].v))).map(([k,l,f])=>l+': '+f(after[k].v))}
+
+/* liga: cada semana cerrada sube el tercio con más km y baja el tercio de abajo (y quien no corre) */
+function zones(rows){const n=rows.length;if(!n)return{up:[],down:[]};const k=n>=3?Math.floor(n/3):1;
+ const up=rows.slice(0,k).filter(r=>r.km>0).map(r=>r.u);
+ const down=rows.filter((r,i)=>!up.includes(r.u)&&(i>=n-k||!(r.km>0))).map(r=>r.u);return{up,down}}
+function computeLeague(){const ids=teamMembers(),div={},move={},diamondAt={},cw=weekStart();
+ let w=ymd(monday(parseD((S.team?.created_at||today()).slice(0,10)))),g=0;
+ while(w<cw&&g++<156){const we=addDays(w,6),part=ids.filter(u=>(S.joined[u]||'0000')<=we);
+  part.forEach(u=>{if(!(u in div))div[u]=0});
+  const rows=part.map(u=>({u,km:sumKm(runsIn(u,w,we))})).sort((a,b)=>b.km-a.km),{up,down}=zones(rows);
+  part.forEach(u=>move[u]=0);
+  up.forEach(u=>{if(div[u]<3){div[u]++;move[u]=1;if(div[u]===3&&!diamondAt[u])diamondAt[u]=we}});
+  down.forEach(u=>{if(div[u]>0){div[u]--;move[u]=-1}});
+  w=addDays(w,7)}
+ ids.forEach(u=>{if(!(u in div))div[u]=0});return{div,move,diamondAt}}
+
+/* medallas con fecha */
+const BADGES=[['first','Primer paso','1 carrera'],['ten','Constante','10 carreras'],['fifty','Incansable','50 carreras'],['k50','Medio centenar','50 km en total'],['k100','Fondista','100 km en total'],['k250','Ultra','250 km en total'],['k1000','Mil km','1.000 km en total'],['half','Media maratón','Una salida de 21,1 km'],['mar','Maratón','Una salida de 42,2 km'],['double','Doblete','Dos carreras el mismo día'],['perfect','Semana perfecta','Correr 5 días de una semana'],['st4','Racha de 4','4 semanas seguidas'],['st12','Racha de 12','12 semanas seguidas'],['host','Anfitrión','Proponer una quedada'],['king','Rey de la quedada','Ir a 5 quedadas'],['duel1','Duelista','Ganar un duelo'],['duel5','Gladiador','Ganar 5 duelos'],['rec','Plusmarquista','Tener un récord del equipo'],['diam','Diamante','Llegar a la liga Diamante'],['vet','Veterano','6 meses corriendo']];
+function badgesOf(uid){const at={},set=(k,d)=>{if(d&&!at[k])at[k]=d};let n=0,km=0;const days={},wd={},weeks=new Set();
+ for(const r of asc(runsOf(uid))){n++;km+=+r.km||0;
+  if(n>=1)set('first',r.date);if(n>=10)set('ten',r.date);if(n>=50)set('fifty',r.date);
+  if(km>=50)set('k50',r.date);if(km>=100)set('k100',r.date);if(km>=250)set('k250',r.date);if(km>=1000)set('k1000',r.date);
+  if(r.km>=HALF)set('half',r.date);if(r.km>=MAR)set('mar',r.date);
+  days[r.date]=(days[r.date]||0)+1;if(days[r.date]===2)set('double',r.date);
+  const w=ymd(monday(parseD(r.date)));(wd[w]=wd[w]||new Set()).add(r.date);if(wd[w].size>=5)set('perfect',r.date);
+  if(!weeks.has(w)){weeks.add(w);let c=0,x=w;while(weeks.has(x)){c++;x=addDays(x,-7)}if(c>=4)set('st4',r.date);if(c>=12)set('st12',r.date)}}
+ if(at.first&&addDays(at.first,182)<=today())set('vet',addDays(at.first,182));
+ const evs=S.events.filter(e=>e.uid===uid).map(e=>e.date).sort();set('host',evs[0]);
+ const went=S.rsvps.filter(x=>x.uid===uid).map(x=>S.events.find(e=>e.id===x.eventId)?.date).filter(d=>d&&d<=today()).sort();set('king',went[4]);
+ const won=S.duels.filter(d=>d.status==='accepted').map(d=>({d,s:duelScore(d)})).filter(x=>x.s.done&&x.s.w===uid).map(x=>x.s.at).sort();set('duel1',won[0]);set('duel5',won[4]);
+ const tr=Object.values(S.teamRec||{}).filter(x=>x.u===uid).map(x=>x.date).sort();set('rec',tr[0]);
+ set('diam',S.league?.diamondAt[uid]);
+ return BADGES.map(([k,t,d])=>({k,t,d,at:at[k]||null}))}
+const badgeGrid=bs=>`<div class="badges">${bs.map(b=>`<div class="badge ${b.at?'on':''}"><b>${esc(b.t)}</b><small>${esc(b.d)}${b.at?'<br>'+esc(fmtDate(b.at)):''}</small></div>`).join('')}</div>`;
+
+/* derivados: se recalculan tras cada carga */
+function derive(){const ids=teamMembers();S.recs={};S.recRun={};S.teamRec={};
+ ids.forEach(u=>{const r=S.recs[u]=recordsOf(u);for(const [k,l] of REC)if(r[k]?.run)(S.recRun[r[k].run]=S.recRun[r[k].run]||[]).push(l)});
+ for(const [k] of REC)for(const u of ids){const x=S.recs[u][k];if(x&&(!S.teamRec[k]||better(k,x.v,S.teamRec[k].v)||(Math.abs(x.v-S.teamRec[k].v)<1e-9&&x.date<S.teamRec[k].date)))S.teamRec[k]={u,v:x.v,date:x.date,run:x.run}}
+ S.league=computeLeague();S.badges={};ids.forEach(u=>S.badges[u]=badgesOf(u))}
+
+/* vistas de competición */
+const METRICS={km:['Km',rs=>sumKm(rs),v=>fmtKm(v)+' km'],runs:['Carreras',rs=>rs.length,v=>v+' carrera'+(v===1?'':'s')],pace:['Ritmo',rs=>{const k=sumKm(rs),s=rs.reduce((a,r)=>a+(+r.sec||0),0);return k>=3&&s>0?s/k:null},v=>v==null?'–':fmtT(v)+' /km'],days:['Días activos',rs=>new Set(rs.map(r=>r.date)).size,v=>v+' día'+(v===1?'':'s')]};
+function vTabla(){const from=S.rk==='week'?weekStart():S.rk==='month'?monthStart():'',m=S.rkm||'km',[,calc,fmt]=METRICS[m],low=m==='pace';
+ const rows=teamMembers().map(uid=>{const rs=runsOf(uid).filter(r=>!from||r.date>=from);return{uid,v:calc(rs),n:rs.length}})
+  .sort((a,b)=>low?((a.v==null)-(b.v==null)||a.v-b.v):(b.v-a.v||b.n-a.n));
+ const has=r=>low?r.v!=null:r.v>0,vals=rows.filter(has).map(r=>r.v),max=Math.max(1e-9,...vals),min=Math.min(...vals);
+ const w=r=>!has(r)?0:low?min/r.v*100:r.v/max*100;
+ const seg=`<div class="seg" role="tablist">${[['week','Semana'],['month','Mes'],['all','Siempre']].map(([k,l])=>`<button data-rk="${k}" class="${S.rk===k?'on':''}" aria-selected="${S.rk===k}">${l}</button>`).join('')}</div>`;
+ const chips=`<div class="chips">${Object.entries(METRICS).map(([k,[l]])=>`<button data-rkm="${k}" class="${m===k?'on':''}" aria-pressed="${m===k}">${l}</button>`).join('')}</div>`;
+ const top=rows.filter(has).slice(0,3);
+ const pod=top.length?`<div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod g${i+1}" data-act="profile" data-id="${esc(top[i].uid)}"><div class="p">${i+1}º</div>${av(top[i].uid)}<div class="nm">${esc(name(top[i].uid))}</div><div class="num">${esc(fmt(top[i].v))}</div></div>`:'<div></div>').join('')}</div>`:`<div class="empty"><h3>Nadie ha corrido todavía</h3><p>${low?'El ritmo cuenta a partir de 3 km en el periodo.':'El primer kilómetro te pone en cabeza.'}</p></div>`;
+ return `${seg}${chips}${pod}<div>${rows.map((r,i)=>`<button class="rk ${r.uid===S.uid?'me':''}" data-act="profile" data-id="${esc(r.uid)}"><span class="pos">${has(r)?i+1:'–'}</span>${av(r.uid,'s')}<div><div class="nm">${esc(name(r.uid))}</div><div class="bar"><i style="width:${w(r).toFixed(1)}%"></i></div></div><div class="v"><b>${esc(fmt(r.v))}</b><div class="mut" style="font-size:13px">${r.n} carrera${r.n===1?'':'s'}</div></div></button>`).join('')}</div>`}
+function vLiga(){const L=S.league,ws=weekStart(),md=L.div[S.uid]||0;
+ const rows=teamMembers().map(u=>({u,km:sumKm(runsIn(u,ws))})).sort((a,b)=>b.km-a.km),{up,down}=zones(rows);
+ const dl=6-((new Date().getDay()+6)%7);
+ const mine=up.includes(S.uid)?(md<3?'Ahora mismo subes a '+DIVS[md+1]:'Ahora mismo sigues en lo más alto'):down.includes(S.uid)?(md>0?'Ahora mismo bajarías a '+DIVS[md-1]:'Corre para salir de la zona baja'):'Zona tranquila: ni subes ni bajas';
+ return `<div class="league d${md}"><small>Tu división</small><div class="lname">${DIVS[md]}</div><div class="ladder" aria-hidden="true">${DIVS.map((_,i)=>`<i class="${i<=md?'on':''}"></i>`).join('')}</div><p>${esc(mine)} · la semana se cierra ${dl?'en '+dl+' día'+(dl===1?'':'s'):'esta noche'}.</p></div>
+ <p class="hint" style="margin:10px 0 14px">Cada lunes, el tercio que más km hizo la semana anterior sube una división y el tercio de abajo (y quien no corrió) baja.</p>
+ <div>${rows.map((r,i)=>{const z=up.includes(r.u)?'up':down.includes(r.u)?'down':'',mv=L.move[r.u];return `<button class="rk lg ${z} ${r.u===S.uid?'me':''}" data-act="profile" data-id="${esc(r.u)}"><span class="pos">${i+1}</span>${av(r.u,'s')}<div><div class="nm">${esc(name(r.u))} ${mv>0?'<span class="mv up" title="Subió la semana pasada">▲</span>':mv<0?'<span class="mv dn" title="Bajó la semana pasada">▼</span>':''}</div>${divChip(L.div[r.u]||0)}</div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="zl">${z==='up'?'Sube':z==='down'?'Baja':''}</div></div></button>`}).join('')}</div>`}
+function recRows(o,holder){return REC.filter(([k])=>o[k]).map(([k,l,f])=>{const x=o[k];return `<div class="mem rec">${holder?av(x.u,'s'):''}<span class="nm">${esc(l)}${holder?`<small class="mut">${esc(name(x.u))}</small>`:''}</span><span class="v"><b>${esc(f(x.v))}</b><small class="mut">${esc(k==='mo'?MON[+x.date.slice(5,7)-1]+' '+x.date.slice(0,4):k==='wk'?'sem. del '+fmtDate(x.date):fmtDate(x.date))}</small></span></div>`}).join('')}
+function vRecords(){const mine=S.recs[S.uid]||{};
+ return `<div class="sec-h" style="margin-top:0"><h2>Récords del equipo</h2></div>${Object.keys(S.teamRec).length?recRows(S.teamRec,true):'<div class="empty"><p>Aún no hay récords. Registra carreras para estrenarlos.</p></div>'}
+ <div class="sec-h"><h2>Tus récords</h2></div>${Object.keys(mine).length?recRows(mine,false):'<div class="empty"><p>Tu primera carrera ya será un récord.</p></div>'}`}
+function vRanking(){const v=S.rkv||'tabla';
+ return `<h1 class="view-title">Ranking</h1><div class="seg" role="tablist">${[['liga','Liga'],['tabla','Clasificación'],['rec','Récords']].map(([k,l])=>`<button data-rkv="${k}" class="${v===k?'on':''}" aria-selected="${v===k}">${l}</button>`).join('')}</div>${v==='liga'?vLiga():v==='rec'?vRecords():vTabla()}`}
+function vDuelos(){const mine=S.duels.filter(d=>d.a===S.uid||d.b===S.uid),others=S.duels.filter(d=>d.status==='accepted'&&d.a!==S.uid&&d.b!==S.uid);
+ const pend=mine.filter(d=>d.status==='pending').sort((a,b)=>(b.b===S.uid)-(a.b===S.uid));
+ const act=[...mine,...others].filter(d=>d.status==='accepted'&&!duelScore(d).done).sort((a,b)=>a.end.localeCompare(b.end));
+ const fin=S.duels.filter(d=>d.status==='accepted'&&duelScore(d).done).sort((a,b)=>duelScore(b).at.localeCompare(duelScore(a).at)).slice(0,8);
+ return `<div class="row" style="justify-content:space-between"><h2 class="view-title" style="font-size:26px;margin:0">Duelos</h2><button class="btn sm" data-act="new-duel">+ Retar a alguien</button></div>
+ <div class="stack-y" style="margin-top:12px">${pend.map(duelCard).join('')}${act.map(duelCard).join('')}${!pend.length&&!act.length?`<div class="empty"><h3>Sin duelos en marcha</h3><p>Reta a un compañero: quién hace más km esta semana, quién llega antes a 30 km, quién corre más rápido un 10K…</p></div>`:''}</div>
+ ${fin.length?`<details style="margin-top:14px"><summary class="mut" style="cursor:pointer;min-height:44px">Duelos terminados (${fin.length})</summary><div class="stack-y" style="margin-top:10px">${fin.map(duelCard).join('')}</div></details>`:''}`}
+function nudgeCard(){const ws=weekStart(),rows=teamMembers().map(u=>({u,km:sumKm(runsIn(u,ws))})).sort((a,b)=>b.km-a.km);if(rows.length<2)return '';
+ const i=rows.findIndex(r=>r.u===S.uid);if(i<0)return '';const me=rows[i];
+ if(i===0&&me.km>0){const d=me.km-rows[1].km;return `<div class="card pique"><b>Vas líder de la semana</b><span>${esc(name(rows[1].u))} está a ${esc(fmtKm(d))} km. No te relajes.</span></div>`}
+ const ah=rows[i-1]||rows[0];if(!(ah.km>0))return '';const d=Math.max(0.1,ah.km-me.km+0.1);
+ return `<div class="card pique"><b>Te faltan ${esc(fmtKm(d))} km para adelantar a ${esc(name(ah.u))}</b><span>Vas ${i+1}º esta semana.${i>1?' El líder es '+esc(name(rows[0].u))+'.':''}</span></div>`}
+function feedItems(){const from=addDays(today(),-30),items=sortRuns(S.runs).slice(0,40).map(r=>({date:r.date,o:2,html:runCard(r)}));
+ teamMembers().forEach(u=>(S.badges[u]||[]).forEach(b=>{if(b.at&&b.at>=from&&b.at<=today())items.push({date:b.at,o:1,html:`<div class="card fe" data-act="profile" data-id="${esc(u)}">${av(u,'s')}<span><b>${esc(name(u))}</b> ha conseguido la medalla <b>${esc(b.t)}</b><small class="mut">${esc(rel(b.at))} · ${esc(b.d)}</small></span><span class="medal" aria-hidden="true">★</span></div>`})}));
+ S.duels.filter(d=>d.status==='accepted').forEach(d=>{const s=duelScore(d);if(!s.done||s.at<from||s.at>today())return;const l=s.w===d.a?d.b:d.a;
+  items.push({date:s.at,o:0,html:`<div class="card fe">${av(s.w==='tie'?d.a:s.w,'s')}<span>${s.w==='tie'?`<b>${esc(name(d.a))}</b> y <b>${esc(name(d.b))}</b> empatan el duelo`:`<b>${esc(name(s.w))}</b> gana el duelo a <b>${esc(name(l))}</b>`}<small class="mut">${esc(rel(s.at))} · ${esc(duelDesc(d))}${d.stake?' · Se jugaban: '+esc(d.stake):''}</small></span><span class="medal" aria-hidden="true">⚔</span></div>`})});
+ return items.sort((a,b)=>b.date.localeCompare(a.date)||a.o-b.o).slice(0,60)}
+function openProfile(uid){const rs=runsOf(uid),tk=sumKm(rs),sec=rs.reduce((a,r)=>a+(+r.sec||0),0),ms=monthStart(),ys=today().slice(0,4)+'-01-01',dv=S.league?.div[uid]||0;
+ let h=`<div class="prof">${av(uid,'l')}<div><div class="row" style="gap:8px">${divChip(dv)}<span class="mut">${streak(uid)} semanas seguidas</span></div></div></div>
+ <div class="bib-stats pstats"><div><b>${esc(fmtKm(tk))}</b><small>km en total</small></div><div><b>${rs.length}</b><small>carreras</small></div><div><b>${pace(sec,tk)}</b><small>ritmo medio</small></div></div>`;
+ if(uid!==S.uid){const ds=S.duels.filter(d=>d.status==='accepted'&&((d.a===uid&&d.b===S.uid)||(d.b===uid&&d.a===S.uid))).map(duelScore).filter(s=>s.done);
+  const W=ds.filter(s=>s.w===S.uid).length,Lo=ds.filter(s=>s.w===uid).length,E=ds.filter(s=>s.w==='tie').length;
+  const kmm=u=>sumKm(runsIn(u,ms)),kmy=u=>sumKm(runsIn(u,ys)),nm=u=>runsIn(u,ms).length;
+  const rows=[['Duelos ganados',W,Lo,String(W),String(Lo)],['Km este mes',kmm(S.uid),kmm(uid),fmtKm(kmm(S.uid)),fmtKm(kmm(uid))],['Km este año',kmy(S.uid),kmy(uid),fmtKm(kmy(S.uid)),fmtKm(kmy(uid))],['Carreras este mes',nm(S.uid),nm(uid),String(nm(S.uid)),String(nm(uid))]];
+  h+=`<div class="sec-h"><h2>Cara a cara</h2>${E?`<span class="mut">${E} empate${E===1?'':'s'}</span>`:''}</div><div class="h2h"><div class="h2h-r hd"><b>Tú</b><span></span><b>${esc(name(uid))}</b></div>${rows.map(([l,a,b,fa,fb])=>`<div class="h2h-r"><b class="${a>b?'lead':''}">${esc(fa)}</b><span>${esc(l)}</span><b class="${b>a?'lead':''}">${esc(fb)}</b></div>`).join('')}</div>
+  <button class="btn full" style="margin-top:12px" data-act="new-duel" data-id="${esc(uid)}">Retar a ${esc(name(uid))}</button>`}
+ const rec=S.recs[uid]||{};h+=`<div class="sec-h"><h2>Récords</h2></div>${Object.keys(rec).length?recRows(rec,false):'<p class="mut">Sin carreras todavía.</p>'}`;
+ const bs=(S.badges[uid]||[]).filter(b=>b.at);h+=`<div class="sec-h"><h2>Medallas</h2><span class="mut">${bs.length}/${BADGES.length}</span></div>${bs.length?badgeGrid(bs):'<p class="mut">Ninguna todavía.</p>'}`;
+ openSheet('profile',esc(name(uid))+(uid===S.uid?' (tú)':''),h)}
+
 /* ---------- hoja inferior ---------- */
 const sheet=$('#sheet'),panel=$('#panel');
 function openSheet(kind,title,body){S.sheet=kind;panel.innerHTML=`<div class="panel-h"><h2>${title}</h2><button class="close" data-act="close" aria-label="Cerrar">×</button></div>${body}`;sheet.hidden=false;const f=panel.querySelector('input,textarea');if(f&&matchMedia('(min-width:700px)').matches)setTimeout(()=>f.focus(),60)}
@@ -502,6 +675,7 @@ const forms={
    if(S.photoBlob){err.textContent='Subiendo foto…';const path=S.uid+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
     const up=await sb.storage.from('run-photos').upload(path,S.photoBlob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;row.photo=path;err.textContent=''}
    else if(f.dataset.removePhoto)row.photo=null;
+   S.recBefore=recordsOf(S.uid);
    if(editId){row.updated_at=new Date().toISOString();await q(sb.from('runs').update(row).eq('id',editId))}else await q(sb.from('runs').insert(row));
    if(old?.photo&&('photo' in row)&&row.photo!==old.photo)sb.storage.from('run-photos').remove([old.photo]).catch(()=>{});
   }catch(e){err.textContent='';fail(e);return}
@@ -510,6 +684,10 @@ const forms={
   if(await dbw(()=>q(sb.from('events').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),date:f.date.value,time:f.time.value.slice(0,5),place:f.place.value.trim().slice(0,80),km:km>0&&km<=300?km:null,pace:f.pace.value.trim().slice(0,12),level:f.level.value})))){closeSheet();toast('Quedada propuesta. Avisaremos al equipo.')}},
  async chal(f,err){const t=num(f.target.value);if(!(t>0)){err.textContent='Pon un objetivo mayor que 0.';return}if(f.end.value<f.start.value){err.textContent='La fecha de fin va después del inicio.';return}
   if(await dbw(()=>q(sb.from('challenges').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),kind:f.kind.value,target:t,start_date:f.start.value,end_date:f.end.value})))){closeSheet();toast('¡Reto creado!')}},
+ async duel(f,err){const kind=f.kind.value,t=num(f.target.value),days=+f.days.value||7;
+  if(kind!=='km'&&!(t>0&&t<=500)){err.textContent='Pon un objetivo en km.';return}
+  const row={team_id:S.teamId,opponent:f.opp.value,kind,target:kind==='km'?null:Math.round(t*100)/100,start_date:today(),end_date:addDays(today(),days-1),stake:f.stake.value.trim().slice(0,80)||null};if(f.dataset.rematch)row.rematch_of=f.dataset.rematch;
+  if(await dbw(()=>q(sb.from('duels').insert(row)))){closeSheet();S.tab='retos';render();toast('Reto enviado a '+name(row.opponent)+'.')}},
  async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
  async link(f,err){const email=f.email.value.trim(),pw=f.pw.value;if(pw.length<6){err.textContent='La contraseña necesita al menos 6 caracteres.';return}
   let r=await sb.auth.updateUser({email});if(r.error){err.textContent=authMsg(r.error);return}
@@ -602,6 +780,8 @@ document.addEventListener('click',async e=>{
  if(e.target===sheet){closeSheet();return}
  const t=e.target.closest('[data-tab],[data-tab-go]');if(t){S.tab=t.dataset.tab||t.dataset.tabGo;try{history.replaceState(null,'','#'+S.tab)}catch(_){}render();scrollTo(0,0);return}
  const rk=e.target.closest('[data-rk]');if(rk){S.rk=rk.dataset.rk;render();return}
+ const rkm=e.target.closest('[data-rkm]');if(rkm){S.rkm=rkm.dataset.rkm;render();return}
+ const rkv=e.target.closest('[data-rkv]');if(rkv){S.rkv=rkv.dataset.rkv;render();return}
  const pr=e.target.closest('[data-preset]');if(pr){const p=JSON.parse(pr.dataset.preset),f=pr.closest('form');for(const k in p)if(f[k])f[k].value=p[k];return}
  const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
  switch(a.dataset.act){
@@ -621,6 +801,12 @@ document.addEventListener('click',async e=>{
   case 'edit-run':{const r=S.runs.find(x=>x.id===id);if(!r)break;S.impRoute=null;S.photoBlob=null;openSheet('run','Editar carrera',runForm(r));break}
   case 'rm-photo':{const f=a.closest('form');S.photoBlob=null;f.dataset.removePhoto='1';f.querySelector('[data-photo-prev]').innerHTML='';break}
   case 'new-ev':openSheet('ev','Proponer quedada',evForm());break;
+  case 'new-duel':openSheet('duel','Retar a alguien',duelForm({opp:id}));break;
+  case 'duel-yes':case 'duel-no':{const y=a.dataset.act==='duel-yes';a.disabled=true;if(await dbw(()=>q(sb.rpc('respond_duel',{p_id:id,p_accept:y}))))toast(y?'¡Duelo aceptado! A correr.':'Reto rechazado.');a.disabled=false;break}
+  case 'duel-cancel':openSheet('confirm','¿Anular el duelo?','<p>El duelo desaparecerá y no contará para nadie.</p><div class="row"><button class="btn" data-act="do-duel-cancel" data-id="'+esc(id)+'">Sí, anular</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
+  case 'do-duel-cancel':if(await dbw(()=>q(sb.rpc('cancel_duel',{p_id:id})))){closeSheet();toast('Duelo anulado.')}break;
+  case 'rematch':{const d=S.duels.find(x=>x.id===id);if(!d)break;openSheet('duel','Revancha',duelForm({opp:d.a===S.uid?d.b:d.a,kind:d.kind,target:d.target,days:[3,7,14,30].includes(Math.round((parseD(d.end)-parseD(d.start))/864e5)+1)?Math.round((parseD(d.end)-parseD(d.start))/864e5)+1:7,stake:d.stake,rematch:d.id}));break}
+  case 'profile':openProfile(id);break;
   case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
   case 'comments':S.openRun=id;openSheet('comments','Comentarios','<div id="cmlist"></div><form data-form="cm" style="margin-top:12px" class="row"><input class="in" name="text" maxlength="280" placeholder="¡Vaya ritmo!" style="flex:1" autocomplete="off"><button class="btn">Enviar</button></form>');renderComments();break;
   case 'kudo':{const has=S.kudos.some(k=>k.runId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('kudos').delete().eq('run_id',id).eq('user_id',S.uid):sb.from('kudos').insert({run_id:id})));a.disabled=false;break}
@@ -648,18 +834,18 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0)
 
 /* ---------- datos ---------- */
 async function loadAll(){
- const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by)').eq('user_id',S.uid));
+ const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by,created_at)').eq('user_id',S.uid));
  S.teams=mt.map(m=>m.teams).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
  const myProf=await q(sb.from('profiles').select('nick').eq('user_id',S.uid).maybeSingle());if(myProf)S.profiles[S.uid]=myProf.nick;
- if(!S.teams.length){S.teamId=null;S.team=null;S.memberIds=[];['runs','events','chal','comments','kudos','rsvps'].forEach(k=>S[k]=[]);
+ if(!S.teams.length){S.teamId=null;S.team=null;S.memberIds=[];['runs','events','chal','comments','kudos','rsvps','duels'].forEach(k=>S[k]=[]);
   if(INV&&!S.invName){try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}}
   S.status='onboard';render();return}
  let pref=S.teamId;try{pref=pref||localStorage.getItem('dorsal_team')}catch(_){}
  if(!S.teams.some(t=>t.id===pref))pref=S.teams[0].id;S.teamId=pref;S.team=S.teams.find(t=>t.id===pref);
  const t=S.teamId;
- const mem=await q(sb.from('members').select('user_id').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);
+ const mem=await q(sb.from('members').select('user_id,joined_at').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);S.joined={};mem.forEach(m=>S.joined[m.user_id]=String(m.joined_at||'').slice(0,10));
  const ids=S.memberIds.length?S.memberIds:[S.uid];
- const [profs,runs,evs,ch,cm,kd,rs]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000))]);
+ const [profs,runs,evs,ch,cm,kd,rs,du]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000)),q(sb.from('duels').select('*').eq('team_id',t).in('status',['pending','accepted']).order('created_at',{ascending:false}).limit(300))]);
  profs.forEach(p=>S.profiles[p.user_id]=p.nick);
  S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,source:r.source,photo:r.photo,edited:!!r.updated_at,createdAt:Date.parse(r.created_at)}));
  const runIds=new Set(S.runs.map(r=>r.id));
@@ -667,10 +853,12 @@ async function loadAll(){
  S.chal=ch.map(c=>({id:c.id,uid:c.user_id,title:c.title,kind:c.kind,target:+c.target,start:c.start_date,end:c.end_date}));
  S.comments=cm.filter(c=>runIds.has(c.run_id)).map(c=>({id:c.id,runId:c.run_id,uid:c.user_id,text:c.text,createdAt:Date.parse(c.created_at)}));
  S.kudos=kd.filter(k=>runIds.has(k.run_id)).map(k=>({runId:k.run_id,uid:k.user_id}));S.rsvps=rs.map(r=>({eventId:r.event_id,uid:r.user_id}));
+ S.duels=du.filter(d=>S.memberIds.includes(d.challenger)&&S.memberIds.includes(d.opponent)).map(d=>({id:d.id,a:d.challenger,b:d.opponent,kind:d.kind,target:d.target==null?null:+d.target,start:d.start_date,end:d.end_date,stake:d.stake,status:d.status,rematchOf:d.rematch_of}));
  const need=[...new Set(S.runs.slice(0,60).map(r=>r.photo).filter(p=>p&&!S.photoUrls[p]))];
  if(need.length){try{const {data}=await sb.storage.from('run-photos').createSignedUrls(need,60*60*24);(data||[]).forEach(d=>{if(d.signedUrl&&/^https:\/\//.test(d.signedUrl))S.photoUrls[d.path]=d.signedUrl})}catch(_){}}
  const missing=[...new Set([...S.comments.map(c=>c.uid),...S.kudos.map(k=>k.uid),...S.rsvps.map(r=>r.uid)])].filter(u=>!S.profiles[u]);
  if(missing.length){try{(await q(sb.from('profiles').select('user_id,nick').in('user_id',missing.slice(0,100)))).forEach(p=>S.profiles[p.user_id]=p.nick)}catch(_){}}
+ derive();if(S.recBefore){const nw=recDiff(S.recBefore,S.recs[S.uid]||{});S.recBefore=null;if(nw.length)setTimeout(()=>toast('¡Nuevo récord! '+nw[0]),2700)}
  OWNER=!!S.team&&S.team.created_by===S.uid;try{S.sync=await q(sb.rpc('sync_status'))}catch(_){}S.status='ready';render();
  if(INV&&!S.teams.some(x=>x.code===INV)&&!S.invShown){S.invShown=true;try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}openSheet('teams',S.invName?'Unirte a '+esc(S.invName):'Unirte a un equipo',teamForms(!S.profiles[S.uid]))}
 }
