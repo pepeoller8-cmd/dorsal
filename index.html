@@ -2,9 +2,14 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e5432a">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Dorsal">
 <meta name="description" content="Corre en equipo: ranking semanal, retos, quedadas y kudos con tus amigos.">
 <meta property="og:title" content="Dorsal · Running en equipo">
@@ -34,16 +39,16 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:20}
+.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
 .logo{display:flex;align-items:center;gap:8px;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-style:italic;font-size:28px;letter-spacing:.01em}
 .logo svg{width:30px;height:30px}
-.teamchip{margin-left:auto;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.teamchip{border:0;color:#fff;cursor:pointer;min-height:36px;margin-left:auto;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
 .teamchip:empty{display:none}
 </style>
 <header class="top"><div class="wrap">
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#fff"/><circle cx="7.5" cy="10.5" r="1.6" fill="#e5432a"/><circle cx="24.5" cy="10.5" r="1.6" fill="#e5432a"/><text x="16" y="23" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="12" fill="#121417">42</text></svg>Dorsal</div>
-  <div class="teamchip" id="teamchip"></div>
+  <button class="teamchip" id="teamchip" data-act="teams" aria-label="Cambiar de equipo"></button>
 </div></header>
 
 <style>
@@ -104,6 +109,8 @@ main{padding:18px 0 32px}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:14px}
 .pill svg{width:18px;height:18px}
 .pill.on{background:var(--yel);border-color:var(--yel);color:#121417}
+.photo{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:12px;margin-top:12px;background:var(--bg)}
+.teamrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}.teamrow.on .v{color:var(--red2);font-weight:700}
 .route{display:block;width:100%;background:var(--bg);border-radius:12px;margin-top:12px;padding:8px}
 .imp{display:block;position:relative;margin-bottom:6px}.imp input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.imp:focus-within .btn{outline:3px solid var(--yel)}
 .x{margin-left:auto;border:0;background:none;color:var(--mut);min-height:40px;padding:0 8px;font-size:14px}
@@ -180,6 +187,8 @@ textarea.in{min-height:80px;resize:vertical}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
 .err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
+.steps{margin:10px 0 0;padding-left:20px}.steps li{margin:8px 0}.steps b{font-weight:700}
+.tok{font:600 14px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);border:1.5px dashed var(--red2);border-radius:10px;padding:10px;overflow-wrap:anywhere;margin:8px 0}
 .note{font-size:13px;color:var(--mut);margin-top:22px}
 .linkbtn{border:0;background:none;color:var(--red2);font-weight:700;text-decoration:underline;min-height:44px;padding:0 4px}
 .nudge{display:flex;align-items:center;gap:12px;width:100%;margin-top:14px;border:1.5px dashed var(--red2);text-align:left;font-weight:600;color:var(--ink)}
@@ -219,7 +228,7 @@ textarea.in{min-height:80px;resize:vertical}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
-const S={db:null,user:null,uid:null,meName:'',members:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
+const S={db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -237,11 +246,11 @@ const pace=(sec,km)=>km>0&&sec>0?fmtT(sec/km):'–';
 const DOW=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const fmtDate=s=>{const d=parseD(s);return `${DOW[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}`};
 const rel=s=>s===today()?'Hoy':s===addDays(today(),-1)?'Ayer':fmtDate(s);
-const name=uid=>S.members[uid]?.nick||'Corredor';
+const name=uid=>S.profiles[uid]||'Corredor';
 const initials=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
 const hue=uid=>{let h=0;for(const c of String(uid))h=(h*31+c.charCodeAt(0))%360;return (h*137)%360};
 const av=(uid,cls='')=>`<span class="av ${cls}" style="--h:${hue(uid)}" aria-hidden="true">${esc(initials(name(uid)))}</span>`;
-const teamMembers=()=>Object.entries(S.members).filter(([,m])=>m.teamId===S.teamId).map(([id])=>id);
+const teamMembers=()=>S.memberIds;
 const runsOf=uid=>S.runs.filter(r=>r.uid===uid);
 const inRange=(r,from,to)=>r.date>=from&&(!to||r.date<=to);
 const sumKm=rs=>rs.reduce((a,r)=>a+(+r.km||0),0);
@@ -267,7 +276,8 @@ function vInicio(){
     <div class="bib-num">${esc(fmtKm(km))}</div><div class="bib-lab">km esta semana</div>
     <div class="bib-stats"><div><b>${mine.length}</b><small>carreras</small></div><div><b>${pace(sec,km)}</b><small>ritmo /km</small></div><div><b>${streak(S.uid)}</b><small>semanas seguidas</small></div></div>
   </div>
-  <button class="btn full cta" data-act="new-run">+ Registrar carrera</button>
+  <div class="grid2 cta"><button class="btn full" data-act="new-run">+ Registrar carrera</button><button class="btn full ghost" data-act="share">Compartir mi semana</button></div>
+  ${installBanner()}
   ${S.authUser?.is_anonymous?`<button class="card nudge" data-act="go-acct">Guarda tu cuenta con email para usar Dorsal en otros dispositivos<span aria-hidden="true">›</span></button>`:''}
   <div class="card teamweek"><div class="num">${esc(fmtKm(teamKm))} km</div><div class="mut">entre todo el equipo esta semana</div></div>
   ${next?`<div class="sec-h"><h2>Próxima quedada</h2><button class="btn sm ghost" data-tab-go="quedadas">Ver todas</button></div>${evCard(next)}`:''}
@@ -276,14 +286,15 @@ function vInicio(){
 }
 function runCard(r){
   const k=S.kudos.filter(x=>x.runId===r.id),mine=k.some(x=>x.uid===S.uid),c=S.comments.filter(x=>x.runId===r.id).length;
-  const canDel=r.uid===S.uid||OWNER;
-  return `<article class="run"><div class="run-h">${av(r.uid)}<div><div class="who">${esc(name(r.uid))}</div><div class="when">${esc(rel(r.date))}</div></div><span class="tag">${esc(r.type||'Rodaje')}</span></div>
+  const canDel=r.uid===S.uid,pu=r.photo&&S.photoUrls[r.photo];
+  return `<article class="run"><div class="run-h">${av(r.uid)}<div><div class="who">${esc(name(r.uid))}</div><div class="when">${esc(rel(r.date))}${r.source==='apple'?' · Apple Watch':r.source==='file'?' · Importada':''}${r.edited?' · editada':''}</div></div><span class="tag">${esc(r.type||'Rodaje')}</span></div>
   <div class="run-s"><div><b>${esc(fmtKm(r.km))}</b><small>km</small></div><div><b>${esc(fmtT(r.sec||0))}</b><small>tiempo</small></div><div><b>${pace(r.sec,r.km)}</b><small>ritmo /km</small></div></div>
+  ${pu?`<img class="photo" loading="lazy" alt="Foto de ${esc(name(r.uid))}" src="${esc(pu)}">`:''}
   ${r.route?routeSvg(r.route):''}
   ${r.note?`<p class="run-note">${esc(r.note)}</p>`:''}
   <div class="run-a"><button class="pill ${mine?'on':''}" data-act="kudo" data-id="${esc(r.id)}" aria-pressed="${mine}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3L4 14h7l-1 7 9-11h-7z"/></svg>Kudos${k.length?' ('+k.length+')':''}</button>
   <button class="pill" data-act="comments" data-id="${esc(r.id)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>Comentar${c?' ('+c+')':''}</button>
-  ${canDel?`<button class="x" data-act="del" data-kind="runs" data-id="${esc(r.id)}">Borrar</button>`:''}</div></article>`;
+  ${canDel?`<button class="x" data-act="edit-run" data-id="${esc(r.id)}">Editar</button><button class="x" style="margin-left:0" data-act="del" data-kind="runs" data-id="${esc(r.id)}">Borrar</button>`:''}</div></article>`;
 }
 function vRanking(){
   const from=S.rk==='week'?weekStart():S.rk==='month'?monthStart():'';
@@ -330,7 +341,7 @@ function vEquipo(){
   const mem=teamMembers().map(u=>({u,km:sumKm(runsOf(u))})).sort((a,b)=>b.km-a.km);
   const my=runsOf(S.uid),tk=sumKm(my),n=my.length,st=streak(S.uid),lng=Math.max(0,...my.map(r=>+r.km||0));
   const B=[['Primer paso','1 carrera registrada',n>=1],['Constante','10 carreras',n>=10],['Medio centenar','50 km en total',tk>=50],['Fondista','100 km en total',tk>=100],['Racha de 4','4 semanas seguidas',st>=4],['Media maratón','Una salida de 21 km o más',lng>=21.0975],['Ultra','250 km en total',tk>=250],['Anfitrión','Proponer una quedada',S.events.some(e=>e.uid===S.uid)]];
-  return `<h1 class="view-title">${esc(S.team?.name||'Equipo')}</h1>
+  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">${esc(S.team?.name||'Equipo')}</h1><button class="btn sm ghost" data-act="teams">${S.teams.length>1?'Cambiar de equipo':'Otro equipo'}</button></div>
   <div class="code"><div><div style="font-size:14px;font-weight:600">Código de invitación</div><div class="num">${esc(S.team?.code||'——')}</div></div><button class="btn sm" data-act="copy">Copiar enlace</button></div>
   <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi equipo de running '+(S.team?.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
   <p class="hint" style="margin-top:8px">Quien abra el enlace entra directo al equipo, sin registrarse.</p>
@@ -338,18 +349,16 @@ function vEquipo(){
   <div>${mem.map(({u,km})=>`<div class="mem">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}</span><span class="v">${esc(fmtKm(km))} km</span></div>`).join('')}</div>
   <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b[2]).length}/${B.length}</span></div>
   <div class="badges">${B.map(([t,d,on])=>`<div class="badge ${on?'on':''}"><b>${t}</b><small>${d}</small></div>`).join('')}</div>
+  ${notifCard()}
   ${acctCard()}
+  ${watchCard()}
   <div class="sec-h"><h2>Tu perfil</h2></div>
-  <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir del equipo</button></div></form>
+  <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir de este equipo</button></div></form>
   <p class="note">Dorsal · fase 1.</p>`;
 }
 function vOnboard(){
   return `<section class="hero">${S.invName?`<p class="card" style="font-weight:600">Te han invitado a <b>${esc(S.invName)}</b>. Pon tu nombre y pulsa Unirme.</p>`:''}<h1>Corre <em>en equipo.</em></h1><p>Apunta tus carreras, compite en el ranking semanal, cumplid retos juntos y organizad quedadas.</p></section>
-  <label class="f" style="margin-top:16px"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" value="${esc(S.meName)}" placeholder="Cómo te verá tu equipo"></label>
-  <div class="ob" style="${INV?'display:flex;flex-direction:column-reverse':''}">
-   <form class="card" data-form="create"><h3>Crear un equipo</h3><label class="f"><span>Nombre del equipo</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear equipo</button></form>
-   <form class="card" data-form="join"><h3>Unirme con código</h3><label class="f"><span>Código de 6 letras</span><input class="in" name="code" maxlength="6" required value="${esc(INV)}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></label><p class="err" data-err></p><button class="btn full yel">Unirme</button></form>
-  </div>
+  ${teamForms(true)}
   <p class="mut" style="text-align:center;margin-top:16px">¿Ya tienes cuenta? <button class="linkbtn" data-act="login">Entrar con email</button></p>`;
 }
 function render(){
@@ -357,23 +366,24 @@ function render(){
   if(S.status==='loading')h=`<div class="empty"><h3>Calentando…</h3><p>Cargando tu equipo.</p></div>`;
   else if(S.status==='slow')h=`<div class="empty"><h3>Esto tarda más de lo normal</h3><p>No se puede conectar con los datos todavía. Revisa tu conexión.</p></div>`;
   else if(S.status==='nodb')h=`<div class="empty"><h3>No se pudo conectar</h3><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn" data-act="retry">Reintentar</button></div>`;
+  else if(S.status==='relogin')h=`<div class="empty"><h3>Tu sesión ha caducado</h3><p>Vuelve a entrar con tu email y contraseña para recuperar tus equipos y carreras.</p><div class="row" style="justify-content:center"><button class="btn" data-act="login">Entrar con email</button><button class="btn ghost" data-act="anon-again">Seguir sin cuenta</button></div></div>`;
   else if(S.status==='onboard')h=vOnboard();
   else h=({inicio:vInicio,ranking:vRanking,retos:vRetos,quedadas:vQuedadas,equipo:vEquipo}[S.tab]||vInicio)();
   m.innerHTML=h;
   $('#nav').hidden=S.status!=='ready';
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
-  $('#teamchip').textContent=S.status==='ready'?(S.team?.name||''):'';
+  $('#teamchip').textContent=S.status==='ready'?(S.team?.name||'')+(S.teams.length>1?' ▾':''):'';
   if(S.sheet==='comments')renderComments();
 }
 /* ---------- hoja inferior ---------- */
 const sheet=$('#sheet'),panel=$('#panel');
 function openSheet(kind,title,body){S.sheet=kind;panel.innerHTML=`<div class="panel-h"><h2>${title}</h2><button class="close" data-act="close" aria-label="Cerrar">×</button></div>${body}`;sheet.hidden=false;const f=panel.querySelector('input,textarea');if(f&&matchMedia('(min-width:700px)').matches)setTimeout(()=>f.focus(),60)}
 function closeSheet(){sheet.hidden=true;panel.innerHTML='';S.sheet=null;S.openRun=null}
-const runForm=()=>`<form data-form="run"><label class="imp"><span class="btn ghost full">Importar archivo (.gpx · .tcx · .fit)</span><input type="file" accept=".gpx,.tcx,.fit" data-imp aria-label="Importar archivo de actividad"></label><p class="hint" data-imp-msg style="margin-top:6px">Exporta la actividad en Strava (web: ⋯ → Exportar GPX) o Garmin Connect (⚙ → Exportar original) y súbela aquí.</p><div data-imp-route></div><div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" value="${today()}" max="${today()}" required></label><label class="f"><span>Tipo</span><select class="in" name="type">${TYPES.map(t=>`<option>${t}</option>`).join('')}</select></label></div>
-<label class="f"><span>Distancia (km)</span><input class="in" name="km" inputmode="decimal" required placeholder="8,5" autocomplete="off"></label>
-<div class="f"><span>Tiempo</span><div class="grid3"><input class="in" name="h" inputmode="numeric" placeholder="h" aria-label="Horas"><input class="in" name="m" inputmode="numeric" placeholder="min" aria-label="Minutos"><input class="in" name="s" inputmode="numeric" placeholder="seg" aria-label="Segundos"></div></div>
-<p class="hint" data-pace>Ritmo: –</p>
-<label class="f"><span>Nota (opcional)</span><textarea class="in" name="note" maxlength="280" placeholder="Cómo te has sentido, por dónde has ido…"></textarea></label><p class="err" data-err></p><button class="btn full">Guardar carrera</button></form>`;
+const runForm=(r)=>{const e=r||{},sec=Math.round(e.sec||0),pu=e.photo&&S.photoUrls[e.photo];return `<form data-form="run"${r?` data-edit="${esc(r.id)}"`:''}>${r?'':`<label class="imp"><span class="btn ghost full">Importar archivo (.gpx · .tcx · .fit)</span><input type="file" accept=".gpx,.tcx,.fit" data-imp aria-label="Importar archivo de actividad"></label><p class="hint" data-imp-msg style="margin-top:6px">Exporta la actividad en Strava (web: ⋯ → Exportar GPX) o Garmin Connect (⚙ → Exportar original) y súbela aquí.</p><div data-imp-route></div>`}<div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" value="${esc(e.date||today())}" max="${today()}" required></label><label class="f"><span>Tipo</span><select class="in" name="type">${TYPES.map(t=>`<option${t===e.type?' selected':''}>${t}</option>`).join('')}</select></label></div>
+<label class="f"><span>Distancia (km)</span><input class="in" name="km" inputmode="decimal" required placeholder="8,5" autocomplete="off" value="${e.km?String(e.km).replace('.',','):''}"></label>
+<div class="f"><span>Tiempo</span><div class="grid3"><input class="in" name="h" inputmode="numeric" placeholder="h" value="${sec>=3600?Math.floor(sec/3600):''}" aria-label="Horas"><input class="in" name="m" inputmode="numeric" placeholder="min" value="${sec?Math.floor(sec%3600/60):''}" aria-label="Minutos"><input class="in" name="s" inputmode="numeric" placeholder="seg" value="${sec?sec%60:''}" aria-label="Segundos"></div></div>
+<p class="hint" data-pace>Ritmo: ${sec&&e.km?pace(sec,e.km)+' /km':'–'}</p>
+<label class="f"><span>Nota (opcional)</span><textarea class="in" name="note" maxlength="280" placeholder="Cómo te has sentido, por dónde has ido…">${esc(e.note||'')}</textarea></label><label class="imp"><span class="btn ghost full">${pu?'Cambiar foto':'Añadir foto'}</span><input type="file" accept="image/*" data-photo aria-label="Añadir foto"></label><div data-photo-prev>${pu?`<img class="photo" alt="Foto actual" src="${esc(pu)}"><button type="button" class="x" style="margin:0" data-act="rm-photo">Quitar foto</button>`:''}</div><p class="err" data-err></p><button class="btn full">${r?'Guardar cambios':'Guardar carrera'}</button></form>`};
 const evForm=()=>`<form data-form="ev"><label class="f"><span>Título</span><input class="in" name="title" maxlength="60" required placeholder="Rodaje suave del domingo"></label>
 <div class="grid2"><label class="f"><span>Fecha</span><input class="in" type="date" name="date" min="${today()}" value="${addDays(today(),1)}" required></label><label class="f"><span>Hora</span><input class="in" type="time" name="time" value="08:30"></label></div>
 <label class="f"><span>Punto de encuentro</span><input class="in" name="place" maxlength="80" placeholder="Entrada del parque"></label>
@@ -438,7 +448,7 @@ document.addEventListener('change',async e=>{const inp=e.target.closest('[data-i
   f.km.value=String(Math.round(r.km*100)/100).replace('.',',');
   if(r.sec>0){const s=Math.round(r.sec);f.h.value=Math.floor(s/3600)||'';f.m.value=Math.floor(s%3600/60);f.s.value=s%60}
   if(r.start){const d=ymd(new Date(r.start));if(d<=today())f.date.value=d}
-  S.impRoute=thin(r.pts);f.querySelector('[data-imp-route]').innerHTML=S.impRoute?routeSvg(S.impRoute,120):'';
+  f.dataset.imported='1';S.impRoute=thin(r.pts);f.querySelector('[data-imp-route]').innerHTML=S.impRoute?routeSvg(S.impRoute,120):'';
   msg.textContent='Importado: '+fmtKm(r.km)+' km'+(r.sec>0?' en '+fmtT(r.sec):'')+'. Revisa los datos y guarda.';msg.style.color='var(--red2)';
   f.dispatchEvent(new Event('input',{bubbles:true}));
  }catch(err){console.warn(err);S.impRoute=null;msg.textContent='No he podido leer ese archivo. Usa un .gpx, .tcx o .fit exportado de Strava o Garmin.';msg.style.color='var(--red2)'}
@@ -451,62 +461,182 @@ const INV=((new URLSearchParams(location.search)).get('t')||'').toUpperCase().re
 const inviteUrl=()=>location.origin+location.pathname+'?t='+encodeURIComponent(S.team?.code||'');
 const q=async p=>{const {data,error}=await p;if(error)throw error;return data};
 const dbw=async fn=>{try{await fn();reload();return true}catch(e){fail(e);return false}};
-const nickVal=()=>($('#nick')?.value||'').trim();
+const nickVal=()=>($('#nick')?.value||'').trim()||S.profiles[S.uid]||'';
 const authMsg=e=>{const m=String(e?.message||e?.code||'');if(/invalid login|invalid_credentials/i.test(m))return 'Email o contraseña incorrectos.';if(/already|exists|registered/i.test(m))return 'Ese email ya tiene una cuenta. Usa "Entrar con email".';if(/password/i.test(m)&&/(6|weak|short)/i.test(m))return 'La contraseña es demasiado corta (mínimo 6 caracteres).';if(/valid email|invalid.*email|email.*invalid/i.test(m))return 'Ese email no es válido.';if(/rate|too many/i.test(m))return 'Demasiados intentos. Espera un poco.';return 'No se pudo completar: '+m};
 function acctCard(){const u=S.authUser;
  if(u&&!u.is_anonymous)return `<div class="sec-h" id="acct"><h2>Tu cuenta</h2></div><div class="card"><p style="margin:0 0 10px">Has entrado como <b>${esc(u.email||'')}</b>. Puedes usar esta cuenta en cualquier móvil u ordenador.</p><button class="btn sm ghost" data-act="logout">Cerrar sesión</button></div>`;
  return `<div class="sec-h" id="acct"><h2>Guarda tu cuenta</h2></div><form class="card" data-form="link"><p class="hint" style="margin:0 0 12px">Ahora tu cuenta solo existe en este navegador. Ponle email y contraseña para entrar desde otros dispositivos sin perder tus carreras.</p><label class="f"><span>Email</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email"></label><label class="f"><span>Contraseña (mínimo 6 caracteres)</span><input class="in" type="password" name="pw" minlength="6" required autocomplete="new-password"></label><p class="err" data-err></p><button class="btn full">Guardar cuenta</button></form><p class="mut" style="text-align:center">¿Ya la guardaste en otro dispositivo? <button class="linkbtn" data-act="login">Entrar con email</button></p>`}
+const SYNC_URL='https://rcsvamsnxapxanqjmlvk.supabase.co/functions/v1/apple-import';
+function watchCard(){const st=S.sync;
+ const status=st?.has_token?(st.last_used_at?'Conectado · última sincronización: '+esc(new Date(st.last_used_at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):'Código creado · todavía no ha llegado ninguna carrera'):'Sin conectar';
+ return `<div class="sec-h" id="watch"><h2>Apple Watch</h2></div><div class="card"><p style="margin:0 0 6px">Con un atajo del iPhone, cada carrera que termines con el Apple Watch llega sola a Dorsal.</p><p class="hint" style="margin:0 0 12px">${status}</p>
+ ${S.syncToken?`<p style="margin:0;font-weight:600">Tu código (cópialo ahora, no se volverá a mostrar):</p><div class="tok">${esc(S.syncToken)}</div><button class="btn sm" data-act="copy-tok">Copiar código</button>`:`<button class="btn sm ${st?.has_token?'ghost':''}" data-act="gen-tok">${st?.has_token?'Generar código nuevo':'Generar código'}</button>`}
+ ${S.authUser?.is_anonymous?'<p class="hint" style="margin:10px 0 0">Consejo: guarda antes tu cuenta con email para no perder la conexión si cambias de móvil.</p>':''}
+ <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center">Cómo crear el atajo (5 minutos)</summary>
+ <p class="hint" style="margin:6px 0 0"><b>1. El atajo</b> — App Atajos → pestaña Atajos → <b>+</b>. Llámalo <b>Enviar a Dorsal</b> y añade estas acciones:</p>
+ <ol class="steps">
+ <li><b>Buscar muestras de salud</b>: tipo <b>Entrenamientos</b>. Añade el filtro <b>Tipo de entrenamiento es Correr</b>, ordena por <b>Fecha de inicio</b>, <b>Más reciente primero</b>, límite <b>1</b>.</li>
+ <li><b>Formatear fecha</b>: toca la fecha, elige la variable <b>Muestras de salud</b> y su propiedad <b>Fecha de inicio</b>. Formato: <b>ISO 8601</b>, con hora.</li>
+ <li>Otra <b>Formatear fecha</b> igual, pero con la propiedad <b>Fecha de finalización</b>.</li>
+ <li><b>Obtener contenido de URL</b>. URL: <span class="tok" style="display:block">${SYNC_URL}</span><button class="btn sm ghost" data-act="copy-url">Copiar URL</button><br>Toca <b>Mostrar más</b>: método <b>POST</b>, cuerpo <b>JSON</b> con tres campos de texto y uno de número:
+  <br>· <b>token</b> → tu código
+  <br>· <b>start</b> → la primera fecha formateada
+  <br>· <b>end</b> → la segunda fecha formateada
+  <br>· <b>km</b> (número) → variable <b>Muestras de salud</b>, propiedad <b>Distancia</b> en <b>km</b></li>
+ <li>(Opcional) <b>Mostrar notificación</b> con el <b>Contenido de la URL</b>, para ver “Dorsal: carrera guardada”.</li></ol>
+ <p class="hint" style="margin:10px 0 0"><b>2. La automatización</b> — Atajos → pestaña Automatización → <b>+</b> → <b>Entreno del Apple Watch</b> → <b>Termina</b>, tipo <b>Correr</b> → <b>Ejecutar inmediatamente</b> → elige el atajo <b>Enviar a Dorsal</b>.</p>
+ <p class="hint" style="margin:10px 0 0">Si la automatización no salta, puedes ejecutar el atajo a mano después de correr: las carreras repetidas se ignoran solas.</p></details></div>`}
 const loginForm=()=>`<form data-form="login"><p class="hint" style="margin:0 0 12px">Entra con el email y la contraseña que guardaste. ${S.authUser?.is_anonymous&&S.teamId?'Lo que hayas hecho en este navegador sin cuenta se quedará fuera.':''}</p><label class="f"><span>Email</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email"></label><label class="f"><span>Contraseña</span><input class="in" type="password" name="pw" required autocomplete="current-password"></label><p class="err" data-err></p><button class="btn full">Entrar</button></form>`;
 const forms={
- async create(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor arriba.';return}const nm=f.tname.value.trim().slice(0,40);if(!nm)return;
-  try{await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));await loadAll();toast('¡Equipo creado! Invita a tus amigos desde Equipo.')}catch(e){fail(e)}},
- async join(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor arriba.';return}const code=f.code.value.trim().toUpperCase();
-  try{const id=await q(sb.rpc('join_team',{p_code:code,p_nick:nick.slice(0,30)}));if(!id){err.textContent='No existe ningún equipo con ese código.';return}if(INV)history.replaceState(null,'',location.pathname);await loadAll();toast('¡Bienvenido al equipo!')}catch(e){fail(e)}},
+ async create(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor.';return}const nm=f.tname.value.trim().slice(0,40);if(!nm)return;
+  try{const id=await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));setActive(id);closeSheet();S.tab='equipo';await loadAll();toast('¡Equipo creado! Invita a tus amigos.')}catch(e){fail(e)}},
+ async join(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor.';return}const code=f.code.value.trim().toUpperCase();
+  try{const id=await q(sb.rpc('join_team',{p_code:code,p_nick:nick.slice(0,30)}));if(!id){err.textContent='No existe ningún equipo con ese código.';return}if(INV)history.replaceState(null,'',location.pathname+location.hash);setActive(id);closeSheet();S.tab='inicio';await loadAll();toast('¡Bienvenido al equipo!')}catch(e){fail(e)}},
  async run(f,err){const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);
   if(!(km>0&&km<=300)){err.textContent='Pon una distancia válida en km.';return}if(!(sec>0)){err.textContent='Pon el tiempo que has tardado.';return}
   if(sec/km<120){err.textContent='Ese ritmo es de récord mundial: revisa el tiempo.';return}
-  if(await dbw(()=>q(sb.from('runs').insert({team_id:S.teamId,km:Math.round(km*100)/100,sec:Math.round(sec),date:f.date.value||today(),type:f.type.value,note:f.note.value.trim().slice(0,280),route:S.impRoute||null})))){S.impRoute=null;closeSheet();S.tab='inicio';render();toast('¡Carrera guardada! '+fmtKm(km)+' km más.')}},
+  const editId=f.dataset.edit,old=editId?S.runs.find(r=>r.id===editId):null;
+  const row={km:Math.round(km*100)/100,sec:Math.round(sec),date:f.date.value||today(),type:f.type.value,note:f.note.value.trim().slice(0,280)};
+  if(!editId){row.route=S.impRoute||null;row.source=(S.impRoute||f.dataset.imported)?'file':'manual'}
+  try{
+   if(S.photoBlob){err.textContent='Subiendo foto…';const path=S.uid+'/'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
+    const up=await sb.storage.from('run-photos').upload(path,S.photoBlob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;row.photo=path;err.textContent=''}
+   else if(f.dataset.removePhoto)row.photo=null;
+   if(editId){row.updated_at=new Date().toISOString();await q(sb.from('runs').update(row).eq('id',editId))}else await q(sb.from('runs').insert(row));
+   if(old?.photo&&('photo' in row)&&row.photo!==old.photo)sb.storage.from('run-photos').remove([old.photo]).catch(()=>{});
+  }catch(e){err.textContent='';fail(e);return}
+  S.impRoute=null;S.photoBlob=null;closeSheet();S.tab='inicio';reload();toast(editId?'Carrera actualizada.':'¡Carrera guardada! '+fmtKm(km)+' km más.')},
  async ev(f,err){if(!f.date.value){err.textContent='Elige una fecha.';return}const km=num(f.km.value);
-  if(await dbw(()=>q(sb.from('events').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),date:f.date.value,time:f.time.value.slice(0,5),place:f.place.value.trim().slice(0,80),km:km>0&&km<=300?km:null,pace:f.pace.value.trim().slice(0,12),level:f.level.value})))){closeSheet();toast('Quedada propuesta.')}},
+  if(await dbw(()=>q(sb.from('events').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),date:f.date.value,time:f.time.value.slice(0,5),place:f.place.value.trim().slice(0,80),km:km>0&&km<=300?km:null,pace:f.pace.value.trim().slice(0,12),level:f.level.value})))){closeSheet();toast('Quedada propuesta. Avisaremos al equipo.')}},
  async chal(f,err){const t=num(f.target.value);if(!(t>0)){err.textContent='Pon un objetivo mayor que 0.';return}if(f.end.value<f.start.value){err.textContent='La fecha de fin va después del inicio.';return}
   if(await dbw(()=>q(sb.from('challenges').insert({team_id:S.teamId,title:f.title.value.trim().slice(0,60),kind:f.kind.value,target:t,start_date:f.start.value,end_date:f.end.value})))){closeSheet();toast('¡Reto creado!')}},
- async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({team_id:S.teamId,run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
+ async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
  async link(f,err){const email=f.email.value.trim(),pw=f.pw.value;if(pw.length<6){err.textContent='La contraseña necesita al menos 6 caracteres.';return}
   let r=await sb.auth.updateUser({email});if(r.error){err.textContent=authMsg(r.error);return}
   if((r.data.user?.email||'').toLowerCase()!==email.toLowerCase()){err.textContent='Te hemos enviado un correo para confirmar el email. Ábrelo y vuelve a intentarlo.';return}
   r=await sb.auth.updateUser({password:pw});if(r.error){err.textContent=authMsg(r.error);return}
   S.authUser=r.data.user;render();toast('¡Cuenta guardada! Ya puedes entrar desde otros dispositivos.')},
  async login(f,err){const r=await sb.auth.signInWithPassword({email:f.email.value.trim(),password:f.pw.value});if(r.error){err.textContent=authMsg(r.error);return}
-  S.authUser=r.data.user;S.uid=r.data.user.id;closeSheet();S.tab='inicio';try{await loadAll()}catch(e){fail(e)}toast('¡Hola de nuevo!')},
- async nick(f){const n=f.nick.value.trim().slice(0,30);if(!n||n===name(S.uid))return;if(await dbw(()=>q(sb.from('members').update({nick:n}).eq('user_id',S.uid))))toast('Nombre actualizado.')}
+  S.authUser=r.data.user;S.uid=r.data.user.id;S.photoUrls={};closeSheet();S.tab='inicio';try{await loadAll()}catch(e){fail(e)}toast('¡Hola de nuevo!')},
+ async nick(f){const n=f.nick.value.trim().slice(0,30);if(!n||n===name(S.uid))return;if(await dbw(()=>q(sb.from('profiles').upsert({user_id:S.uid,nick:n}))))toast('Nombre actualizado.')}
 };
 document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();const err=f.querySelector('[data-err]');if(err)err.textContent='';const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true;try{await forms[f.dataset.form]?.(f,err||{})}finally{if(b)b.disabled=false}});
 document.addEventListener('input',e=>{const f=e.target.closest('form[data-form=run]');if(!f)return;const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);f.querySelector('[data-pace]').textContent='Ritmo: '+(km>0&&sec>0?pace(sec,km)+' /km':'–')});
 
+/* ---------- fotos ---------- */
+async function shrink(file){const bmp=await createImageBitmap(file).catch(()=>null);let w,h,src;
+ if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{src=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
+ const k=Math.min(1,1280/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+ return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82))}
+document.addEventListener('change',async e=>{const inp=e.target.closest('[data-photo]');if(!inp||!inp.files?.[0])return;const f=inp.closest('form'),box=f.querySelector('[data-photo-prev]');
+ try{if(!/^image\//.test(inp.files[0].type)&&!/\.(jpe?g|png|heic|webp)$/i.test(inp.files[0].name))throw 0;S.photoBlob=await shrink(inp.files[0]);if(!S.photoBlob)throw 0;delete f.dataset.removePhoto;
+  box.innerHTML=`<img class="photo" alt="Foto de la carrera" src="${URL.createObjectURL(S.photoBlob)}"><button type="button" class="x" style="margin:0" data-act="rm-photo">Quitar foto</button>`}
+ catch(_){S.photoBlob=null;toast('No he podido leer esa foto.')}inp.value=''});
+
+/* ---------- compartir semana ---------- */
+async function weekImage(which){
+ const ws=which==='prev'?addDays(weekStart(),-7):weekStart(),we=addDays(ws,6);
+ const mine=runsOf(S.uid).filter(r=>inRange(r,ws,we)),km=sumKm(mine),sec=mine.reduce((a,r)=>a+(+r.sec||0),0);
+ const rows=teamMembers().map(u=>({u,km:sumKm(runsOf(u).filter(r=>inRange(r,ws,we)))})).sort((a,b)=>b.km-a.km);const pos=rows.findIndex(r=>r.u===S.uid)+1;
+ const longest=Math.max(0,...mine.map(r=>+r.km||0));
+ try{await Promise.all([document.fonts.load('italic 800 100px "Barlow Condensed"'),document.fonts.load('700 40px Barlow')])}catch(_){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const F=(s,w='800',it='')=>`${it} ${w} ${s}px "Barlow Condensed","Arial Narrow",sans-serif`,B=(s,w='600')=>`${w} ${s}px Barlow,Arial,sans-serif`;
+ g.fillStyle='#e5432a';g.fillRect(0,0,W,H);
+ g.fillStyle='rgba(0,0,0,.12)';for(let i=-H;i<W;i+=90){g.beginPath();g.moveTo(i,H);g.lineTo(i+H*.6,0);g.lineTo(i+H*.6+30,0);g.lineTo(i+30,H);g.fill()}
+ const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ g.save();g.shadowColor='rgba(0,0,0,.3)';g.shadowBlur=40;g.shadowOffsetY=18;g.fillStyle='#fbfbf8';rr(90,190,900,900,36);g.fill();g.restore();
+ g.save();rr(90,190,900,900,36);g.clip();g.fillStyle='#121417';g.fillRect(90,190,900,110);g.restore();
+ for(const [x,y] of [[130,340],[950,340],[130,1050],[950,1050]]){g.fillStyle='#e5432a';g.beginPath();g.arc(x,y,16,0,7);g.fill()}
+ g.fillStyle='#fff';g.font=B(40,'700');g.textBaseline='middle';const tn=(S.team?.name||'Dorsal').slice(0,28);g.fillText(tn,140,245);g.textAlign='right';g.fillText(name(S.uid).slice(0,18),940,245);
+ g.textAlign='center';g.fillStyle='#121417';g.textBaseline='alphabetic';
+ const kmT=fmtKm(km);let fs=360;g.font=F(fs,'800','italic');while(g.measureText(kmT).width>780&&fs>120){fs-=10;g.font=F(fs,'800','italic')}g.fillText(kmT,540,640);
+ g.font=B(44,'600');g.fillStyle='#4a505a';g.fillText(which==='prev'?'km la semana pasada':'km esta semana',540,710);
+ g.setLineDash([14,12]);g.strokeStyle='#d0d1cc';g.lineWidth=4;g.beginPath();g.moveTo(150,790);g.lineTo(930,790);g.stroke();g.setLineDash([]);
+ const st=[[String(mine.length),'carreras'],[pace(sec,km),'ritmo /km'],[pos&&km>0?pos+'º':'–','en el ranking']];
+ st.forEach(([v,l],i)=>{const x=240+i*300;g.fillStyle='#121417';g.font=F(110);g.fillText(v,x,930);g.font=B(34,'600');g.fillStyle='#5b626d';g.fillText(l,x,985)});
+ if(longest>0){g.font=B(32,'600');g.fillStyle='#5b626d';g.fillText('Salida más larga: '+fmtKm(longest)+' km',540,1045)}
+ g.fillStyle='#fff';g.font=F(64,'800','italic');g.fillText('Dorsal',540,1190);g.font=B(32,'600');g.fillStyle='rgba(255,255,255,.85)';g.fillText(fmtDate(ws)+' – '+fmtDate(we)+' · corre en equipo',540,1245);
+ g.font=F(56,'800','italic');g.textAlign='left';g.fillStyle='#fff';g.fillText('MI SEMANA',90,140);
+ return await new Promise(ok=>c.toBlob(ok,'image/png'))}
+async function openShare(which){openSheet('share','Compartir mi semana',`<div class="seg"><button data-act="share-week" data-w="cur" class="${which!=='prev'?'on':''}">Esta semana</button><button data-act="share-week" data-w="prev" class="${which==='prev'?'on':''}">Semana pasada</button></div><div data-share-prev class="empty">Preparando imagen…</div><button class="btn full" data-act="do-share">Compartir</button><p class="hint" style="margin-top:8px">En el iPhone se abre el menú para mandarla por WhatsApp o subirla a Instagram.</p>`);
+ S.shareBlob=await weekImage(which);const box=panel.querySelector('[data-share-prev]');if(box){box.className='';box.innerHTML=`<img class="photo" alt="Resumen de la semana" src="${URL.createObjectURL(S.shareBlob)}" style="max-height:52vh;object-fit:contain;background:var(--card)">`}}
+async function doShare(){const b=S.shareBlob;if(!b)return;const file=new File([b],'dorsal-mi-semana.png',{type:'image/png'});
+ try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],text:'Mi semana corriendo con '+(S.team?.name||'Dorsal')});return}}catch(e){if(e?.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='dorsal-mi-semana.png';document.body.appendChild(a);a.click();a.remove();toast('Imagen descargada.')}
+
+/* ---------- notificaciones e instalación ---------- */
+const PUSH_URL=SB_URL+'/functions/v1/push-notify';
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let swReg=null;if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r;refreshPush()}).catch(e=>console.warn('sw',e));
+async function refreshPush(){try{const reg=swReg||await navigator.serviceWorker?.ready;const sub=await reg?.pushManager?.getSubscription();S.pushOn=!!sub&&Notification.permission==='granted'}catch(_){S.pushOn=false}if(S.status==='ready'&&S.tab==='equipo')render()}
+const b64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function enablePush(){
+ const perm=await Notification.requestPermission();if(perm!=='granted'){render();toast(perm==='denied'?'Has bloqueado las notificaciones. Actívalas en Ajustes.':'No se han activado.');return}
+ try{const reg=swReg||await navigator.serviceWorker.ready;const {publicKey}=await (await fetch(PUSH_URL)).json();
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(publicKey)});const j=sub.toJSON();
+  await q(sb.from('push_subscriptions').upsert({endpoint:j.endpoint,user_id:S.uid,p256dh:j.keys.p256dh,auth:j.keys.auth}));S.pushOn=true;render();toast('¡Notificaciones activadas!')}
+ catch(e){console.error(e);toast('No se pudieron activar las notificaciones.')}}
+async function disablePush(){try{const reg=swReg||await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await sb.from('push_subscriptions').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(_){}S.pushOn=false;render();toast('Notificaciones desactivadas.')}
+function notifCard(){let body;
+ if(isIOS&&!standalone())body=`<p style="margin:0 0 8px">En el iPhone, las notificaciones funcionan con Dorsal instalada en la pantalla de inicio.</p><button class="btn sm" data-act="install-help">Cómo instalarla</button>`;
+ else if(!pushOK())body=`<p class="hint" style="margin:0">Este navegador no admite notificaciones. Prueba con Safari en el iPhone (instalando la app) o con Chrome.</p>`;
+ else if(Notification.permission==='denied')body=`<p class="hint" style="margin:0">Las tienes bloqueadas. Actívalas en Ajustes → Notificaciones → Dorsal y vuelve aquí.</p>`;
+ else if(S.pushOn)body=`<p style="margin:0 0 10px">Activadas en este dispositivo.</p><button class="btn sm ghost" data-act="push-off">Desactivar</button>`;
+ else body=`<p style="margin:0 0 10px">Recibe un aviso cuando te den kudos, comenten tus carreras o alguien proponga una quedada o un reto.</p><button class="btn sm" data-act="push-on">Activar notificaciones</button>`;
+ return `<div class="sec-h" id="notif"><h2>Notificaciones</h2></div><div class="card">${body}</div>`}
+const installHelp=()=>`<ol class="steps"><li>Abre <b>pepeoller8-cmd.github.io/dorsal</b> en <b>Safari</b> (no dentro de WhatsApp).</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b> y pulsa <b>Añadir</b>.</li><li>Abre Dorsal desde el icono nuevo y entra con tu email si ya guardaste la cuenta.</li><li>En <b>Equipo → Notificaciones</b>, pulsa <b>Activar</b>.</li></ol><p class="hint">Si nunca guardaste tu cuenta con email, hazlo antes en Safari: la app instalada empieza sin sesión y así podrás entrar con tus datos.</p>`;
+function installBanner(){if(!isIOS||standalone())return '';try{if(localStorage.getItem('dorsal_hide_install'))return ''}catch(_){}
+ return `<div class="card nudge" style="cursor:default"><span style="flex:1">Instala Dorsal en tu iPhone para abrirla como una app y recibir avisos.</span><button class="btn sm" data-act="install-help">Cómo</button><button class="x" style="margin:0" data-act="hide-install" aria-label="Ocultar">×</button></div>`}
+
+/* ---------- equipos ---------- */
+function setActive(id){S.teamId=id;try{localStorage.setItem('dorsal_team',id)}catch(_){}}
+const teamForms=(withNick)=>`${withNick?`<label class="f"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" value="${esc(S.profiles[S.uid]||S.meName||'')}" placeholder="Cómo te verá tu equipo"></label>`:''}
+ <div class="ob"><form class="card" data-form="join"><h3>Unirme con código</h3><label class="f"><span>Código de 6 letras</span><input class="in" name="code" maxlength="6" required value="${esc(INV)}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></label><p class="err" data-err></p><button class="btn full yel">Unirme</button></form>
+ <form class="card" data-form="create"><h3>Crear un equipo</h3><label class="f"><span>Nombre del equipo</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear equipo</button></form></div>`;
+function teamsSheet(){openSheet('teams','Tus equipos',`<div>${S.teams.map(t=>`<button class="mem teamrow ${t.id===S.teamId?'on':''}" data-act="switch-team" data-id="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="v">${t.id===S.teamId?'Activo':'Cambiar'}</span></button>`).join('')}</div><div class="sec-h"><h2>Añadir otro equipo</h2></div>${teamForms(!S.profiles[S.uid])}`)}
+
 document.addEventListener('click',async e=>{
  if(e.target===sheet){closeSheet();return}
- const t=e.target.closest('[data-tab],[data-tab-go]');if(t){S.tab=t.dataset.tab||t.dataset.tabGo;render();scrollTo(0,0);return}
+ const t=e.target.closest('[data-tab],[data-tab-go]');if(t){S.tab=t.dataset.tab||t.dataset.tabGo;try{history.replaceState(null,'','#'+S.tab)}catch(_){}render();scrollTo(0,0);return}
  const rk=e.target.closest('[data-rk]');if(rk){S.rk=rk.dataset.rk;render();return}
  const pr=e.target.closest('[data-preset]');if(pr){const p=JSON.parse(pr.dataset.preset),f=pr.closest('form');for(const k in p)if(f[k])f[k].value=p[k];return}
  const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
  switch(a.dataset.act){
   case 'close':closeSheet();break;
   case 'retry':location.reload();break;
+  case 'teams':if(S.status==='ready')teamsSheet();break;
+  case 'switch-team':if(id!==S.teamId){setActive(id);closeSheet();S.tab='inicio';S.status='loading';render();try{await loadAll()}catch(e){fail(e)}}else closeSheet();break;
+  case 'gen-tok':{if(S.sync?.has_token&&!a.dataset.sure){a.dataset.sure='1';a.textContent='¿Seguro? El atajo antiguo dejará de funcionar';break}a.disabled=true;try{S.syncToken=await q(sb.rpc('create_sync_token'));S.sync={has_token:true,last_used_at:null};render();setTimeout(()=>document.getElementById('watch')?.scrollIntoView({behavior:'smooth'}),50)}catch(e){fail(e);a.disabled=false}break}
+  case 'copy-url':try{await navigator.clipboard.writeText(SYNC_URL);toast('URL copiada.')}catch(_){toast('Mantén pulsada la URL para copiarla.')}break;
+  case 'copy-tok':try{await navigator.clipboard.writeText(S.syncToken||'');toast('Código copiado.')}catch(_){toast('Mantén pulsado el código para copiarlo.')}break;
   case 'login':openSheet('login','Entrar con email',loginForm());break;
+  case 'anon-again':{a.disabled=true;await sb.auth.signOut({scope:'local'}).catch(()=>{});const r=await sb.auth.signInAnonymously();if(r.error){fail(r.error);a.disabled=false;break}S.uid=r.data.user.id;S.authUser=r.data.user;S.status='loading';render();await loadAll().catch(fail);break}
   case 'go-acct':S.tab='equipo';render();setTimeout(()=>document.getElementById('acct')?.scrollIntoView({behavior:'smooth'}),50);break;
   case 'logout':openSheet('confirm','¿Cerrar sesión?','<p>Podrás volver a entrar con tu email y contraseña en cualquier momento.</p><div class="row"><button class="btn" data-act="do-logout">Cerrar sesión</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
-  case 'do-logout':await sb.auth.signOut();location.reload();break;
-  case 'new-run':S.impRoute=null;openSheet('run','Nueva carrera',runForm());break;
+  case 'do-logout':await disablePush().catch(()=>{});await sb.auth.signOut();location.reload();break;
+  case 'new-run':S.impRoute=null;S.photoBlob=null;openSheet('run','Nueva carrera',runForm());break;
+  case 'edit-run':{const r=S.runs.find(x=>x.id===id);if(!r)break;S.impRoute=null;S.photoBlob=null;openSheet('run','Editar carrera',runForm(r));break}
+  case 'rm-photo':{const f=a.closest('form');S.photoBlob=null;f.dataset.removePhoto='1';f.querySelector('[data-photo-prev]').innerHTML='';break}
   case 'new-ev':openSheet('ev','Proponer quedada',evForm());break;
   case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
   case 'comments':S.openRun=id;openSheet('comments','Comentarios','<div id="cmlist"></div><form data-form="cm" style="margin-top:12px" class="row"><input class="in" name="text" maxlength="280" placeholder="¡Vaya ritmo!" style="flex:1" autocomplete="off"><button class="btn">Enviar</button></form>');renderComments();break;
-  case 'kudo':{const has=S.kudos.some(k=>k.runId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('kudos').delete().eq('run_id',id).eq('user_id',S.uid):sb.from('kudos').insert({run_id:id,team_id:S.teamId})));a.disabled=false;break}
+  case 'kudo':{const has=S.kudos.some(k=>k.runId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('kudos').delete().eq('run_id',id).eq('user_id',S.uid):sb.from('kudos').insert({run_id:id})));a.disabled=false;break}
   case 'rsvp':{const has=S.rsvps.some(k=>k.eventId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('rsvps').delete().eq('event_id',id).eq('user_id',S.uid):sb.from('rsvps').insert({event_id:id,team_id:S.teamId})));a.disabled=false;break}
   case 'del':confirmDel(a.dataset.kind,id);break;
-  case 'do-del':{const k=a.dataset.kind;if(['runs','events','challenges'].includes(k)&&await dbw(()=>q(sb.from(k).delete().eq('id',id)))){closeSheet();toast('Borrado.')}break}
+  case 'do-del':{const k=a.dataset.kind,ph=k==='runs'?S.runs.find(r=>r.id===id)?.photo:null;if(['runs','events','challenges'].includes(k)&&await dbw(()=>q(sb.from(k).delete().eq('id',id)))){if(ph)sb.storage.from('run-photos').remove([ph]).catch(()=>{});closeSheet();toast('Borrado.')}break}
   case 'copy':try{await navigator.clipboard.writeText(inviteUrl());toast('Enlace de invitación copiado.')}catch(_){toast('Código: '+(S.team?.code||''))}break;
-  case 'leave':openSheet('confirm','¿Salir del equipo?','<p>Tus carreras se quedan guardadas en el equipo, pero dejarás de verlo hasta que vuelvas a entrar con el código.</p><div class="row"><button class="btn" data-act="do-leave">Salir</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
-  case 'do-leave':if(await dbw(()=>q(sb.from('members').delete().eq('user_id',S.uid)))){closeSheet();S.tab='inicio'}break;
+  case 'leave':openSheet('confirm','¿Salir de '+esc(S.team?.name||'este equipo')+'?','<p>Tus carreras siguen siendo tuyas y seguirán contando en tus otros equipos. Podrás volver con el código.</p><div class="row"><button class="btn" data-act="do-leave">Salir</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
+  case 'do-leave':if(await dbw(()=>q(sb.from('members').delete().eq('team_id',S.teamId).eq('user_id',S.uid)))){try{localStorage.removeItem('dorsal_team')}catch(_){}S.teamId=null;closeSheet();S.tab='inicio'}break;
+  case 'share':openShare(weekStart()===today()&&!runsOf(S.uid).some(r=>r.date>=weekStart())?'prev':'cur');break;
+  case 'share-week':openShare(a.dataset.w);break;
+  case 'do-share':doShare();break;
+  case 'push-on':a.disabled=true;await enablePush();break;
+  case 'push-off':await disablePush();break;
+  case 'install-help':openSheet('install','Instalar en el iPhone',installHelp());break;
+  case 'hide-install':try{localStorage.setItem('dorsal_hide_install','1')}catch(_){}render();break;
  }
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
@@ -518,34 +648,55 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0)
 
 /* ---------- datos ---------- */
 async function loadAll(){
- const me=await q(sb.from('members').select('team_id').eq('user_id',S.uid).maybeSingle());
- S.teamId=me?.team_id||null;
- if(!S.teamId){S.members={};S.team=null;['runs','events','chal','comments','kudos','rsvps'].forEach(k=>S[k]=[]);
+ const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by)').eq('user_id',S.uid));
+ S.teams=mt.map(m=>m.teams).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
+ const myProf=await q(sb.from('profiles').select('nick').eq('user_id',S.uid).maybeSingle());if(myProf)S.profiles[S.uid]=myProf.nick;
+ if(!S.teams.length){S.teamId=null;S.team=null;S.memberIds=[];['runs','events','chal','comments','kudos','rsvps'].forEach(k=>S[k]=[]);
   if(INV&&!S.invName){try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}}
   S.status='onboard';render();return}
- const t=S.teamId,f=x=>sb.from(x).select('*').eq('team_id',t);
- const [team,mem,runs,evs,ch,cm,kd,rs]=await Promise.all([q(sb.from('teams').select('*').eq('id',t).maybeSingle()),q(f('members')),q(f('runs').order('date',{ascending:false}).limit(1000)),q(f('events').order('date',{ascending:false}).limit(300)),q(f('challenges').limit(300)),q(f('comments').order('created_at').limit(1000)),q(f('kudos').limit(1000)),q(f('rsvps').limit(1000))]);
- S.team=team;S.members={};mem.forEach(m=>S.members[m.user_id]={teamId:m.team_id,nick:m.nick});
- S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,createdAt:Date.parse(r.created_at)}));
+ let pref=S.teamId;try{pref=pref||localStorage.getItem('dorsal_team')}catch(_){}
+ if(!S.teams.some(t=>t.id===pref))pref=S.teams[0].id;S.teamId=pref;S.team=S.teams.find(t=>t.id===pref);
+ const t=S.teamId;
+ const mem=await q(sb.from('members').select('user_id').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);
+ const ids=S.memberIds.length?S.memberIds:[S.uid];
+ const [profs,runs,evs,ch,cm,kd,rs]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000))]);
+ profs.forEach(p=>S.profiles[p.user_id]=p.nick);
+ S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,source:r.source,photo:r.photo,edited:!!r.updated_at,createdAt:Date.parse(r.created_at)}));
+ const runIds=new Set(S.runs.map(r=>r.id));
  S.events=evs.map(e=>({id:e.id,uid:e.user_id,title:e.title,date:e.date,time:e.time,place:e.place,km:e.km==null?null:+e.km,pace:e.pace,level:e.level}));
  S.chal=ch.map(c=>({id:c.id,uid:c.user_id,title:c.title,kind:c.kind,target:+c.target,start:c.start_date,end:c.end_date}));
- S.comments=cm.map(c=>({id:c.id,runId:c.run_id,uid:c.user_id,text:c.text,createdAt:Date.parse(c.created_at)}));
- S.kudos=kd.map(k=>({runId:k.run_id,uid:k.user_id}));S.rsvps=rs.map(r=>({eventId:r.event_id,uid:r.user_id}));
- OWNER=!!team&&team.created_by===S.uid;S.status='ready';render();
+ S.comments=cm.filter(c=>runIds.has(c.run_id)).map(c=>({id:c.id,runId:c.run_id,uid:c.user_id,text:c.text,createdAt:Date.parse(c.created_at)}));
+ S.kudos=kd.filter(k=>runIds.has(k.run_id)).map(k=>({runId:k.run_id,uid:k.user_id}));S.rsvps=rs.map(r=>({eventId:r.event_id,uid:r.user_id}));
+ const need=[...new Set(S.runs.slice(0,60).map(r=>r.photo).filter(p=>p&&!S.photoUrls[p]))];
+ if(need.length){try{const {data}=await sb.storage.from('run-photos').createSignedUrls(need,60*60*24);(data||[]).forEach(d=>{if(d.signedUrl&&/^https:\/\//.test(d.signedUrl))S.photoUrls[d.path]=d.signedUrl})}catch(_){}}
+ const missing=[...new Set([...S.comments.map(c=>c.uid),...S.kudos.map(k=>k.uid),...S.rsvps.map(r=>r.uid)])].filter(u=>!S.profiles[u]);
+ if(missing.length){try{(await q(sb.from('profiles').select('user_id,nick').in('user_id',missing.slice(0,100)))).forEach(p=>S.profiles[p.user_id]=p.nick)}catch(_){}}
+ OWNER=!!S.team&&S.team.created_by===S.uid;try{S.sync=await q(sb.rpc('sync_status'))}catch(_){}S.status='ready';render();
+ if(INV&&!S.teams.some(x=>x.code===INV)&&!S.invShown){S.invShown=true;try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}openSheet('teams',S.invName?'Unirte a '+esc(S.invName):'Unirte a un equipo',teamForms(!S.profiles[S.uid]))}
 }
 let lt;function reload(){clearTimeout(lt);lt=setTimeout(()=>loadAll().catch(e=>console.warn(e)),300)}
 function fail(e){console.error(e);const m=String(e?.message||'');if(/row-level security|permission/i.test(m))toast('No tienes permiso para hacer eso.');else if(/fetch|network/i.test(m))toast('Sin conexión. Inténtalo de nuevo.');else toast('No se pudo guardar. Inténtalo de nuevo.')}
+async function start(){
+ try{await loadAll();return}catch(e){console.warn('load',e)}
+ const {data,error}=await sb.auth.getUser();
+ if(!error&&data?.user){await loadAll();return}
+ const wasPerm=S.authUser&&!S.authUser.is_anonymous;
+ await sb.auth.signOut({scope:'local'}).catch(()=>{});
+ if(wasPerm){S.status='relogin';render();return}
+ const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;S.uid=r.data.user.id;S.authUser=r.data.user;await loadAll()}
 async function boot(){
+ const h=location.hash.slice(1);if(['inicio','ranking','retos','quedadas','equipo'].includes(h))S.tab=h;
  render();
  if(!sb){S.status='nodb';render();return}
  const timer=setTimeout(()=>{if(S.status==='loading'){S.status='slow';render()}},10000);
  try{
   let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  S.uid=session.user.id;S.authUser=session.user;await loadAll();clearTimeout(timer);
+  S.uid=session.user.id;S.authUser=session.user;await start();clearTimeout(timer);
   sb.channel('dorsal').on('postgres_changes',{event:'*',schema:'public'},reload).subscribe();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload()});
   setInterval(()=>{if(document.visibilityState==='visible')reload()},60000);
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['inicio','ranking','retos','quedadas','equipo'].includes(h)&&h!==S.tab){S.tab=h;render()}});
  }catch(e){clearTimeout(timer);console.error(e);S.status='nodb';render()}
 }
 boot();
