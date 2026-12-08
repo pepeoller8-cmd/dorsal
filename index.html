@@ -208,6 +208,16 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 .prof{display:flex;gap:14px;align-items:center;margin-bottom:12px}.pstats{background:var(--card);border-radius:14px;padding:12px}
 .h2h{background:var(--card);border-radius:14px;padding:4px 12px}.h2h-r{display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;text-align:center;padding:9px 0;border-bottom:1px solid var(--line)}.h2h-r:last-child{border:0}.h2h-r span{font-size:13px;color:var(--mut)}.h2h-r b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:22px}.h2h-r.hd b{font-family:inherit;font-size:14px}.h2h-r b.lead{color:var(--red2)}
 .cr{display:grid;grid-template-columns:30px minmax(0,1fr) 70px auto;gap:8px;align-items:center;padding:5px 0;font-size:14px}.cr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr .v{text-align:right;font-weight:600;white-space:nowrap}.cr.zero .v{color:var(--red2);font-weight:600;font-size:13px}.cr.zero .av{opacity:.5}.cr .bar{margin:0}
+.club{border-radius:18px;padding:16px;color:#121417;background:linear-gradient(135deg,#e3b17f,#b97a44)}.club.d1{background:linear-gradient(135deg,#eef1f4,#a9b3bd)}.club.d2{background:linear-gradient(135deg,#ffe27a,#e0a800)}.club.d3{background:linear-gradient(135deg,#c9f0ff,#47b7e6)}
+.club-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.club small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}.club h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:34px;line-height:1;margin:4px 0 0}
+.cups{text-align:center;background:rgba(255,255,255,.55);border-radius:12px;padding:6px 12px}.cups b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;line-height:1}.cups small{text-transform:none;letter-spacing:0}
+.cdesc{margin:8px 0 0;font-size:14px}.club-stats{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;font-weight:600;align-items:center}.club .btn.ghost{border-color:#121417;color:#121417}
+.rchip{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--ink);color:var(--bg);vertical-align:2px}
+.clubrow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.clubrow .pos{font-weight:700;color:var(--mut)}.clubrow .ci small{display:block;font-size:13px;margin-top:2px}
+.battle{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px}.battle.prep{background:var(--card);color:var(--ink)}.battle small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--red2)}.battle h3{margin:4px 0 6px;font-size:22px}.battle h3 span{color:var(--red2)}.battle p{margin:0 0 10px;font-size:14px}
+.battle[data-tab-go]{cursor:pointer}.bscore{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:6px;margin-top:8px}.bscore b{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:40px;line-height:1}.bscore span{font-size:13px;font-weight:600;opacity:.85}.bscore i{font-style:normal;font-size:12px;font-weight:700;color:var(--yel)}
+.battle .tug{background:#3b3f47}.battle .sec-h h2{color:inherit}.battle .cr .mut{color:#9ca2ab}.battle:not(.prep) .cr.zero .v{color:#ff8a73}
+.res{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:800;font-size:13px;flex:none}.res.w{background:#2fa36b;color:#fff}.res.l{background:var(--red);color:#fff}.res.d{background:var(--line)}
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
 .err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
 .steps{margin:10px 0 0;padding-left:20px}.steps li{margin:8px 0}.steps b{font-weight:700}
@@ -243,7 +253,7 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
   <button data-tab="ranking"><svg viewBox="0 0 24 24"><path d="M8 21V11M16 21V7M12 21V3M4 21v-5M20 21v-8"/></svg>Ranking</button>
   <button data-tab="retos"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Retos</button>
   <button data-tab="quedadas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Quedadas</button>
-  <button data-tab="equipo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.3 3.5 5.2"/></svg>Equipo</button>
+  <button data-tab="equipo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.3 3.5 5.2"/></svg>Club</button>
 </div></nav>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -251,7 +261,7 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
-const S={duels:[],joined:{},recs:{},recRun:{},teamRec:{},badges:{},league:{div:{},move:{},diamondAt:{}},rkv:'tabla',rkm:'km',db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
+const S={roles:{},battles:[],bq:null,bscore:null,duels:[],joined:{},recs:{},recRun:{},teamRec:{},badges:{},league:{div:{},move:{},diamondAt:{}},rkv:'tabla',rkm:'km',db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -301,6 +311,7 @@ function vInicio(){
   </div>
   <div class="grid2 cta"><button class="btn full" data-act="new-run">+ Registrar carrera</button><button class="btn full ghost" data-act="share">Compartir mi semana</button></div>
   ${pend.length?`<div class="sec-h"><h2>Te han retado</h2></div><div class="stack-y">${pend.map(duelCard).join('')}</div>`:''}
+  ${battleCard(true)?`<div style="margin-top:12px">${battleCard(true)}</div>`:''}
   ${nudgeCard()}
   ${installBanner()}
   ${S.authUser?.is_anonymous?`<button class="card nudge" data-act="go-acct">Guarda tu cuenta con email para usar Dorsal en otros dispositivos<span aria-hidden="true">›</span></button>`:''}
@@ -337,7 +348,7 @@ function chCard(c){
 }
 function vRetos(){
   const act=S.chal.filter(c=>c.end>=today()).sort((a,b)=>a.end.localeCompare(b.end)),past=S.chal.filter(c=>c.end<today()).sort((a,b)=>b.end.localeCompare(a.end));
-  return `<h1 class="view-title">Retos</h1>${vDuelos()}<div class="row" style="justify-content:space-between;margin-top:26px"><h2 class="view-title" style="font-size:26px;margin:0">Retos de equipo</h2><button class="btn sm" data-act="new-chal">+ Nuevo reto</button></div><div style="height:12px"></div>
+  return `<h1 class="view-title">Retos</h1>${battleCard(false)}${battleHistory()}<div style="height:22px"></div>${vDuelos()}<div class="row" style="justify-content:space-between;margin-top:26px"><h2 class="view-title" style="font-size:26px;margin:0">Retos de equipo</h2><button class="btn sm" data-act="new-chal">+ Nuevo reto</button></div><div style="height:12px"></div>
   <div class="stack-y">${act.length?act.map(chCard).join(''):`<div class="empty"><h3>Sin retos activos</h3><p>Propón un objetivo de equipo: 100 km esta semana, 20 carreras este mes…</p></div>`}</div>
   ${past.length?`<div class="sec-h"><h2>Terminados</h2></div><div class="stack-y">${past.map(chCard).join('')}</div>`:''}`;
 }
@@ -357,23 +368,23 @@ function vQuedadas(){
 function vEquipo(){
   const mem=teamMembers().map(u=>({u,km:sumKm(runsOf(u))})).sort((a,b)=>b.km-a.km);
   const B=(S.badges[S.uid]||[]).slice().sort((a,b)=>(!!b.at-!!a.at)||(b.at||'').localeCompare(a.at||''));
-  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">${esc(S.team?.name||'Equipo')}</h1><button class="btn sm ghost" data-act="teams">${S.teams.length>1?'Cambiar de equipo':'Otro equipo'}</button></div>
+  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">Club</h1><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="clubs">Buscar clubs</button><button class="btn sm ghost" data-act="teams">${S.teams.length>1?'Cambiar':'Otro club'}</button></div></div>${clubHeader()}<div style="height:14px"></div>
   <div class="code"><div><div style="font-size:14px;font-weight:600">Código de invitación</div><div class="num">${esc(S.team?.code||'——')}</div></div><button class="btn sm" data-act="copy">Copiar enlace</button></div>
-  <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi equipo de running '+(S.team?.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
-  <p class="hint" style="margin-top:8px">Quien abra el enlace entra directo al equipo, sin registrarse.</p>
-  <div class="sec-h"><h2>Corredores (${mem.length})</h2></div>
-  <div>${mem.map(({u,km})=>`<button class="mem memb" data-act="profile" data-id="${esc(u)}">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}<br>${divChip(S.league?.div[u]||0)}</span><span class="v">${esc(fmtKm(km))} km ›</span></button>`).join('')}</div>
+  <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi club de running '+(S.team?.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
+  <p class="hint" style="margin-top:8px">Quien abra el enlace entra directo al club, sin registrarse.</p>
+  <div class="sec-h"><h2>Corredores (${mem.length}/50)</h2></div>
+  <div>${mem.map(({u,km})=>`<button class="mem memb" data-act="profile" data-id="${esc(u)}">${av(u)}<span class="nm">${esc(name(u))}${u===S.uid?' <span class="mut">(tú)</span>':''}${roleChip(u)}<br>${divChip(S.league?.div[u]||0)}</span><span class="v">${esc(fmtKm(km))} km ›</span></button>`).join('')}</div>
   <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b.at).length}/${B.length}</span></div>
   ${badgeGrid(B)}
   ${notifCard()}
   ${acctCard()}
   ${watchCard()}
   <div class="sec-h"><h2>Tu perfil</h2></div>
-  <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir de este equipo</button></div></form>
+  <form data-form="nick" class="card"><label class="f"><span>Nombre de corredor</span><input class="in" name="nick" maxlength="30" required value="${esc(name(S.uid))}"></label><div class="row"><button class="btn sm">Guardar nombre</button><button type="button" class="btn sm ghost" data-act="leave">Salir de este club</button></div></form>
   <p class="note">Dorsal · fase 1.</p>`;
 }
 function vOnboard(){
-  return `<section class="hero">${S.invName?`<p class="card" style="font-weight:600">Te han invitado a <b>${esc(S.invName)}</b>. Pon tu nombre y pulsa Unirme.</p>`:''}<h1>Corre <em>en equipo.</em></h1><p>Apunta tus carreras, compite en el ranking semanal, cumplid retos juntos y organizad quedadas.</p></section>
+  return `<section class="hero">${S.invName?`<p class="card" style="font-weight:600">Te han invitado a <b>${esc(S.invName)}</b>. Pon tu nombre y pulsa Unirme.</p>`:''}<h1>Corre <em>en equipo.</em></h1><p>Únete a un club de tu ciudad o crea el tuyo con tus amigos: ranking semanal, duelos, retos, quedadas y batallas contra otros clubs.</p></section>
   ${teamForms(true)}
   <p class="mut" style="text-align:center;margin-top:16px">¿Ya tienes cuenta? <button class="linkbtn" data-act="login">Entrar con email</button></p>`;
 }
@@ -511,7 +522,7 @@ function vLiga(){const L=S.league,ws=weekStart(),md=L.div[S.uid]||0;
  const mine=up.includes(S.uid)?(md<3?'Ahora mismo subes a '+DIVS[md+1]:'Ahora mismo sigues en lo más alto'):down.includes(S.uid)?(md>0?'Ahora mismo bajarías a '+DIVS[md-1]:'Corre para salir de la zona baja'):'Zona tranquila: ni subes ni bajas';
  return `<div class="league d${md}"><small>Tu división</small><div class="lname">${DIVS[md]}</div><div class="ladder" aria-hidden="true">${DIVS.map((_,i)=>`<i class="${i<=md?'on':''}"></i>`).join('')}</div><p>${esc(mine)} · la semana se cierra ${dl?'en '+dl+' día'+(dl===1?'':'s'):'esta noche'}.</p></div>
  <p class="hint" style="margin:10px 0 14px">Cada lunes, el tercio que más km hizo la semana anterior sube una división y el tercio de abajo (y quien no corrió) baja.</p>
- <div>${rows.map((r,i)=>{const z=up.includes(r.u)?'up':down.includes(r.u)?'down':'',mv=L.move[r.u];return `<button class="rk lg ${z} ${r.u===S.uid?'me':''}" data-act="profile" data-id="${esc(r.u)}"><span class="pos">${i+1}</span>${av(r.u,'s')}<div><div class="nm">${esc(name(r.u))} ${mv>0?'<span class="mv up" title="Subió la semana pasada">▲</span>':mv<0?'<span class="mv dn" title="Bajó la semana pasada">▼</span>':''}</div>${divChip(L.div[r.u]||0)}</div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="zl">${z==='up'?'Sube':z==='down'?'Baja':''}</div></div></button>`}).join('')}</div>`}
+ <div>${rows.map((r,i)=>{const z=up.includes(r.u)?'up':down.includes(r.u)?'down':'',mv=L.move[r.u];return `<button class="rk lg ${z} ${r.u===S.uid?'me':''}" data-act="profile" data-id="${esc(r.u)}"><span class="pos">${i+1}</span>${av(r.u,'s')}<div><div class="nm">${esc(name(r.u))} ${mv>0?'<span class="mv up" title="Subió la semana pasada">▲</span>':mv<0?'<span class="mv dn" title="Bajó la semana pasada">▼</span>':''}</div>${divChip(L.div[r.u]||0)}</div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="zl">${z==='up'?'Sube':z==='down'?((L.div[r.u]||0)>0?'Baja':'Zona baja'):''}</div></div></button>`}).join('')}</div>`}
 function recRows(o,holder){return REC.filter(([k])=>o[k]).map(([k,l,f])=>{const x=o[k];return `<div class="mem rec">${holder?av(x.u,'s'):''}<span class="nm">${esc(l)}${holder?`<small class="mut">${esc(name(x.u))}</small>`:''}</span><span class="v"><b>${esc(f(x.v))}</b><small class="mut">${esc(k==='mo'?MON[+x.date.slice(5,7)-1]+' '+x.date.slice(0,4):k==='wk'?'sem. del '+fmtDate(x.date):fmtDate(x.date))}</small></span></div>`}).join('')}
 function vRecords(){const mine=S.recs[S.uid]||{};
  return `<div class="sec-h" style="margin-top:0"><h2>Récords del equipo</h2></div>${Object.keys(S.teamRec).length?recRows(S.teamRec,true):'<div class="empty"><p>Aún no hay récords. Registra carreras para estrenarlos.</p></div>'}
@@ -546,7 +557,64 @@ function openProfile(uid){const rs=runsOf(uid),tk=sumKm(rs),sec=rs.reduce((a,r)=
   <button class="btn full" style="margin-top:12px" data-act="new-duel" data-id="${esc(uid)}">Retar a ${esc(name(uid))}</button>`}
  const rec=S.recs[uid]||{};h+=`<div class="sec-h"><h2>Récords</h2></div>${Object.keys(rec).length?recRows(rec,false):'<p class="mut">Sin carreras todavía.</p>'}`;
  const bs=(S.badges[uid]||[]).filter(b=>b.at);h+=`<div class="sec-h"><h2>Medallas</h2><span class="mut">${bs.length}/${BADGES.length}</span></div>${bs.length?badgeGrid(bs):'<p class="mut">Ninguna todavía.</p>'}`;
- openSheet('profile',esc(name(uid))+(uid===S.uid?' (tú)':''),h)}
+ h+=adminActions(uid);openSheet('profile',esc(name(uid))+(uid===S.uid?' (tú)':''),h)}
+
+/* ---------- clubs y batallas ---------- */
+const CLUB_LG=[[0,'Bronce'],[100,'Plata'],[300,'Oro'],[600,'Diamante']];
+const clubLeague=tr=>{let i=0;CLUB_LG.forEach((x,j)=>{if((tr||0)>=x[0])i=j});return i};
+const isAdmin=()=>['leader','coleader'].includes(S.roles[S.uid]);
+const ROLE_L={leader:'Líder',coleader:'Colíder'};
+const roleChip=u=>S.roles[u]&&S.roles[u]!=='member'?`<span class="rchip">${ROLE_L[S.roles[u]]}</span>`:'';
+const cityKey='dorsal_city';
+const getCity=()=>{try{return localStorage.getItem(cityKey)||S.team?.city||''}catch(_){return S.team?.city||''}};
+const clubErr=e=>{const m=String(e?.message||'');return /club_full/.test(m)?'Ese club está lleno (máximo 50 corredores).':/city_required/.test(m)?'Un club público necesita ciudad para que lo encuentren.':/in_battle/.test(m)?'Ya estáis en una batalla.':/too_small/.test(m)?'Necesitáis al menos 2 corredores para batallar.':/not_admin|not_leader|not_allowed/.test(m)?'Solo el líder o los colíderes pueden hacer eso.':null};
+const failClub=e=>{const m=clubErr(e);if(m)toast(m);else fail(e)};
+function clubHeader(){const t=S.team||{},lg=clubLeague(t.trophies),n=teamMembers().length;
+ return `<div class="club d${lg}"><div class="club-top"><div><small>${t.visibility==='public'?'Club público':'Club privado'}${t.city?' · '+esc(t.city):''}</small><h2>${esc(t.name||'Tu club')}</h2></div><div class="cups"><b>${t.trophies||0}</b><small>copas</small></div></div>
+ ${t.description?`<p class="cdesc">${esc(t.description)}</p>`:''}
+ <div class="club-stats"><span>${divChip(lg)}</span><span>${n}/50 corredores</span><span>${t.battles_won||0} victorias de ${t.battles_played||0} batallas</span></div>
+ ${isAdmin()?`<button class="btn sm ghost" style="margin-top:10px" data-act="edit-club">Editar club</button>`:''}</div>`}
+const clubForm=()=>{const t=S.team||{};return `<form data-form="club"><label class="f"><span>Nombre</span><input class="in" name="name" maxlength="40" required value="${esc(t.name||'')}"></label>
+ <label class="f"><span>Quién puede entrar</span><select class="in" name="vis"><option value="private"${t.visibility!=='public'?' selected':''}>Privado: solo con el código o el enlace</option><option value="public"${t.visibility==='public'?' selected':''}>Público: cualquiera de tu ciudad puede unirse</option></select></label>
+ <label class="f"><span>Ciudad</span><input class="in" name="city" maxlength="40" value="${esc(t.city||'')}" placeholder="Barcelona"></label>
+ <label class="f"><span>Descripción (opcional)</span><textarea class="in" name="desc" maxlength="200" placeholder="Rodajes los martes y jueves a las 19:00 en el parque…">${esc(t.description||'')}</textarea></label>
+ <p class="hint">Los clubs públicos salen en el buscador y en el ranking de su ciudad.</p><p class="err" data-err></p><button class="btn full">Guardar</button></form>`};
+function clubsSheet(){const c=getCity();
+ openSheet('clubs','Clubs de running',`<form data-form="csearch" class="row" style="gap:8px;align-items:flex-end"><label class="f" style="flex:1;margin:0"><span>Ciudad</span><input class="in" name="city" maxlength="40" value="${esc(c)}" placeholder="Tu ciudad"></label><label class="f" style="flex:1;margin:0"><span>Nombre</span><input class="in" name="q" placeholder="Opcional" maxlength="40"></label><button class="btn">Buscar</button></form>
+ ${S.profiles[S.uid]?'':`<label class="f" style="margin-top:12px"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" placeholder="Cómo te verá el club"></label>`}
+ <div id="clubres" style="margin-top:14px"><div class="empty"><p>Buscando…</p></div></div>`);
+ searchClubs(c,'')}
+async function searchClubs(city,qq){const box=$('#clubres');if(!box)return;try{localStorage.setItem(cityKey,city)}catch(_){}
+ try{const rs=await q(sb.rpc('search_clubs',{p_city:city,p_q:qq}));if(!$('#clubres'))return;
+  $('#clubres').innerHTML=rs.length?`<div class="sec-h" style="margin-top:0"><h2>${city?'Ranking de '+esc(city):'Ranking de clubs'}</h2><span class="mut">por copas</span></div>`+rs.map((c,i)=>`<div class="clubrow"><span class="pos">${i+1}</span><div class="ci"><b>${esc(c.name)}</b><small class="mut">${esc(c.city||'')} · ${c.members}/50 · ${c.trophies} copas · ${divChip(clubLeague(c.trophies))}</small>${c.description?`<small>${esc(c.description)}</small>`:''}</div>${c.is_member?'<span class="mut" style="font-size:13px">Ya estás</span>':c.members>=50?'<span class="mut" style="font-size:13px">Lleno</span>':`<button class="btn sm" data-act="join-club" data-id="${esc(c.id)}">Unirme</button>`}</div>`).join(''):`<div class="empty"><h3>No hay clubs públicos${city?' en '+esc(city):''}</h3><p>Crea el primero y hazlo público para que se unan corredores de tu ciudad.</p></div>`}
+ catch(e){if($('#clubres'))$('#clubres').innerHTML='<div class="empty"><p>No se pudo buscar. Revisa tu conexión.</p></div>'}}
+
+/* batallas */
+const activeBattle=()=>S.battles.find(b=>b.status==='active');
+function battleTotals(b){const sc=S.bscore||[],opp=b.opponent;const mine=sc.filter(x=>x.team_id!==opp),theirs=sc.filter(x=>x.team_id===opp);
+ const sum=a=>a.reduce((s,x)=>s+(+x.points||0),0);return{mine,theirs,a:sum(mine),b:sum(theirs)}}
+function battleCard(compact){const b=activeBattle(),t=today();
+ if(b){const prep=b.start_date>t,left=Math.round((parseD(b.end_date)-parseD(t))/864e5);
+  if(prep)return `<div class="battle prep"><small>Batalla de clubs · día de preparación</small><h3>${esc(S.team?.name||'Tu club')} <span>vs</span> ${esc(b.opp_name)}</h3><p>${b.my_size} contra ${b.opp_size} corredores${b.opp_city?' · '+esc(b.opp_city):''} · ${b.opp_trophies} copas. Empieza ${b.start_date===addDays(t,1)?'mañana':'el '+esc(fmtDate(b.start_date))} y dura 7 días.</p>${compact?'':battleRules()}</div>`;
+  const T=battleTotals(b),p=T.a+T.b?T.a/(T.a+T.b)*100:50,lead=T.a>T.b?'Vais ganando':T.a<T.b?'Vais perdiendo':'Empate';
+  const row=(x,mine)=>`<div class="cr ${x.points>0?'':'zero'}"><span class="av s" style="--h:${hue(x.user_id)}" aria-hidden="true">${esc(initials(S.profiles[x.user_id]||x.nick))}</span><span class="nm">${esc(S.profiles[x.user_id]||x.nick)}</span><span class="mut" style="font-size:13px;text-align:right">${esc(fmtKm(+x.km))} km</span><span class="v">${x.points>0?esc(fmtKm(+x.points))+' pts':mine?'Sin sumar':'0 pts'}</span></div>`;
+  return `<div class="battle" ${compact?'data-tab-go="retos" role="link" tabindex="0"':''}><small>Batalla de clubs · ${left>0?`quedan ${left+1} días`:'último día'}</small>
+   <div class="bscore"><div><b>${esc(fmtKm(T.a))}</b><span>${esc(S.team?.name||'Tu club')}</span></div><i>${lead}</i><div><b>${esc(fmtKm(T.b))}</b><span>${esc(b.opp_name)}</span></div></div>
+   <div class="tug"><i style="width:${p.toFixed(1)}%"></i></div>
+   ${compact?'':`${battleRules()}<div class="sec-h"><h2>Tu club</h2><span class="mut">${T.mine.filter(x=>x.points>0).length} de ${T.mine.length} han sumado</span></div>${T.mine.sort((a,c)=>c.points-a.points).map(x=>row(x,true)).join('')}
+   <div class="sec-h"><h2>${esc(b.opp_name)}</h2></div>${T.theirs.sort((a,c)=>c.points-a.points).map(x=>row(x,false)).join('')}`}</div>`}
+ if(compact)return '';
+ if(S.bq)return `<div class="battle prep"><small>Batalla de clubs</small><h3>Buscando rival…</h3><p>Buscamos un club con un número de corredores parecido al vuestro (${S.bq.size}). Si tarda, ampliamos poco a poco el margen.</p>${isAdmin()?'<button class="btn sm ghost" data-act="battle-cancel">Cancelar búsqueda</button>':''}</div>`;
+ const n=teamMembers().length;
+ return `<div class="battle prep"><small>Batalla de clubs</small><h3>Reta a otro club</h3><p>Os emparejamos con un club de tamaño parecido. 1 día de preparación y 7 días de batalla: gana el club que más puntos sume.</p>${battleRules()}
+  ${isAdmin()?(n>=2?'<button class="btn full" data-act="battle-search">Buscar batalla</button>':'<p class="hint">Necesitáis al menos 2 corredores en el club.</p>'):'<p class="hint">El líder o un colíder del club puede buscar batalla.</p>'}</div>`}
+const battleRules=()=>`<p class="hint" style="margin:8px 0 0">Cada km suma 1 punto (máximo 40 por persona) y cada corredor que salga al menos una vez suma 10 puntos extra. Victoria +30 copas, empate +10, derrota −15.</p>`;
+function battleHistory(){const fin=S.battles.filter(b=>b.status==='finished');if(!fin.length)return '';
+ return `<details style="margin-top:12px"><summary class="mut" style="cursor:pointer;min-height:44px">Batallas anteriores (${fin.length})</summary>${fin.map(b=>`<div class="mem"><span class="res ${b.won?'w':b.draw?'d':'l'}">${b.won?'V':b.draw?'E':'D'}</span><span class="nm">${esc(b.opp_name)}<small class="mut" style="display:block;font-size:12px">${esc(fmtDate(b.start_date))} – ${esc(fmtDate(b.end_date))}</small></span><span class="v">${esc(fmtKm(+b.my_score))} – ${esc(fmtKm(+b.opp_score))}<small class="mut" style="display:block;font-size:12px">${b.delta>0?'+':''}${b.delta} copas</small></span></div>`).join('')}</details>`}
+function adminActions(uid){if(uid===S.uid||!isAdmin())return '';const me=S.roles[S.uid],r=S.roles[uid]||'member',b=[];
+ if(me==='leader'){b.push(r==='coleader'?`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="member">Quitar colíder</button>`:`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="coleader">Hacer colíder</button>`);b.push(`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="leader">Nombrar líder</button>`)}
+ if(me==='leader'||(me==='coleader'&&r==='member'))b.push(`<button class="x" style="margin-left:0;color:var(--red2)" data-act="kick" data-id="${esc(uid)}">Expulsar del club</button>`);
+ return b.length?`<div class="sec-h"><h2>Gestión del club</h2></div><div class="row" style="flex-wrap:wrap">${b.join('')}</div>`:''}
 
 /* ---------- hoja inferior ---------- */
 const sheet=$('#sheet'),panel=$('#panel');
@@ -662,9 +730,9 @@ function watchCard(){const st=S.sync;
 const loginForm=()=>`<form data-form="login"><p class="hint" style="margin:0 0 12px">Entra con el email y la contraseña que guardaste. ${S.authUser?.is_anonymous&&S.teamId?'Lo que hayas hecho en este navegador sin cuenta se quedará fuera.':''}</p><label class="f"><span>Email</span><input class="in" type="email" name="email" required autocomplete="email" inputmode="email"></label><label class="f"><span>Contraseña</span><input class="in" type="password" name="pw" required autocomplete="current-password"></label><p class="err" data-err></p><button class="btn full">Entrar</button></form>`;
 const forms={
  async create(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor.';return}const nm=f.tname.value.trim().slice(0,40);if(!nm)return;
-  try{const id=await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));setActive(id);closeSheet();S.tab='equipo';await loadAll();toast('¡Equipo creado! Invita a tus amigos.')}catch(e){fail(e)}},
+  try{const id=await q(sb.rpc('create_team',{p_name:nm,p_nick:nick.slice(0,30)}));setActive(id);closeSheet();S.tab='equipo';await loadAll();toast('¡Club creado! Invita a tus amigos o hazlo público desde Editar club.')}catch(e){fail(e)}},
  async join(f,err){const nick=nickVal();if(!nick){err.textContent='Escribe tu nombre de corredor.';return}const code=f.code.value.trim().toUpperCase();
-  try{const id=await q(sb.rpc('join_team',{p_code:code,p_nick:nick.slice(0,30)}));if(!id){err.textContent='No existe ningún equipo con ese código.';return}if(INV)history.replaceState(null,'',location.pathname+location.hash);setActive(id);closeSheet();S.tab='inicio';await loadAll();toast('¡Bienvenido al equipo!')}catch(e){fail(e)}},
+  try{const id=await q(sb.rpc('join_team',{p_code:code,p_nick:nick.slice(0,30)}));if(!id){err.textContent='No existe ningún club con ese código.';return}if(INV)history.replaceState(null,'',location.pathname+location.hash);setActive(id);closeSheet();S.tab='inicio';await loadAll();toast('¡Bienvenido al club!')}catch(e){fail(e)}},
  async run(f,err){const km=num(f.km.value),sec=(num(f.h.value)||0)*3600+(num(f.m.value)||0)*60+(num(f.s.value)||0);
   if(!(km>0&&km<=300)){err.textContent='Pon una distancia válida en km.';return}if(!(sec>0)){err.textContent='Pon el tiempo que has tardado.';return}
   if(sec/km<120){err.textContent='Ese ritmo es de récord mundial: revisa el tiempo.';return}
@@ -688,6 +756,8 @@ const forms={
   if(kind!=='km'&&!(t>0&&t<=500)){err.textContent='Pon un objetivo en km.';return}
   const row={team_id:S.teamId,opponent:f.opp.value,kind,target:kind==='km'?null:Math.round(t*100)/100,start_date:today(),end_date:addDays(today(),days-1),stake:f.stake.value.trim().slice(0,80)||null};if(f.dataset.rematch)row.rematch_of=f.dataset.rematch;
   if(await dbw(()=>q(sb.from('duels').insert(row)))){closeSheet();S.tab='retos';render();toast('Reto enviado a '+name(row.opponent)+'.')}},
+ async club(f,err){try{await q(sb.rpc('update_club',{p_team:S.teamId,p_name:f.name.value,p_visibility:f.vis.value,p_city:f.city.value,p_description:f.desc.value}));try{if(f.city.value.trim())localStorage.setItem(cityKey,f.city.value.trim())}catch(_){}closeSheet();reload();toast('Club actualizado.')}catch(e){const m=clubErr(e);if(m)err.textContent=m;else fail(e)}},
+ async csearch(f){await searchClubs(f.city.value.trim(),f.q.value.trim())},
  async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
  async link(f,err){const email=f.email.value.trim(),pw=f.pw.value;if(pw.length<6){err.textContent='La contraseña necesita al menos 6 caracteres.';return}
   let r=await sb.auth.updateUser({email});if(r.error){err.textContent=authMsg(r.error);return}
@@ -771,10 +841,10 @@ function installBanner(){if(!isIOS||standalone())return '';try{if(localStorage.g
 
 /* ---------- equipos ---------- */
 function setActive(id){S.teamId=id;try{localStorage.setItem('dorsal_team',id)}catch(_){}}
-const teamForms=(withNick)=>`${withNick?`<label class="f"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" value="${esc(S.profiles[S.uid]||S.meName||'')}" placeholder="Cómo te verá tu equipo"></label>`:''}
+const teamForms=(withNick)=>`${withNick?`<label class="f"><span>Tu nombre de corredor</span><input class="in" id="nick" maxlength="30" value="${esc(S.profiles[S.uid]||S.meName||'')}" placeholder="Cómo te verá tu club"></label>`:''}
  <div class="ob"><form class="card" data-form="join"><h3>Unirme con código</h3><label class="f"><span>Código de 6 letras</span><input class="in" name="code" maxlength="6" required value="${esc(INV)}" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em"></label><p class="err" data-err></p><button class="btn full yel">Unirme</button></form>
- <form class="card" data-form="create"><h3>Crear un equipo</h3><label class="f"><span>Nombre del equipo</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear equipo</button></form></div>`;
-function teamsSheet(){openSheet('teams','Tus equipos',`<div>${S.teams.map(t=>`<button class="mem teamrow ${t.id===S.teamId?'on':''}" data-act="switch-team" data-id="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="v">${t.id===S.teamId?'Activo':'Cambiar'}</span></button>`).join('')}</div><div class="sec-h"><h2>Añadir otro equipo</h2></div>${teamForms(!S.profiles[S.uid])}`)}
+ <form class="card" data-form="create"><h3>Crear un club</h3><label class="f"><span>Nombre del club</span><input class="in" name="tname" maxlength="40" required placeholder="Los del Turia"></label><p class="err" data-err></p><button class="btn full">Crear club</button></form></div><button type="button" class="btn full ghost" style="margin-top:10px" data-act="clubs">Buscar clubs públicos de tu ciudad</button>`;
+function teamsSheet(){openSheet('teams','Tus clubs',`<div>${S.teams.map(t=>`<button class="mem teamrow ${t.id===S.teamId?'on':''}" data-act="switch-team" data-id="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="v">${t.id===S.teamId?'Activo':'Cambiar'}</span></button>`).join('')}</div><div class="sec-h"><h2>Añadir otro club</h2></div>${teamForms(!S.profiles[S.uid])}`)}
 
 document.addEventListener('click',async e=>{
  if(e.target===sheet){closeSheet();return}
@@ -807,6 +877,14 @@ document.addEventListener('click',async e=>{
   case 'do-duel-cancel':if(await dbw(()=>q(sb.rpc('cancel_duel',{p_id:id})))){closeSheet();toast('Duelo anulado.')}break;
   case 'rematch':{const d=S.duels.find(x=>x.id===id);if(!d)break;openSheet('duel','Revancha',duelForm({opp:d.a===S.uid?d.b:d.a,kind:d.kind,target:d.target,days:[3,7,14,30].includes(Math.round((parseD(d.end)-parseD(d.start))/864e5)+1)?Math.round((parseD(d.end)-parseD(d.start))/864e5)+1:7,stake:d.stake,rematch:d.id}));break}
   case 'profile':openProfile(id);break;
+  case 'clubs':clubsSheet();break;
+  case 'edit-club':openSheet('club','Editar club',clubForm());break;
+  case 'join-club':{const nick=nickVal();if(!nick){toast('Escribe tu nombre de corredor arriba.');$('#nick')?.focus();break}a.disabled=true;try{const tid=await q(sb.rpc('join_public_club',{p_team:id,p_nick:nick.slice(0,30)}));setActive(tid);closeSheet();S.tab='equipo';S.status='loading';render();await loadAll();toast('¡Bienvenido al club!')}catch(e){a.disabled=false;failClub(e)}break}
+  case 'battle-search':{a.disabled=true;try{const r=await q(sb.rpc('search_battle',{p_team:S.teamId}));toast(r==='matched'?'¡Rival encontrado! La batalla empieza mañana.':'Buscando rival de tamaño parecido…');reload()}catch(e){a.disabled=false;failClub(e)}break}
+  case 'battle-cancel':{a.disabled=true;try{await q(sb.rpc('cancel_battle_search',{p_team:S.teamId}));toast('Búsqueda cancelada.');reload()}catch(e){a.disabled=false;failClub(e)}break}
+  case 'set-role':{const r=a.dataset.role;if(r==='leader'&&!a.dataset.sure){a.dataset.sure='1';a.textContent='¿Seguro? Dejarás de ser líder';break}a.disabled=true;try{await q(sb.rpc('set_member_role',{p_team:S.teamId,p_user:id,p_role:r}));closeSheet();reload();toast(r==='leader'?'Nuevo líder nombrado.':r==='coleader'?'Ahora es colíder.':'Ya no es colíder.')}catch(e){a.disabled=false;failClub(e)}break}
+  case 'kick':openSheet('confirm','¿Expulsar a '+esc(name(id))+'?','<p>Dejará de ver el club. Podrá volver si tiene el código o si el club es público.</p><div class="row"><button class="btn" data-act="do-kick" data-id="'+esc(id)+'">Expulsar</button><button class="btn ghost" data-act="close">Cancelar</button></div>');break;
+  case 'do-kick':try{await q(sb.rpc('kick_member',{p_team:S.teamId,p_user:id}));closeSheet();reload();toast('Expulsado del club.')}catch(e){failClub(e)}break;
   case 'new-chal':openSheet('chal','Nuevo reto',chForm());break;
   case 'comments':S.openRun=id;openSheet('comments','Comentarios','<div id="cmlist"></div><form data-form="cm" style="margin-top:12px" class="row"><input class="in" name="text" maxlength="280" placeholder="¡Vaya ritmo!" style="flex:1" autocomplete="off"><button class="btn">Enviar</button></form>');renderComments();break;
   case 'kudo':{const has=S.kudos.some(k=>k.runId===id&&k.uid===S.uid);a.disabled=true;await dbw(()=>q(has?sb.from('kudos').delete().eq('run_id',id).eq('user_id',S.uid):sb.from('kudos').insert({run_id:id})));a.disabled=false;break}
@@ -834,7 +912,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0)
 
 /* ---------- datos ---------- */
 async function loadAll(){
- const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by,created_at)').eq('user_id',S.uid));
+ const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by,created_at,visibility,city,description,trophies,battles_played,battles_won)').eq('user_id',S.uid));
  S.teams=mt.map(m=>m.teams).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
  const myProf=await q(sb.from('profiles').select('nick').eq('user_id',S.uid).maybeSingle());if(myProf)S.profiles[S.uid]=myProf.nick;
  if(!S.teams.length){S.teamId=null;S.team=null;S.memberIds=[];['runs','events','chal','comments','kudos','rsvps','duels'].forEach(k=>S[k]=[]);
@@ -843,9 +921,10 @@ async function loadAll(){
  let pref=S.teamId;try{pref=pref||localStorage.getItem('dorsal_team')}catch(_){}
  if(!S.teams.some(t=>t.id===pref))pref=S.teams[0].id;S.teamId=pref;S.team=S.teams.find(t=>t.id===pref);
  const t=S.teamId;
- const mem=await q(sb.from('members').select('user_id,joined_at').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);S.joined={};mem.forEach(m=>S.joined[m.user_id]=String(m.joined_at||'').slice(0,10));
+ const mem=await q(sb.from('members').select('user_id,joined_at,role').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);S.joined={};S.roles={};mem.forEach(m=>{S.joined[m.user_id]=String(m.joined_at||'').slice(0,10);S.roles[m.user_id]=m.role});
  const ids=S.memberIds.length?S.memberIds:[S.uid];
- const [profs,runs,evs,ch,cm,kd,rs,du]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000)),q(sb.from('duels').select('*').eq('team_id',t).in('status',['pending','accepted']).order('created_at',{ascending:false}).limit(300))]);
+ const [profs,runs,evs,ch,cm,kd,rs,du,bt,bq]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000)),q(sb.from('duels').select('*').eq('team_id',t).in('status',['pending','accepted']).order('created_at',{ascending:false}).limit(300)),q(sb.rpc('my_battles',{p_team:t})).catch(()=>[]),q(sb.from('battle_queue').select('size,queued_at').eq('team_id',t).maybeSingle()).catch(()=>null)]);
+ S.battles=bt||[];S.bq=bq;S.bscore=null;{const ab=S.battles.find(b=>b.status==='active');if(ab&&ab.start_date<=today()){try{S.bscore=await q(sb.rpc('battle_score',{p_battle:ab.id}))}catch(_){}}}
  profs.forEach(p=>S.profiles[p.user_id]=p.nick);
  S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,source:r.source,photo:r.photo,edited:!!r.updated_at,createdAt:Date.parse(r.created_at)}));
  const runIds=new Set(S.runs.map(r=>r.id));
@@ -859,7 +938,7 @@ async function loadAll(){
  const missing=[...new Set([...S.comments.map(c=>c.uid),...S.kudos.map(k=>k.uid),...S.rsvps.map(r=>r.uid)])].filter(u=>!S.profiles[u]);
  if(missing.length){try{(await q(sb.from('profiles').select('user_id,nick').in('user_id',missing.slice(0,100)))).forEach(p=>S.profiles[p.user_id]=p.nick)}catch(_){}}
  derive();if(S.recBefore){const nw=recDiff(S.recBefore,S.recs[S.uid]||{});S.recBefore=null;if(nw.length)setTimeout(()=>toast('¡Nuevo récord! '+nw[0]),2700)}
- OWNER=!!S.team&&S.team.created_by===S.uid;try{S.sync=await q(sb.rpc('sync_status'))}catch(_){}S.status='ready';render();
+ OWNER=isAdmin();try{S.sync=await q(sb.rpc('sync_status'))}catch(_){}S.status='ready';render();
  if(INV&&!S.teams.some(x=>x.code===INV)&&!S.invShown){S.invShown=true;try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}openSheet('teams',S.invName?'Unirte a '+esc(S.invName):'Unirte a un equipo',teamForms(!S.profiles[S.uid]))}
 }
 let lt;function reload(){clearTimeout(lt);lt=setTimeout(()=>loadAll().catch(e=>console.warn(e)),300)}
