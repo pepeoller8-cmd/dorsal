@@ -48,7 +48,7 @@ button{cursor:pointer}
 </style>
 <header class="top"><div class="wrap">
   <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="3" fill="#fff"/><circle cx="7.5" cy="10.5" r="1.6" fill="#e5432a"/><circle cx="24.5" cy="10.5" r="1.6" fill="#e5432a"/><text x="16" y="23" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="12" fill="#121417">42</text></svg>Dorsal</div>
-  <div class="row" style="gap:8px"><button class="teamchip" id="teamchip" data-act="teams" aria-label="Cambiar de club"></button><button class="mebtn" id="mebtn" data-tab-go="perfil" aria-label="Tu perfil" hidden></button></div>
+  <div class="row" style="gap:8px"><button class="teamchip" id="teamchip" data-act="teams" aria-label="Cambiar de club"></button></div>
 </div></header>
 
 <style>
@@ -225,6 +225,16 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 .reqs{color:var(--red2)!important;font-weight:600}.clubrow .ca{text-align:right}.miss{font-size:12px;font-weight:700;color:var(--red2);text-align:right;display:block;max-width:90px}
 .chk{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;align-self:end;min-height:44px}.chk input{width:20px;height:20px}
 .req{border-left:4px solid var(--yel)}
+img.av{object-fit:cover;padding:0;background:var(--line)}
+.clogo{width:40px;height:40px;border-radius:12px;object-fit:cover;flex:none;display:inline-grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:hsl(var(--h,10) 55% 45%)}.clogo.l{width:58px;height:58px;border-radius:16px;font-size:20px}.clogo.s{width:34px;height:34px;border-radius:10px;font-size:12px}.club .club-top{gap:12px;align-items:center}
+.avedit{position:relative;cursor:pointer;flex:none}.avedit .avlbl{font-style:normal;position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:10px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:1px 0}.avedit input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.segmain{margin-bottom:12px}
+.chatcard{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer}.chatcard .ci2{flex:1;min-width:0}.chatcard small{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge-n{background:var(--red);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:2px 8px}
+.chathead{display:flex;align-items:center;gap:10px;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.msglist{padding:10px 0 130px}.mday{text-align:center;font-size:12px;color:var(--mut);margin:14px 0 6px;font-weight:600}
+.msg{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.msg.cont{margin-top:3px}.msg .avsp{width:30px;flex:none}.msg.me{flex-direction:row-reverse}.msg.me .avsp{display:none}
+.bub{max-width:76%;background:var(--card);border-radius:16px 16px 16px 4px;padding:7px 11px}.msg.me .bub{background:var(--red);color:#fff;border-radius:16px 16px 4px 16px}.bub b{font-size:12px;display:block;color:var(--red2)}.bub p{margin:1px 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.bub small{font-size:11px;opacity:.7}.bub .mdel{display:none;margin-left:6px}.msg.sel .mdel{display:inline}.bub{cursor:pointer}.msg.me .bub .linkbtn{color:#fff}
+.chatbox{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:25;display:flex;gap:8px;padding:8px max(12px,calc((100vw - 680px)/2));background:var(--bg);border-top:1px solid var(--line)}.chatbox .in{flex:1}
 .hint{font-size:14px;color:var(--mut);margin:-4px 0 12px}
 .err{color:var(--red2);font-weight:600;font-size:14px;min-height:1em;margin:0 0 8px}
 .steps{margin:10px 0 0;padding-left:20px}.steps li{margin:8px 0}.steps b{font-weight:700}
@@ -257,10 +267,10 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 </style>
 <nav class="nav" id="nav" hidden><div class="wrap">
   <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
-  <button data-tab="ranking"><svg viewBox="0 0 24 24"><path d="M8 21V11M16 21V7M12 21V3M4 21v-5M20 21v-8"/></svg>Ranking</button>
   <button data-tab="retos"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Retos</button>
   <button data-tab="quedadas"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Quedadas</button>
   <button data-tab="equipo"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.7 3 2.3 3.5 5.2"/></svg>Club</button>
+  <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/></svg>Perfil</button>
 </div></nav>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -268,7 +278,7 @@ button.rk{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
 <script>
 {
-const S={reqs:[],cpos:null,clubList:null,cq:null,crk:'month',roles:{},battles:[],bq:null,bscore:null,duels:[],joined:{},recs:{},recRun:{},teamRec:{},badges:{},league:{div:{},move:{},diamondAt:{}},rkv:'tabla',rkm:'km',db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
+const S={rk:'month',msgs:[],avatars:{},rkv:'tabla',reqs:[],cpos:null,clubList:null,cq:null,crk:'month',roles:{},battles:[],bq:null,bscore:null,duels:[],joined:{},recs:{},recRun:{},teamRec:{},badges:{},league:{div:{},move:{},diamondAt:{}},rkv:'tabla',rkm:'km',db:null,user:null,uid:null,meName:'',members:{},profiles:{},memberIds:[],teams:[],photoUrls:{},teamId:null,team:null,runs:[],events:[],chal:[],comments:[],kudos:[],rsvps:[],tab:'inicio',rk:'week',status:'loading',subs:[],readonly:false,sheet:null,openRun:null};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -289,7 +299,7 @@ const rel=s=>s===today()?'Hoy':s===addDays(today(),-1)?'Ayer':fmtDate(s);
 const name=uid=>S.profiles[uid]||'Corredor';
 const initials=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
 const hue=uid=>{let h=0;for(const c of String(uid))h=(h*31+c.charCodeAt(0))%360;return (h*137)%360};
-const av=(uid,cls='')=>`<span class="av ${cls}" style="--h:${hue(uid)}" aria-hidden="true">${esc(initials(name(uid)))}</span>`;
+const av=(uid,cls='')=>{const p=S.avatars?.[uid],u=p&&/^u\/[0-9a-f-]{36}\/[\w.-]+$/.test(p)?'https://rcsvamsnxapxanqjmlvk.supabase.co/storage/v1/object/public/avatars/'+p:'';return u?`<img class="av ${cls}" src="${esc(u)}" alt="" loading="lazy">`:`<span class="av ${cls}" style="--h:${hue(uid)}" aria-hidden="true">${esc(initials(name(uid)))}</span>`};
 const teamMembers=()=>S.memberIds;
 const runsOf=uid=>S.runs.filter(r=>r.uid===uid);
 const inRange=(r,from,to)=>r.date>=from&&(!to||r.date<=to);
@@ -377,13 +387,14 @@ function clubRankRows(){const from=S.crk==='week'?weekStart():S.crk==='all'?'':m
  const max=Math.max(1e-9,...rows.map(r=>r.km));
  return rows.map((r,i)=>`<button class="rk ${r.u===S.uid?'me':''}" data-act="profile" data-id="${esc(r.u)}"><span class="pos ${i<3&&r.km>0?'p'+(i+1):''}">${i+1}</span>${av(r.u,'s')}<div><div class="nm">${esc(name(r.u))}${roleChip(r.u)}</div><div class="bar"><i style="width:${(r.km/max*100).toFixed(1)}%"></i></div></div><div class="v"><b>${esc(fmtKm(r.km))}</b> km<div class="mut" style="font-size:13px">${r.n} carrera${r.n===1?'':'s'}</div></div></button>`).join('')}
 function vEquipo(){const t=S.team||{},P=S.cpos;
- const pos=P?[P.city_rank&&t.city?`<b>${P.city_rank}º</b> de ${P.city_total} en ${esc(t.city)}`:'',`<b>${P.global_rank}º</b> de ${P.global_total} clubs`].filter(Boolean).join(' · '):'';
+ const pos=P?[P.city_rank&&t.city?`<b>${P.city_rank}º</b> de ${P.city_total} en ${esc(t.city)}`:'',`<b>${P.global_rank}º</b> de ${P.global_total} club${P.global_total===1?'':'s'}`].filter(Boolean).join(' · '):'';
  return `<div class="row" style="justify-content:space-between"><h1 class="view-title">Club</h1><div class="row" style="gap:6px"><button class="btn sm ghost" data-act="clubs">Buscar clubs</button><button class="btn sm ghost" data-act="teams">${S.teams.length>1?'Cambiar':'Otro club'}</button></div></div>
  ${clubHeader()}${pos?`<p class="cpos">${pos} · por copas</p>`:''}
  ${S.reqs.length?`<div class="sec-h"><h2>Solicitudes (${S.reqs.length})</h2></div><div class="stack-y">${S.reqs.map(reqCard).join('')}</div>`:''}
- <div class="sec-h"><h2>Clasificación del club</h2><span class="mut">${teamMembers().length}/50</span></div>
- <div class="seg" role="tablist">${[['week','Semana'],['month','Mes'],['all','Siempre']].map(([k,l])=>`<button data-crk="${k}" class="${(S.crk||'month')===k?'on':''}" aria-selected="${(S.crk||'month')===k}">${l}</button>`).join('')}</div>
- <div>${clubRankRows()}</div>
+ <div style="margin-top:14px">${chatPreview()}</div>
+ <div class="sec-h"><h2>Ranking del club</h2><span class="mut">${teamMembers().length}/50</span></div>
+ <div class="seg segmain" role="tablist">${[['tabla','Clasificación'],['liga','Liga'],['rec','Récords']].map(([k,l])=>`<button data-rkv="${k}" class="${S.rkv===k?'on':''}" aria-selected="${S.rkv===k}">${l}</button>`).join('')}</div>
+ ${S.rkv==='liga'?vLiga():S.rkv==='rec'?vRecords():vTabla()}
  <div class="sec-h"><h2>Invitar</h2></div>
  <div class="code"><div><div style="font-size:14px;font-weight:600">Código de invitación</div><div class="num">${esc(t.code||'——')}</div></div><button class="btn sm" data-act="copy">Copiar enlace</button></div>
  <a class="btn full yel" style="margin-top:10px;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('¡Únete a mi club de running '+(t.name||'')+' en Dorsal! 🏃 '+inviteUrl())}">Invitar por WhatsApp</a>
@@ -393,7 +404,8 @@ function reqCard(r){return `<div class="card req"><div class="row" style="gap:10
  <div class="row" style="margin-top:10px"><button class="btn sm" data-act="req-yes" data-id="${esc(r.user_id)}">Aceptar</button><button class="btn sm ghost" data-act="req-no" data-id="${esc(r.user_id)}">Rechazar</button></div></div>`}
 function vPerfil(){const my=runsOf(S.uid),tk=sumKm(my),sec=my.reduce((a,r)=>a+(+r.sec||0),0);
  const B=(S.badges[S.uid]||[]).slice().sort((a,b)=>(!!b.at-!!a.at)||(b.at||'').localeCompare(a.at||''));
- return `<div class="prof" style="margin-top:6px">${av(S.uid,'l')}<div><h1 class="view-title" style="margin:0">${esc(name(S.uid))}</h1><div class="mut">${S.teams.length} club${S.teams.length===1?'':'s'} · ${streak(S.uid)} semanas seguidas</div></div></div>
+ return `<div class="prof" style="margin-top:6px"><label class="avedit" title="Cambiar foto" style="display:block">${av(S.uid,'l')}<em class="avlbl">Cambiar</em><input type="file" accept="image/*" data-avatar aria-label="Cambiar foto de perfil"></label><div><h1 class="view-title" style="margin:0">${esc(name(S.uid))}</h1><div class="mut">${S.teams.length} club${S.teams.length===1?'':'s'} · ${streak(S.uid)} semanas seguidas</div></div></div>
+ ${S.avatars[S.uid]?'<button class="linkbtn" style="margin:-6px 0 10px" data-act="rm-avatar">Quitar foto</button>':'<p class="hint" style="margin:-6px 0 10px">Toca el círculo para poner tu foto o el logo de tu club.</p>'}
  <div class="bib-stats pstats"><div><b>${esc(fmtKm(tk))}</b><small>km en total</small></div><div><b>${my.length}</b><small>carreras</small></div><div><b>${pace(sec,tk)}</b><small>ritmo medio</small></div></div>
  <div class="sec-h"><h2>Tus medallas</h2><span class="mut">${B.filter(b=>b.at).length}/${B.length}</span></div>
  ${badgeGrid(B)}
@@ -418,11 +430,11 @@ function render(){
   else if(S.status==='nodb')h=`<div class="empty"><h3>No se pudo conectar</h3><p>Revisa tu conexión e inténtalo de nuevo.</p><button class="btn" data-act="retry">Reintentar</button></div>`;
   else if(S.status==='relogin')h=`<div class="empty"><h3>Tu sesión ha caducado</h3><p>Vuelve a entrar con tu email y contraseña para recuperar tus equipos y carreras.</p><div class="row" style="justify-content:center"><button class="btn" data-act="login">Entrar con email</button><button class="btn ghost" data-act="anon-again">Seguir sin cuenta</button></div></div>`;
   else if(S.status==='onboard')h=vOnboard();
-  else h=({inicio:vInicio,ranking:vRanking,retos:vRetos,quedadas:vQuedadas,equipo:vEquipo,perfil:vPerfil}[S.tab]||vInicio)();
+  else h=({inicio:vInicio,ranking:vRanking,retos:vRetos,quedadas:vQuedadas,equipo:vEquipo,perfil:vPerfil,chat:vChat}[S.tab]||vInicio)();if(S.tab==='chat'&&S.status==='ready')scrollChat();
   m.innerHTML=h;
   $('#nav').hidden=S.status!=='ready';
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
-  {const cb=document.querySelector('.nav [data-tab=equipo]'),n2=S.status==='ready'?S.reqs.length:0;let d2=cb.querySelector('.dot');if(n2&&!d2){d2=document.createElement('span');d2.className='dot';cb.appendChild(d2)}else if(!n2&&d2)d2.remove();const mb=$('#mebtn');mb.hidden=S.status!=='ready';mb.innerHTML=S.status==='ready'?esc(initials(name(S.uid))):'';mb.style.setProperty('--h',hue(S.uid||''));mb.classList.toggle('on',S.tab==='perfil')}
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===(S.tab==='chat'?'equipo':S.tab)));document.body.classList.toggle('inchat',S.tab==='chat'&&S.status==='ready');
+  {const cb=document.querySelector('.nav [data-tab=equipo]'),n2=S.status==='ready'?S.reqs.length+unreadCount():0;let d2=cb.querySelector('.dot');if(n2&&!d2){d2=document.createElement('span');d2.className='dot';cb.appendChild(d2)}else if(!n2&&d2)d2.remove();}
   {const rb=document.querySelector('.nav [data-tab=retos]'),n=S.status==='ready'?(S.duels||[]).filter(d=>d.status==='pending'&&d.b===S.uid).length:0;let dt=rb.querySelector('.dot');if(n&&!dt){dt=document.createElement('span');dt.className='dot';rb.appendChild(dt)}else if(!n&&dt)dt.remove();rb.setAttribute('aria-label',n?'Retos, '+n+' pendiente'+(n>1?'s':''):'Retos')}
   $('#teamchip').textContent=S.status==='ready'?(S.team?.name||'')+(S.teams.length>1?' ▾':''):'';
   if(S.sheet==='comments')renderComments();
@@ -594,11 +606,11 @@ const getCity=()=>{try{return localStorage.getItem(cityKey)||S.team?.city||''}ca
 const clubErr=e=>{const m=String(e?.message||'');const k=m.match(/req_km:([\d.]+)/);if(k)return 'No cumples los requisitos: te faltan '+fmtKm(+k[1])+' km en las últimas 4 semanas.';if(/req_account/.test(m))return 'Este club pide tener la cuenta guardada con email (en tu perfil).';if(/nick_required/.test(m))return 'Escribe tu nombre de corredor.';return /club_full/.test(m)?'Ese club está lleno (máximo 50 corredores).':/city_required/.test(m)?'Un club público necesita ciudad para que lo encuentren.':/in_battle/.test(m)?'Ya estáis en una batalla.':/too_small/.test(m)?'Necesitáis al menos 2 corredores para batallar.':/not_admin|not_leader|not_allowed/.test(m)?'Solo el líder o los colíderes pueden hacer eso.':null};
 const failClub=e=>{const m=clubErr(e);if(m)toast(m);else fail(e)};
 function clubHeader(){const t=S.team||{},lg=clubLeague(t.trophies),n=teamMembers().length;
- return `<div class="club d${lg}"><div class="club-top"><div><small>${t.visibility==='public'?'Club público':'Club privado'}${t.city?' · '+esc(t.city):''}</small><h2>${esc(t.name||'Tu club')}</h2></div><div class="cups"><b>${t.trophies||0}</b><small>copas</small></div></div>
+ return `<div class="club d${lg}"><div class="club-top">${clubLogo(t,'l')}<div style="flex:1;min-width:0"><small>${t.visibility==='public'?'Club público':'Club privado'}${t.city?' · '+esc(t.city):''}</small><h2>${esc(t.name||'Tu club')}</h2></div><div class="cups"><b>${t.trophies||0}</b><small>copas</small></div></div>
  ${t.description?`<p class="cdesc">${esc(t.description)}</p>`:''}
  <div class="club-stats"><span>${divChip(lg)}</span><span>${n}/50 corredores</span><span>${t.battles_won||0} victorias de ${t.battles_played||0} batallas</span></div>
  ${isAdmin()?`<button class="btn sm ghost" style="margin-top:10px" data-act="edit-club">Editar club</button>`:''}</div>`}
-const clubForm=()=>{const t=S.team||{};return `<form data-form="club"><label class="f"><span>Nombre</span><input class="in" name="name" maxlength="40" required value="${esc(t.name||'')}"></label>
+const clubForm=()=>{const t=S.team||{};return `<div class="row" style="gap:12px;margin-bottom:14px">${clubLogo(t,'l')}<label class="imp" style="flex:1"><span class="btn ghost full">${t.logo?'Cambiar logo':'Subir logo del club'}</span><input type="file" accept="image/*" data-logo aria-label="Logo del club"></label>${t.logo?'<button type="button" class="x" style="margin:0" data-act="rm-logo">Quitar</button>':''}</div><form data-form="club"><label class="f"><span>Nombre</span><input class="in" name="name" maxlength="40" required value="${esc(t.name||'')}"></label>
  <label class="f"><span>Quién puede entrar</span><select class="in" name="vis"><option value="private"${t.visibility!=='public'?' selected':''}>Privado: se entra por solicitud o con el enlace</option><option value="public"${t.visibility==='public'?' selected':''}>Público: cualquiera que cumpla los requisitos entra</option></select></label>
  <label class="f"><span>Ciudad</span><input class="in" name="city" maxlength="40" value="${esc(t.city||'')}" placeholder="Barcelona"></label>
  <div class="grid2"><label class="f"><span>Km mínimos en 4 semanas</span><input class="in" name="minkm" inputmode="decimal" value="${esc(String(+t.min_km_28d||0).replace('.',','))}"></label><label class="f chk"><input type="checkbox" name="reqacc"${t.require_account?' checked':''}><span>Pedir cuenta con email</span></label></div>
@@ -620,7 +632,7 @@ function clubAction(c){
  return `<button class="btn sm yel" data-act="req-open" data-id="${esc(c.id)}">${c.request_status==='declined'?'Volver a pedir':'Solicitar'}</button>`}
 function clubListHtml(){const L=S.clubList;if(!L)return '<div class="empty"><p>Cargando clubs…</p></div>';
  if(!L.length)return `<div class="empty"><h3>No hay clubs${S.cq?.city?' en '+esc(S.cq.city):''}</h3><p>Crea el primero y hazlo público para que se unan corredores de tu ciudad.</p></div>`;
- return `<div class="mut" style="font-size:13px;margin-bottom:4px">${L.length} club${L.length===1?'':'s'} · ordenados por copas</div>`+L.map((c,i)=>`<div class="clubrow"><span class="pos">${i+1}</span><div class="ci"><b>${esc(c.name)}</b> <span class="vchip ${c.visibility}">${c.visibility==='public'?'Público':'Privado'}</span><small class="mut">${c.city?esc(c.city)+' · ':''}${c.members}/50 · ${c.trophies} copas · ${divChip(clubLeague(c.trophies))}</small>${c.description?`<small>${esc(c.description)}</small>`:''}${reqLine(c)}</div><div class="ca">${clubAction(c)}</div></div>`).join('')}
+ return `<div class="mut" style="font-size:13px;margin-bottom:4px">${L.length} club${L.length===1?'':'s'} · ordenados por copas</div>`+L.map((c,i)=>`<div class="clubrow"><span class="pos">${i+1}</span><div class="ci"><div class="row" style="gap:8px;align-items:center;flex-wrap:nowrap">${clubLogo(c,'s')}<div style="min-width:0"><b>${esc(c.name)}</b> <span class="vchip ${c.visibility}">${c.visibility==='public'?'Público':'Privado'}</span><small class="mut">${c.city?esc(c.city)+' · ':''}${c.members}/50 · ${c.trophies} copas · ${divChip(clubLeague(c.trophies))}</small>${c.description?`<small>${esc(c.description)}</small>`:''}${reqLine(c)}</div></div></div><div class="ca">${clubAction(c)}</div></div>`).join('')}
 async function loadClubs(city,qq){S.cq={city,q:qq};try{localStorage.setItem(cityKey,city)}catch(_){}
  try{S.clubList=await q(sb.rpc('list_clubs',{p_city:city,p_q:qq}))}catch(e){S.clubList=[]}
  const box=document.getElementById('clubres');if(box)box.innerHTML=clubListHtml();if(panel.querySelector('#clubres'))panel.querySelector('#clubres').innerHTML=clubListHtml()}
@@ -654,6 +666,51 @@ function adminActions(uid){if(uid===S.uid||!isAdmin())return '';const me=S.roles
  if(me==='leader'){b.push(r==='coleader'?`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="member">Quitar colíder</button>`:`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="coleader">Hacer colíder</button>`);b.push(`<button class="btn sm ghost" data-act="set-role" data-id="${esc(uid)}" data-role="leader">Nombrar líder</button>`)}
  if(me==='leader'||(me==='coleader'&&r==='member'))b.push(`<button class="x" style="margin-left:0;color:var(--red2)" data-act="kick" data-id="${esc(uid)}">Expulsar del club</button>`);
  return b.length?`<div class="sec-h"><h2>Gestión del club</h2></div><div class="row" style="flex-wrap:wrap">${b.join('')}</div>`:''}
+
+/* ---------- fotos de perfil y logos ---------- */
+const imgUrl=p=>p&&/^[uc]\/[0-9a-f-]{36}\/[\w.-]+$/.test(p)?'https://rcsvamsnxapxanqjmlvk.supabase.co/storage/v1/object/public/avatars/'+p:'';
+async function squareImage(file,size=320){const bmp=await createImageBitmap(file).catch(()=>null);let w,h,src;
+ if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{src=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
+ const s=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=size;c.getContext('2d').drawImage(src,(w-s)/2,(h-s)/2,s,s,0,0,size,size);
+ return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}
+const rid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+async function uploadImg(folder,file){if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|heic|webp)$/i.test(file.name))throw new Error('img');
+ const blob=await squareImage(file);if(!blob)throw new Error('img');const path=folder+'/'+rid()+'.jpg';
+ const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:false,cacheControl:'31536000'});if(up.error)throw up.error;return path}
+async function setMyAvatar(file){const old=S.avatars[S.uid];let path=null;
+ if(file)path=await uploadImg('u/'+S.uid,file);
+ await q(sb.from('profiles').upsert({user_id:S.uid,nick:S.profiles[S.uid]||'Corredor',avatar:path}));
+ if(old)sb.storage.from('avatars').remove([old]).catch(()=>{});S.avatars[S.uid]=path;render();toast(file?'Foto actualizada.':'Foto quitada.')}
+async function setClubLogo(file){const old=S.team?.logo;let path=null;
+ if(file)path=await uploadImg('c/'+S.teamId,file);
+ await q(sb.rpc('set_club_logo',{p_team:S.teamId,p_path:path||''}));
+ if(old)sb.storage.from('avatars').remove([old]).catch(()=>{});if(S.team)S.team.logo=path;closeSheet();reload();toast(file?'Logo del club actualizado.':'Logo quitado.')}
+const clubLogo=(t,cls='')=>{const u=imgUrl(t?.logo);return u?`<img class="clogo ${cls}" src="${esc(u)}" alt="">`:`<span class="clogo ${cls} ph" style="--h:${hue(t?.id||'')}" aria-hidden="true">${esc(initials(t?.name||'?'))}</span>`};
+document.addEventListener('change',async e=>{const a=e.target.closest('[data-avatar],[data-logo]');if(!a||!a.files?.[0])return;const f=a.files[0];a.value='';
+ try{toast('Subiendo foto…');if(a.matches('[data-avatar]'))await setMyAvatar(f);else await setClubLogo(f)}catch(err){if(String(err?.message)==='img')toast('No he podido leer esa foto.');else fail(err)}});
+
+/* ---------- chat del club ---------- */
+const readKey=()=>'dorsal_read_'+S.teamId;
+const lastRead=()=>{try{return localStorage.getItem(readKey())||''}catch(_){return ''}};
+const markRead=()=>{const m=S.msgs[S.msgs.length-1];if(!m)return;try{localStorage.setItem(readKey(),m.created_at)}catch(_){}};
+const unreadCount=()=>{const lr=lastRead();return S.msgs.filter(m=>m.user_id!==S.uid&&m.created_at>lr).length};
+const hhmm=iso=>{const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())};
+const dayLbl=iso=>{const d=ymd(new Date(iso));return d===today()?'Hoy':d===addDays(today(),-1)?'Ayer':fmtDate(d)};
+function msgHtml(m,prev){const mine=m.user_id===S.uid,same=prev&&prev.user_id===m.user_id&&(Date.parse(m.created_at)-Date.parse(prev.created_at))<5*60e3&&dayLbl(prev.created_at)===dayLbl(m.created_at);
+ const day=!prev||dayLbl(prev.created_at)!==dayLbl(m.created_at)?`<div class="mday">${esc(dayLbl(m.created_at))}</div>`:'';
+ return `${day}<div class="msg ${mine?'me':''} ${same?'cont':''}" data-mid="${esc(m.id)}">${mine||same?'<span class="avsp"></span>':av(m.user_id,'s')}<div class="bub">${mine||same?'':`<b>${esc(name(m.user_id))}</b>`}<p>${esc(m.text)}</p><small>${hhmm(m.created_at)}${mine||isAdmin()?` <button class="linkbtn mdel" data-act="msg-del" data-id="${esc(m.id)}">borrar</button>`:''}</small></div></div>`}
+function chatPreview(){const m=S.msgs[S.msgs.length-1],n=unreadCount();
+ return `<button class="card chatcard" data-tab-go="chat"><span class="ci2"><b>Chat del club</b><small class="mut">${m?esc(name(m.user_id))+': '+esc(m.text.slice(0,70)):'Aún no hay mensajes. ¡Rompe el hielo!'}</small></span>${n?`<span class="badge-n">${n>99?'99+':n}</span>`:'<span aria-hidden="true">›</span>'}</button>`}
+function vChat(){markRead();
+ return `<div class="chathead"><button class="btn sm ghost" data-tab-go="equipo" aria-label="Volver al club">‹ Club</button>${clubLogo(S.team,'s')}<b>${esc(S.team?.name||'Club')}</b><span class="mut" style="margin-left:auto;font-size:13px">${teamMembers().length} corredores</span></div>
+ <div id="msglist" class="msglist">${S.msgs.length?S.msgs.map((m,i)=>msgHtml(m,S.msgs[i-1])).join(''):'<div class="empty"><h3>Empieza la conversación</h3><p>Propón una salida, presume de tu último récord o pica a alguien de la clasificación.</p></div>'}</div>
+ <form data-form="msg" class="chatbox"><input class="in" name="text" maxlength="1000" autocomplete="off" placeholder="Escribe un mensaje" aria-label="Mensaje"><button class="btn" aria-label="Enviar">Enviar</button></form>`}
+const scrollChat=()=>setTimeout(()=>scrollTo(0,document.body.scrollHeight),30);
+function onChatInsert(m){if(m.team_id!==S.teamId||S.msgs.some(x=>x.id===m.id))return;S.msgs.push(m);
+ const box=document.getElementById('msglist');
+ if(box&&S.tab==='chat'){if(S.msgs.length===1)box.innerHTML='';box.insertAdjacentHTML('beforeend',msgHtml(m,S.msgs[S.msgs.length-2]));markRead();scrollChat()}
+ else if(m.user_id!==S.uid)render()}
+function onChatDelete(old){const i=S.msgs.findIndex(x=>x.id===old.id);if(i<0)return;S.msgs.splice(i,1);if(S.tab==='chat'){document.querySelector(`[data-mid="${CSS.escape(old.id)}"]`)?.remove()}}
 
 /* ---------- hoja inferior ---------- */
 const sheet=$('#sheet'),panel=$('#panel');
@@ -798,6 +855,7 @@ const forms={
  async club(f,err){try{await q(sb.rpc('update_club',{p_team:S.teamId,p_name:f.name.value,p_visibility:f.vis.value,p_city:f.city.value,p_description:f.desc.value,p_min_km:Math.max(0,num(f.minkm.value)||0),p_require_account:f.reqacc.checked}));try{if(f.city.value.trim())localStorage.setItem(cityKey,f.city.value.trim())}catch(_){}closeSheet();reload();toast('Club actualizado.')}catch(e){const m=clubErr(e);if(m)err.textContent=m;else fail(e)}},
  async csearch(f){await loadClubs(f.city.value.trim(),f.q.value.trim())},
  async creq(f,err){const nick=(f.nick?.value||'').trim()||nickVal();try{await q(sb.rpc('request_join',{p_team:f.dataset.id,p_nick:nick.slice(0,30),p_message:f.msg.value.trim()}));const c=(S.clubList||[]).find(x=>x.id===f.dataset.id);if(c)c.request_status='pending';if(S.status==='onboard'){closeSheet();render()}else clubsSheet();toast('Solicitud enviada. Te avisaremos cuando respondan.')}catch(e){const m=clubErr(e);if(m)err.textContent=m;else fail(e)}},
+ async msg(f){const text=f.text.value.trim();if(!text)return;f.text.value='';try{const r=await q(sb.from('club_messages').insert({team_id:S.teamId,text:text.slice(0,1000)}).select().single());onChatInsert(r)}catch(e){f.text.value=text;fail(e)}f.text.focus()},
  async cm(f){const text=f.text.value.trim();if(!text)return;if(await dbw(()=>q(sb.from('comments').insert({run_id:S.openRun,text:text.slice(0,280)}))))f.text.value=''},
  async link(f,err){const email=f.email.value.trim(),pw=f.pw.value;if(pw.length<6){err.textContent='La contraseña necesita al menos 6 caracteres.';return}
   let r=await sb.auth.updateUser({email});if(r.error){err.textContent=authMsg(r.error);return}
@@ -894,7 +952,7 @@ document.addEventListener('click',async e=>{
  const rkm=e.target.closest('[data-rkm]');if(rkm){S.rkm=rkm.dataset.rkm;render();return}
  const rkv=e.target.closest('[data-rkv]');if(rkv){S.rkv=rkv.dataset.rkv;render();return}
  const pr=e.target.closest('[data-preset]');if(pr){const p=JSON.parse(pr.dataset.preset),f=pr.closest('form');for(const k in p)if(f[k])f[k].value=p[k];return}
- const a=e.target.closest('[data-act]');if(!a)return;const id=a.dataset.id;
+ const a=e.target.closest('[data-act]');if(!a){const bb=e.target.closest('.msg');if(bb){document.querySelectorAll('.msg.sel').forEach(x=>x!==bb&&x.classList.remove('sel'));bb.classList.toggle('sel')}return}const id=a.dataset.id;
  switch(a.dataset.act){
   case 'close':closeSheet();break;
   case 'retry':location.reload();break;
@@ -919,6 +977,9 @@ document.addEventListener('click',async e=>{
   case 'rematch':{const d=S.duels.find(x=>x.id===id);if(!d)break;openSheet('duel','Revancha',duelForm({opp:d.a===S.uid?d.b:d.a,kind:d.kind,target:d.target,days:[3,7,14,30].includes(Math.round((parseD(d.end)-parseD(d.start))/864e5)+1)?Math.round((parseD(d.end)-parseD(d.start))/864e5)+1:7,stake:d.stake,rematch:d.id}));break}
   case 'profile':openProfile(id);break;
   case 'clubs':clubsSheet();break;
+  case 'msg-del':{try{await q(sb.from('club_messages').delete().eq('id',id));onChatDelete({id})}catch(e){fail(e)}break}
+  case 'rm-avatar':try{await setMyAvatar(null)}catch(e){fail(e)}break;
+  case 'rm-logo':try{await setClubLogo(null)}catch(e){fail(e)}break;
   case 'req-open':openSheet('creq','Solicitar unirte',reqForm(id));break;
   case 'req-cancel':{a.disabled=true;try{await q(sb.rpc('cancel_request',{p_team:id}));const c=(S.clubList||[]).find(x=>x.id===id);if(c)c.request_status=null;const box=document.getElementById('clubres');if(box)box.innerHTML=clubListHtml();toast('Solicitud cancelada.')}catch(e){a.disabled=false;failClub(e)}break}
   case 'req-yes':case 'req-no':{const y=a.dataset.act==='req-yes';a.disabled=true;try{await q(sb.rpc('respond_request',{p_team:S.teamId,p_user:id,p_accept:y}));toast(y?'¡Nuevo corredor en el club!':'Solicitud rechazada.');reload()}catch(e){a.disabled=false;failClub(e)}break}
@@ -956,9 +1017,9 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},0)
 
 /* ---------- datos ---------- */
 async function loadAll(){
- const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by,created_at,visibility,city,description,trophies,battles_played,battles_won,min_km_28d,require_account)').eq('user_id',S.uid));
+ const mt=await q(sb.from('members').select('team_id, teams(id,name,code,created_by,created_at,visibility,city,description,trophies,battles_played,battles_won,min_km_28d,require_account,logo)').eq('user_id',S.uid));
  S.teams=mt.map(m=>m.teams).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
- const myProf=await q(sb.from('profiles').select('nick').eq('user_id',S.uid).maybeSingle());if(myProf)S.profiles[S.uid]=myProf.nick;
+ const myProf=await q(sb.from('profiles').select('nick,avatar').eq('user_id',S.uid).maybeSingle());if(myProf){S.profiles[S.uid]=myProf.nick;S.avatars[S.uid]=myProf.avatar}
  if(!S.teams.length){S.teamId=null;S.team=null;S.memberIds=[];['runs','events','chal','comments','kudos','rsvps','duels'].forEach(k=>S[k]=[]);
   if(INV&&!S.invName){try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}}
   S.status='onboard';render();if(!S.clubList)loadClubs(getCity(),'');return}
@@ -967,9 +1028,10 @@ async function loadAll(){
  const t=S.teamId;
  const mem=await q(sb.from('members').select('user_id,joined_at,role').eq('team_id',t));S.memberIds=mem.map(m=>m.user_id);S.joined={};S.roles={};mem.forEach(m=>{S.joined[m.user_id]=String(m.joined_at||'').slice(0,10);S.roles[m.user_id]=m.role});
  const ids=S.memberIds.length?S.memberIds:[S.uid];
- const [profs,runs,evs,ch,cm,kd,rs,du,bt,bq]=await Promise.all([q(sb.from('profiles').select('user_id,nick').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000)),q(sb.from('duels').select('*').eq('team_id',t).in('status',['pending','accepted']).order('created_at',{ascending:false}).limit(300)),q(sb.rpc('my_battles',{p_team:t})).catch(()=>[]),q(sb.from('battle_queue').select('size,queued_at').eq('team_id',t).maybeSingle()).catch(()=>null)]);
+ const [profs,runs,evs,ch,cm,kd,rs,du,bt,bq,msgs]=await Promise.all([q(sb.from('profiles').select('user_id,nick,avatar').in('user_id',ids)),q(sb.from('runs').select('*').in('user_id',ids).order('date',{ascending:false}).limit(1000)),q(sb.from('events').select('*').eq('team_id',t).order('date',{ascending:false}).limit(300)),q(sb.from('challenges').select('*').eq('team_id',t).limit(300)),q(sb.from('comments').select('*').order('created_at').limit(2000)),q(sb.from('kudos').select('run_id,user_id').limit(3000)),q(sb.from('rsvps').select('*').eq('team_id',t).limit(1000)),q(sb.from('duels').select('*').eq('team_id',t).in('status',['pending','accepted']).order('created_at',{ascending:false}).limit(300)),q(sb.rpc('my_battles',{p_team:t})).catch(()=>[]),q(sb.from('battle_queue').select('size,queued_at').eq('team_id',t).maybeSingle()).catch(()=>null),q(sb.from('club_messages').select('*').eq('team_id',t).order('created_at',{ascending:false}).limit(100)).catch(()=>[])]);
+ S.msgs=(msgs||[]).reverse();
  S.battles=bt||[];S.bq=bq;S.bscore=null;S.roles[S.uid]&&0;{const adm=['leader','coleader'].includes(S.roles[S.uid]);const [rq,cp]=await Promise.all([adm?q(sb.rpc('list_requests',{p_team:t})).catch(()=>[]):Promise.resolve([]),q(sb.rpc('club_position',{p_team:t})).catch(()=>[])]);S.reqs=rq||[];S.cpos=(cp||[])[0]||null}{const ab=S.battles.find(b=>b.status==='active');if(ab&&ab.start_date<=today()){try{S.bscore=await q(sb.rpc('battle_score',{p_battle:ab.id}))}catch(_){}}}
- profs.forEach(p=>S.profiles[p.user_id]=p.nick);
+ profs.forEach(p=>{S.profiles[p.user_id]=p.nick;S.avatars[p.user_id]=p.avatar});
  S.runs=runs.map(r=>({id:r.id,uid:r.user_id,km:+r.km,sec:r.sec,date:r.date,type:r.type,note:r.note,route:r.route,source:r.source,photo:r.photo,edited:!!r.updated_at,createdAt:Date.parse(r.created_at)}));
  const runIds=new Set(S.runs.map(r=>r.id));
  S.events=evs.map(e=>({id:e.id,uid:e.user_id,title:e.title,date:e.date,time:e.time,place:e.place,km:e.km==null?null:+e.km,pace:e.pace,level:e.level}));
@@ -979,8 +1041,8 @@ async function loadAll(){
  S.duels=du.filter(d=>S.memberIds.includes(d.challenger)&&S.memberIds.includes(d.opponent)).map(d=>({id:d.id,a:d.challenger,b:d.opponent,kind:d.kind,target:d.target==null?null:+d.target,start:d.start_date,end:d.end_date,stake:d.stake,status:d.status,rematchOf:d.rematch_of}));
  const need=[...new Set(S.runs.slice(0,60).map(r=>r.photo).filter(p=>p&&!S.photoUrls[p]))];
  if(need.length){try{const {data}=await sb.storage.from('run-photos').createSignedUrls(need,60*60*24);(data||[]).forEach(d=>{if(d.signedUrl&&/^https:\/\//.test(d.signedUrl))S.photoUrls[d.path]=d.signedUrl})}catch(_){}}
- const missing=[...new Set([...S.comments.map(c=>c.uid),...S.kudos.map(k=>k.uid),...S.rsvps.map(r=>r.uid)])].filter(u=>!S.profiles[u]);
- if(missing.length){try{(await q(sb.from('profiles').select('user_id,nick').in('user_id',missing.slice(0,100)))).forEach(p=>S.profiles[p.user_id]=p.nick)}catch(_){}}
+ const missing=[...new Set([...S.msgs.map(m=>m.user_id),...S.comments.map(c=>c.uid),...S.kudos.map(k=>k.uid),...S.rsvps.map(r=>r.uid)])].filter(u=>!S.profiles[u]);
+ if(missing.length){try{(await q(sb.from('profiles').select('user_id,nick,avatar').in('user_id',missing.slice(0,100)))).forEach(p=>{S.profiles[p.user_id]=p.nick;S.avatars[p.user_id]=p.avatar})}catch(_){}}
  derive();if(S.recBefore){const nw=recDiff(S.recBefore,S.recs[S.uid]||{});S.recBefore=null;if(nw.length)setTimeout(()=>toast('¡Nuevo récord! '+nw[0]),2700)}
  OWNER=isAdmin();try{S.sync=await q(sb.rpc('sync_status'))}catch(_){}S.status='ready';render();
  if(INV&&!S.teams.some(x=>x.code===INV)&&!S.invShown){S.invShown=true;try{S.invName=await q(sb.rpc('team_name_by_code',{p_code:INV}))||''}catch(_){}openSheet('teams',S.invName?'Unirte a '+esc(S.invName):'Unirte a un equipo',teamForms(!S.profiles[S.uid]))}
@@ -996,7 +1058,7 @@ async function start(){
  if(wasPerm){S.status='relogin';render();return}
  const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;S.uid=r.data.user.id;S.authUser=r.data.user;await loadAll()}
 async function boot(){
- const h=location.hash.slice(1);if(['inicio','ranking','retos','quedadas','equipo','perfil'].includes(h))S.tab=h;
+ const h=location.hash.slice(1);if(['inicio','retos','quedadas','equipo','perfil','chat','ranking'].includes(h))S.tab=h==='ranking'?'equipo':h;
  render();
  if(!sb){S.status='nodb';render();return}
  const timer=setTimeout(()=>{if(S.status==='loading'){S.status='slow';render()}},10000);
@@ -1004,10 +1066,10 @@ async function boot(){
   let {data:{session}}=await sb.auth.getSession();
   if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
   S.uid=session.user.id;S.authUser=session.user;await start();clearTimeout(timer);
-  sb.channel('dorsal').on('postgres_changes',{event:'*',schema:'public'},reload).subscribe();
+  sb.channel('dorsal').on('postgres_changes',{event:'*',schema:'public'},p=>{if(p.table==='club_messages'){if(p.eventType==='INSERT')onChatInsert(p.new);else if(p.eventType==='DELETE')onChatDelete(p.old);return}reload()}).subscribe();
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reload()});
   setInterval(()=>{if(document.visibilityState==='visible')reload()},60000);
-  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['inicio','ranking','retos','quedadas','equipo','perfil'].includes(h)&&h!==S.tab){S.tab=h;render()}});
+  window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['inicio','retos','quedadas','equipo','perfil','chat','ranking'].includes(h)&&h!==S.tab){S.tab=h==='ranking'?'equipo':h;render()}});
  }catch(e){clearTimeout(timer);console.error(e);S.status='nodb';render()}
 }
 boot();
